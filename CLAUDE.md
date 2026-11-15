@@ -65,14 +65,12 @@ python -m evals.run_eval --model <litellm-model-id> --judge-model <litellm-model
 
 ## Status and next tasks
 
-Done in the scaffold: schema, in-memory store, simulator with deadlock and dead-zone scenarios, `get_events`, `check_order`, `get_wait_graph`, 3 library entries, briefing, investigator loop, verifier, scorer, judge skeleton, trajectory logging, pipeline, eval runner, offline end-to-end test.
+Done: schema, in-memory store, all 8 library entries, 9 of 10 tools (`get_events`, `check_order`, `get_wait_graph`, `get_pick_attempts`, `get_metric`, `compare_to_baseline`, `what_changed_before`, `find_similar_incidents`, `run_library_test`), simulator scenarios for all 8 failure modes with seed-driven variation and prior-day baselines, the 40-incident benchmark with a fixed 30/10 train/holdout split (`sim.benchmark()`), briefing with similar-incident history, investigator loop with `ask_user` pause/resume and JSON checkpoints (`resume_incident`), verifier (with 7-day slack for cited maintenance events), judge with the extra investigator round, scorer, trajectory logging, pipeline, eval runner (`--set train|holdout|all`), raw-logs baseline (`python -m evals.baseline`), offline tests for all of it. Design choices made along the way are in `DECISIONS.md`.
 
 Next, in order:
 
-1. Confirm `schema.py` fields with the schema owner; adjust the mock store if infra's query API differs.
-2. Add the grasp retry loop scenario to the simulator and implement `get_pick_attempts`.
-3. Implement `get_metric`, `compare_to_baseline`, `what_changed_before`, `find_similar_incidents`, `run_library_test`.
-4. Add library entries for the remaining 5 failure modes.
-5. Grow the benchmark to 40 incidents with variation; hold out 10.
-6. Implement `evals/baseline.py` (raw logs, no tools) and compare.
-7. Wire the judge's extra round and `ask_user` pause and resume with checkpointed state.
+1. Confirm `schema.py` fields (including the new `LabeledIncident`) with the schema owner; adjust the mock store if infra's query API differs.
+2. Run the benchmark live: `python -m evals.run_eval --model <id> --judge-model <id> --set train` and `python -m evals.baseline --model <id> --set train`; compare, iterate on the weakest metric, then report holdout once.
+3. Extend `evals/metrics.py`: citation precision against the true cause, correct abstention, tokens and latency.
+4. Implement `ask_camera` behind a vision model.
+5. Fit the judge weight and calibrate scores once labeled incidents exist; wire output into the Figma report screen.

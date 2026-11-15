@@ -10,11 +10,19 @@ from typing import Any
 
 
 class Trajectory:
-    def __init__(self, incident_id: str, meta: dict[str, Any] | None = None) -> None:
-        self.run_id = uuid.uuid4().hex[:12]
+    def __init__(
+        self,
+        incident_id: str,
+        meta: dict[str, Any] | None = None,
+        *,
+        run_id: str | None = None,
+        records: list[dict[str, Any]] | None = None,
+    ) -> None:
+        self.run_id = run_id or uuid.uuid4().hex[:12]
         self.incident_id = incident_id
-        self.records: list[dict[str, Any]] = []
-        self.log("run_start", **(meta or {}))
+        self.records: list[dict[str, Any]] = list(records or [])
+        if not self.records:
+            self.log("run_start", **(meta or {}))
 
     def log(self, kind: str, **data: Any) -> None:
         self.records.append({

@@ -1,7 +1,7 @@
 """Judge agent: a different model with a fresh context reviews verified findings.
 
-Its verdict is one input to the scorer, never the final grade.
-TODO: trigger one extra investigator round (max 3 tool calls) when missed_alternative is testable.
+Its verdict is one input to the scorer, never the final grade. When it names a testable
+missed alternative, the pipeline runs one extra investigator round (max 3 tool calls).
 """
 
 from __future__ import annotations

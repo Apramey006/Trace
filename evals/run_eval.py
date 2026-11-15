@@ -10,8 +10,10 @@ import argparse
 import json
 
 from trace_agent.llm import LiteLLMClient
-from trace_agent.pipeline import run_incident
+from trace_agent.pipeline import PausedRun, resume_incident, run_incident
 from trace_agent.sim import SCENARIOS, Scenario, benchmark
+
+NO_USER_ANSWER = "No additional information is available. Proceed with the evidence you have."
 
 from .metrics import summarize
 
@@ -38,7 +40,11 @@ def main() -> None:
     results = []
     for sc in select_scenarios(args):
         try:
-            report, _ = run_incident(sc.incident, sc.store, investigator, judge=judge, history=sc.history)
+            outcome = run_incident(sc.incident, sc.store, investigator, judge=judge, history=sc.history)
+            if isinstance(outcome, PausedRun):  # no user in an eval; resume with a non-answer
+                outcome = resume_incident(outcome.checkpoint_path, NO_USER_ANSWER, sc.store, investigator,
+                                          judge=judge, history=sc.history)
+            report, _ = outcome
         except Exception as exc:  # keep the benchmark running; failures count as misses
             print(f"{sc.incident.incident_id}: failed ({exc})")
             continue

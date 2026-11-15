@@ -18,6 +18,22 @@ Small design choices made while building tasks 2 to 7, where the docs did not sa
 
 `run_library_test` runs a registry of deterministic checks keyed by (mode id, signal id): `stale_reservation`, `same_pose_repeat`, `sku_concentration`, `vacuum_drift`. Signals without a canned test return `untestable` and point the model at the right direct tool. Missing required sources also return `untestable`.
 
+## Judge extra round semantics (task 7)
+
+The spec says the judge "may trigger one extra investigator round of up to 3 tool calls". Implemented as a fresh conversation: same briefing plus the verified findings and the judge's flagged alternative, not the original transcript. Simpler to checkpoint and matches the judge's own fresh-context rule. The round runs only when the flagged id is a library mode, its required sources are present, and the hypothesis is not already tested. The judge is not re-run afterwards (budget: 1 judge call); its original verdict feeds the scorer.
+
+## ask_user in evals (task 7)
+
+`run_incident` returns a `PausedRun` with a JSON checkpoint when the model calls `ask_user`; `resume_incident` reattaches the store and models and continues. Evals have no user, so `run_eval` auto-resumes with "no additional information is available", which also exercises the checkpoint path. One question per run; a second `ask_user` gets an error tool result.
+
+## Verifier slack for change events (task 5)
+
+Cited events must fall near the incident window, but firmware and maintenance changes legitimately precede it by hours. Events from the `maintenance` source may now be up to 7 days before the window; everything else keeps the 10 minute slack.
+
+## Holdout split (task 5)
+
+Spec asks for 40 incidents with 10 held out, 5 seeds per mode. Fixed split, not random: seed 4 of every mode (8) plus seed 3 of deadlock and dead zone (the two modes whose symptoms most resemble each other's). Tune on train, report holdout untouched.
+
 ## ask_camera deferred
 
 Not in the task list (tasks 2 to 7), no vision model available offline. The congestion scenario carries a camera `obstruction_detected` event in the timeline instead, so the failure mode is still diagnosable. Wire `ask_camera` when a vision model is chosen.

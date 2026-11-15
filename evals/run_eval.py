@@ -31,7 +31,7 @@ def main() -> None:
         for seed in range(args.seeds):
             sc = SCENARIOS[name](seed)
             try:
-                report, _ = run_incident(sc.incident, sc.store, investigator, judge=judge)
+                report, _ = run_incident(sc.incident, sc.store, investigator, judge=judge, history=sc.history)
             except Exception as exc:  # keep the benchmark running; failures count as misses
                 print(f"{sc.incident.incident_id}: failed ({exc})")
                 continue

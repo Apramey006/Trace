@@ -8,13 +8,14 @@ discrete-event simulator with parameters (fleet size, timing, noise, missing sou
 from __future__ import annotations
 
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
-from ..schema import Entity, Event, GroundTruth, Incident
+from ..schema import Entity, Event, GroundTruth, Incident, LabeledIncident
 from ..store import InMemoryStore
 
 BASE = datetime(2026, 11, 10, 10, 0, 0)
+DAY = 86400
 
 
 @dataclass
@@ -23,6 +24,7 @@ class Scenario:
     store: InMemoryStore
     incident: Incident
     truth: GroundTruth
+    history: list[LabeledIncident] = field(default_factory=list)
 
 
 def _entities(zone: str) -> list[Entity]:
@@ -44,9 +46,18 @@ class _Builder:
         self.raw.append(dict(ts=BASE + timedelta(seconds=sec), source=source, entity_id=entity, zone=zone,
                              event_type=etype, payload=payload))
 
-    def background(self, zone: str, rssi_drop_for: set[str] | None = None, drop_window: tuple[float, float] | None = None) -> None:
-        """Routine telemetry: heartbeats, moves, WMS tasks."""
-        for agv in [f"AGV-0{i}" for i in range(1, 6)]:
+    def background(
+        self,
+        zone: str,
+        rssi_drop_for: set[str] | None = None,
+        drop_window: tuple[float, float] | None = None,
+        queue_depth: list[int] | None = None,
+        baseline_days: int = 3,
+        baseline_vacuum: float = 81.0,
+    ) -> None:
+        """Routine telemetry for the incident day plus sparser baseline on prior days."""
+        agvs = [f"AGV-0{i}" for i in range(1, 6)]
+        for agv in agvs:
             for sec in range(0, 900, 30):
                 jitter = self.rng.uniform(-2, 2)
                 rssi = -55 + self.rng.uniform(-4, 4)
@@ -55,12 +66,31 @@ class _Builder:
                 self.add(sec + jitter, "network", agv, zone, "heartbeat", rssi_dbm=round(rssi, 1), ap="AP-07")
         for i, sec in enumerate(range(20, 900, 120)):
             self.add(sec, "wms", "PAL-02", zone, "task_created", task_id=f"T-{100 + i}")
+        depths = queue_depth or [self.rng.randint(1, 3) for _ in range(0, 900, 120)]
+        for i, sec in enumerate(range(0, 900, 120)):
+            self.add(sec + 5, "wms", "PICK-01", zone, "queue_depth", depth=depths[i % len(depths)])
 
-    def build(self, name: str, zone: str, incident: Incident, cause: str) -> Scenario:
+        # prior-day baseline for compare_to_baseline: same clock window, normal behavior
+        for d in range(1, baseline_days + 1):
+            off = -d * DAY
+            for agv in agvs:
+                for sec in range(0, 900, 120):
+                    self.add(off + sec + self.rng.uniform(-2, 2), "network", agv, zone, "heartbeat",
+                             rssi_dbm=round(-55 + self.rng.uniform(-4, 4), 1), ap="AP-07")
+            for sec in range(0, 900, 180):
+                self.add(off + sec + 5, "wms", "PICK-01", zone, "queue_depth", depth=self.rng.randint(1, 3))
+            for j, sec in enumerate(range(0, 900, 90)):
+                self.add(off + sec, "picker", "PICK-01", zone, "pick_attempt",
+                         task_id=f"B{d}-{j}", sku="SKU-BOX-S", pose_hash=f"ph-d{d}{j}", retry_index=0,
+                         vacuum_kpa=round(baseline_vacuum + self.rng.uniform(-1.5, 1.5), 1),
+                         seal_time_ms=int(120 + self.rng.uniform(-10, 10)), outcome="success")
+
+    def build(self, name: str, zone: str, incident: Incident, cause: str,
+              history: list[LabeledIncident] | None = None) -> Scenario:
         self.raw.sort(key=lambda r: r["ts"])
         events = [Event(event_id=f"EVT-{n:04d}", raw_ref=f"{r['source']}.log:{n}", **r) for n, r in enumerate(self.raw, 1)]
         return Scenario(name, InMemoryStore(events, _entities(zone)), incident,
-                        GroundTruth(incident_id=incident.incident_id, cause_id=cause))
+                        GroundTruth(incident_id=incident.incident_id, cause_id=cause), history or [])
 
 
 def deadlock_scenario(seed: int = 0) -> Scenario:
@@ -97,7 +127,13 @@ def dead_zone_scenario(seed: int = 0) -> Scenario:
     b.add(660, "palletizer", "PAL-02", zone, "resumed", task_id="T-101")
     inc = Incident(incident_id="INC-DZ-%d" % seed, symptom="station_starved", primary_entity="PAL-02", zone=zone,
                    window_start=BASE, window_end=BASE + timedelta(minutes=15), detector_hits=["palletizer_idle_with_open_task"])
-    return b.build("dead_zone", zone, inc, "network_dead_zone")
+    history = [
+        LabeledIncident(incident_id="INC-H-21", symptom="agv_stopped", zone=zone, primary_entity="AGV-01",
+                        confirmed_cause="network_dead_zone", action_taken="temporary_reroute", recurred=True),
+        LabeledIncident(incident_id="INC-H-34", symptom="station_starved", zone=zone, primary_entity="AGV-05",
+                        confirmed_cause="network_dead_zone", action_taken="rf_survey", recurred=True),
+    ]
+    return b.build("dead_zone", zone, inc, "network_dead_zone", history=history)
 
 
 def grasp_retry_loop_scenario(seed: int = 0) -> Scenario:
@@ -107,7 +143,7 @@ def grasp_retry_loop_scenario(seed: int = 0) -> Scenario:
     b.background(zone)
 
     def ok_vac() -> float:
-        return round(79 + b.rng.uniform(-2, 2), 1)
+        return round(81 + b.rng.uniform(-2, 2), 1)  # healthy, matches the prior-day baseline
 
     for i, sec in enumerate((20, 50, 80)):
         b.add(sec, "picker", "PICK-01", zone, "pick_attempt", task_id=f"T-20{i}", sku="SKU-BOX-S",

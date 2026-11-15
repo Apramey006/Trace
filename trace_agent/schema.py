@@ -49,6 +49,18 @@ class Incident(BaseModel):
     detector_hits: list[str] = Field(default_factory=list)
 
 
+class LabeledIncident(BaseModel):
+    """A past incident with an engineer-confirmed cause. Mirrors infra's labeled incident store."""
+
+    incident_id: str
+    symptom: str
+    zone: str | None = None
+    primary_entity: str | None = None
+    confirmed_cause: str  # library failure-mode id
+    action_taken: str | None = None  # playbook id
+    recurred: bool = False
+
+
 # ---------------------------------------------------------------------------
 # Tool results
 # ---------------------------------------------------------------------------

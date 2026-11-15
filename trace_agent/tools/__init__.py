@@ -1,8 +1,8 @@
 """Tool registry: maps tool names to functions and the JSON schemas the model sees.
 
-Implemented: get_events, check_order, get_wait_graph, get_pick_attempts.
-TODO (see docs/agent-spec.md): get_metric, compare_to_baseline, what_changed_before,
-find_similar_incidents, run_library_test, ask_camera.
+Implemented: get_events, check_order, get_wait_graph, get_pick_attempts, get_metric,
+compare_to_baseline, what_changed_before, find_similar_incidents, run_library_test.
+TODO (see docs/agent-spec.md): ask_camera. ask_user is wired in the loop, not here.
 """
 
 from __future__ import annotations
@@ -10,6 +10,14 @@ from __future__ import annotations
 from typing import Any, Callable
 
 from ..schema import ToolResult
+from .analysis import (
+    METRICS,
+    compare_to_baseline,
+    find_similar_incidents,
+    get_metric,
+    run_library_test,
+    what_changed_before,
+)
 from .context import ToolContext
 from .core import check_order, get_events, get_pick_attempts, get_wait_graph
 
@@ -78,6 +86,82 @@ TOOLS: dict[str, tuple[ToolFn, dict[str, Any]]] = {
                     "lookback_s": {"type": "number", "default": 60},
                 },
                 "required": ["at"],
+            },
+        },
+    ),
+    "get_metric": (
+        get_metric,
+        {
+            "name": "get_metric",
+            "description": f"min, max, mean, slope per minute and largest change point of a metric series. Metrics: {sorted(METRICS)}.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "metric": {"type": "string", "enum": sorted(METRICS)},
+                    "entity": {"type": "string"},
+                    "start": {"type": "string", "description": "ISO timestamp; defaults to incident window start"},
+                    "end": {"type": "string", "description": "ISO timestamp; defaults to incident window end"},
+                },
+                "required": ["metric"],
+            },
+        },
+    ),
+    "compare_to_baseline": (
+        compare_to_baseline,
+        {
+            "name": "compare_to_baseline",
+            "description": "Incident-window mean of a metric vs the same clock window on prior days: z-score and percentile. Answers 'is this unusual'.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "metric": {"type": "string", "enum": sorted(METRICS)},
+                    "entity": {"type": "string"},
+                },
+                "required": ["metric"],
+            },
+        },
+    ),
+    "what_changed_before": (
+        what_changed_before,
+        {
+            "name": "what_changed_before",
+            "description": "Firmware, config, map, maintenance and hardware changes in the hours before the incident window.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "lookback_hours": {"type": "number", "default": 24},
+                    "entity": {"type": "string"},
+                },
+            },
+        },
+    ),
+    "find_similar_incidents": (
+        find_similar_incidents,
+        {
+            "name": "find_similar_incidents",
+            "description": "Past incidents at this site with engineer-confirmed causes, same zone first. With no filters, matches this incident's zone or symptom.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "zone": {"type": "string"},
+                    "symptom": {"type": "string"},
+                    "limit": {"type": "integer", "default": 3},
+                },
+            },
+        },
+    ),
+    "run_library_test": (
+        run_library_test,
+        {
+            "name": "run_library_test",
+            "description": "Run the canned diagnostic for a library signal. Returns pass, fail or untestable with evidence event IDs.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "mode_id": {"type": "string", "description": "failure-mode id from the candidate list"},
+                    "signal_id": {"type": "string", "description": "signal id from that mode's entry"},
+                },
+                "required": ["mode_id", "signal_id"],
             },
         },
     ),

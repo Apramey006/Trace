@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from .tools.context import ToolContext
 
-ROUTINE_TYPES = {"heartbeat", "task_created"}  # left out of the digest; available through tools
+ROUTINE_TYPES = {"heartbeat", "task_created", "queue_depth"}  # left out of the digest; available through tools
 MAX_DIGEST = 40
 
 
@@ -50,11 +50,21 @@ def build_briefing(ctx: ToolContext) -> str:
             lines.append(f"- {ent.entity_id}: {meta}")
         lines.append("")
 
+    similar = [h for h in ctx.history if h.zone == inc.zone or h.symptom == inc.symptom][:3]
+    if similar:
+        lines.append("## Similar past incidents (engineer-confirmed)")
+        for h in similar:
+            lines.append(
+                f"- {h.incident_id} zone={h.zone} symptom={h.symptom} cause={h.confirmed_cause}"
+                f" action={h.action_taken} recurred={h.recurred}"
+            )
+        lines.append("")
+
     present = ctx.store.sources_present(inc.window_start, inc.window_end)
     expected = {"picker", "agv_fleet", "palletizer", "wms", "network"}
     lines.append("## Data coverage")
     lines.append(f"- present: {', '.join(sorted(present))}")
     lines.append(f"- missing: {', '.join(sorted(expected - present)) or 'none'}")
     lines.append("- firmware versions: " + ("present" if any(e.firmware for e in entities) else "missing"))
-    # TODO: similar incidents from the labeled incident store; alignment confidence per source.
+    # TODO: alignment confidence per source.
     return "\n".join(lines)

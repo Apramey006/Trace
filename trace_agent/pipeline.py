@@ -7,7 +7,7 @@ from .judge import run_judge
 from .library import Library
 from .llm import LLM
 from .loop import investigate
-from .schema import Incident, Report
+from .schema import Incident, LabeledIncident, Report
 from .scorer import score
 from .store import Store
 from .tools.context import ToolContext
@@ -22,11 +22,12 @@ def run_incident(
     *,
     judge: LLM | None = None,
     library: Library | None = None,
+    history: list[LabeledIncident] | None = None,
     max_tool_calls: int = 12,
     save_dir: str | None = "runs",
 ) -> tuple[Report, Trajectory]:
     library = library or Library.load()
-    ctx = ToolContext(store=store, incident=incident, library=library)
+    ctx = ToolContext(store=store, incident=incident, library=library, history=history or [])
     traj = Trajectory(incident.incident_id, meta={"investigator": investigator.model, "judge": judge.model if judge else None})
 
     briefing = build_briefing(ctx)

@@ -1,0 +1,34 @@
+id: fleet_deadlock
+name: Fleet deadlock or gridlock
+description: AGVs block each other in a cycle so none can move, stalling deliveries downstream.
+applies_to: [agv]
+symptoms: [agv_stopped, station_starved, throughput_drop]
+support:
+  - id: wait_cycle
+    desc: Cycle in the AGV wait graph during the window
+    test: get_wait_graph
+    weight: strong
+  - id: high_zone_density
+    desc: AGV count or WIP in the zone above its baseline
+    test: compare_to_baseline
+    weight: moderate
+  - id: stale_reservation
+    desc: Reservation held by an AGV with a network drop
+    test: run_library_test
+    weight: moderate
+  - id: deadlock_recovery_logged
+    desc: Fleet manager logged a deadlock recovery action
+    test: get_events
+    weight: moderate
+refute:
+  - id: no_wait_cycle
+    desc: No cycle in the wait graph at the stop time
+    test: get_wait_graph
+    weight: strong
+  - id: single_agv_fault
+    desc: Only one AGV stopped and it logged a hardware fault
+    test: get_events
+    weight: strong
+leading_indicators: [wait_chain_length, zone_density, intersection_wait_time]
+playbooks: [one_way_lane, wip_cap_per_zone, throttle_task_release, stagger_charging]
+required_sources: [agv_fleet]

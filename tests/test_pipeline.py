@@ -1,0 +1,88 @@
+"""Offline tests: simulator, tools, verifier, scorer and a scripted end-to-end run."""
+
+from __future__ import annotations
+
+import json
+
+from trace_agent.library import Library
+from trace_agent.llm import LLMResponse, ScriptedLLM, ToolCall
+from trace_agent.pipeline import run_incident
+from trace_agent.sim import dead_zone_scenario, deadlock_scenario
+from trace_agent.tools import ToolContext, run_tool
+
+
+def _ctx(sc):
+    return ToolContext(store=sc.store, incident=sc.incident, library=Library.load())
+
+
+def _last_tool_data(messages):
+    return json.loads([m for m in messages if m["role"] == "tool"][-1]["content"])
+
+
+def test_library_loads():
+    lib = Library.load()
+    assert {"fleet_deadlock", "network_dead_zone", "upstream_starvation"} <= set(lib.modes)
+    assert "station_starved" in lib.get("fleet_deadlock").symptoms
+
+
+def test_wait_graph_finds_cycle_in_deadlock_only():
+    dl = _ctx(deadlock_scenario())
+    res = run_tool("get_wait_graph", dl, {"at": "2026-11-10T10:02:45"})
+    assert res.ok and len(res.data["cycles"]) == 1 and set(res.data["cycles"][0]) == {"AGV-03", "AGV-04", "AGV-05"}
+
+    dz = _ctx(dead_zone_scenario())
+    res = run_tool("get_wait_graph", dz, {"at": "2026-11-10T10:02:45"})
+    assert res.data["cycles"] == []
+
+
+def test_check_order():
+    sc = dead_zone_scenario()
+    ctx = _ctx(sc)
+    disc = sc.store.query_events(event_types=["disconnected"])[0]
+    stop = sc.store.query_events(event_types=["agv_state"])[0]
+    res = run_tool("check_order", ctx, {"event_a": disc.event_id, "event_b": stop.event_id})
+    assert res.data["a_before_b"] and res.data["gap_s"] == 10.0
+
+
+def _deadlock_script():
+    def step1(messages):
+        return LLMResponse(tool_calls=[ToolCall("c1", "get_wait_graph", {"at": "2026-11-10T10:02:45"})])
+
+    def step2(messages):
+        data = _last_tool_data(messages)["data"]
+        cycle_ids = [e["event_id"] for e in data["edges"]]
+        findings = {
+            "hypotheses": [
+                {
+                    "id": "fleet_deadlock",
+                    "status": "supported",
+                    "evidence": [
+                        {"signal_id": "wait_cycle", "event_ids": cycle_ids, "claim": "AGV-03, 04, 05 wait on each other at N7", "direction": "supports"},
+                        {"signal_id": "wait_cycle", "event_ids": ["EVT-9999"], "claim": "fabricated", "direction": "supports"},
+                    ],
+                    "explanation": "Three AGVs formed a wait cycle at N7, so the load for PAL-02 never arrived.",
+                },
+                {"id": "network_dead_zone", "status": "untested", "evidence": []},
+            ],
+            "recommended_actions": [
+                {"playbook_id": "one_way_lane", "params": {"node": "N7"}, "why": "Opposing flows meet at N7"},
+                {"playbook_id": "call_xyz_contractors", "params": {}},
+            ],
+            "operator_summary": "A three-AGV deadlock at N7 starved PAL-02.",
+        }
+        return LLMResponse(tool_calls=[ToolCall("c2", "submit_findings", findings)])
+
+    return ScriptedLLM([step1, step2])
+
+
+def test_end_to_end_deadlock(tmp_path):
+    sc = deadlock_scenario()
+    report, traj = run_incident(sc.incident, sc.store, _deadlock_script(), save_dir=str(tmp_path))
+
+    assert report.ranking[0].id == "fleet_deadlock"
+    assert report.ranking[0].score == 3.0  # one strong signal survives verification
+    assert report.ranking[0].label == "Moderate"  # Strong needs corroboration (>= 4)
+    assert any("EVT-9999" in line for line in report.verifier_log)  # fabricated ID stripped
+    assert [a.playbook_id for a in report.findings.recommended_actions] == ["one_way_lane"]  # invented playbook stripped
+    assert any(r["kind"] == "tool_result" for r in traj.records)
+    assert list(tmp_path.glob("*.jsonl"))

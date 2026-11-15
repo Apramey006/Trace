@@ -1,0 +1,26 @@
+id: network_dead_zone
+name: Network dead zone
+description: An AGV loses wireless connectivity at a fixed location, stops, and starves downstream stations.
+applies_to: [agv]
+symptoms: [agv_stopped, station_starved, throughput_drop]
+support:
+  - id: loss_precedes_stop
+    desc: Connectivity loss happens shortly before the AGV stops
+    test: check_order
+    weight: strong
+  - id: location_bound_recurrence
+    desc: Drops recur in the same zone across different robots
+    test: find_similar_incidents
+    weight: strong
+  - id: self_recovery
+    desc: Service resumes when connectivity returns without intervention
+    test: get_events
+    weight: moderate
+refute:
+  - id: no_network_drop
+    desc: No disconnect or heartbeat gap for the affected AGVs in the window
+    test: get_events
+    weight: strong
+playbooks: [rf_survey, access_point_fix, temporary_reroute, vendor_reconnect_tuning]
+leading_indicators: [zone_rssi_trend, roaming_failures]
+required_sources: [network, agv_fleet]

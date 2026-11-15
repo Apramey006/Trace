@@ -1,0 +1,22 @@
+id: upstream_starvation
+name: Upstream starvation
+description: The palletizer idles because material was not ready upstream at the picker.
+applies_to: [palletizer]
+symptoms: [station_starved, throughput_drop]
+support:
+  - id: load_not_ready
+    desc: No load-ready event from the picker before the palletizer went idle
+    test: get_events
+    weight: strong
+  - id: picker_throughput_low
+    desc: Picker throughput below its baseline in the window
+    test: compare_to_baseline
+    weight: moderate
+refute:
+  - id: load_ready_on_time
+    desc: Picker marked the load ready before the delay began
+    test: check_order
+    weight: strong
+playbooks: [buffer_sizing, upstream_capacity_check]
+leading_indicators: [picker_queue_depth]
+required_sources: [picker, palletizer]

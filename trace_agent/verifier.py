@@ -8,12 +8,14 @@ from .schema import Evidence, Findings, HypothesisFinding, HypothesisStatus
 from .tools.context import ToolContext
 
 WINDOW_SLACK = timedelta(minutes=10)
+# Change events (firmware, config, maintenance) legitimately precede the window by hours or days.
+PRE_WINDOW_SLACK = {"maintenance": timedelta(days=7)}
 
 
 def verify(findings: Findings, ctx: ToolContext) -> tuple[Findings, list[str]]:
     log: list[str] = []
     lib, store, inc = ctx.library, ctx.store, ctx.incident
-    lo, hi = inc.window_start - WINDOW_SLACK, inc.window_end + WINDOW_SLACK
+    hi = inc.window_end + WINDOW_SLACK
 
     def check_evidence(h: HypothesisFinding, ev: Evidence) -> bool:
         mode = lib.get(h.id)
@@ -28,6 +30,7 @@ def verify(findings: Findings, ctx: ToolContext) -> tuple[Findings, list[str]]:
             if eid not in ctx.seen_event_ids:
                 log.append(f"{h.id}/{ev.signal_id}: event {eid} was never returned to the agent")
                 return False
+            lo = inc.window_start - PRE_WINDOW_SLACK.get(e.source, WINDOW_SLACK)
             if not lo <= e.ts <= hi:
                 log.append(f"{h.id}/{ev.signal_id}: event {eid} outside incident window")
                 return False

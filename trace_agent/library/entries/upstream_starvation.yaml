@@ -8,8 +8,8 @@ support:
     desc: No load-ready event from the picker before the palletizer went idle
     test: get_events
     weight: strong
-  - id: picker_throughput_low
-    desc: Picker throughput below its baseline in the window
+  - id: picker_queue_above_baseline
+    desc: Picker queue depth well above the prior-day baseline in the window
     test: compare_to_baseline
     weight: moderate
 refute:

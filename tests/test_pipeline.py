@@ -19,10 +19,22 @@ def _last_tool_data(messages):
     return json.loads([m for m in messages if m["role"] == "tool"][-1]["content"])
 
 
-def test_library_loads():
+ALL_MODES = {
+    "fleet_deadlock", "network_dead_zone", "grasp_retry_loop", "problem_sku",
+    "gripper_wear", "upstream_starvation", "firmware_mismatch", "congestion_blocked_aisle",
+}
+
+
+def test_library_loads_all_eight_modes():
     lib = Library.load()
-    assert {"fleet_deadlock", "network_dead_zone", "upstream_starvation"} <= set(lib.modes)
+    assert set(lib.modes) == ALL_MODES
     assert "station_starved" in lib.get("fleet_deadlock").symptoms
+    # every symptom maps to 3-6 candidates, the briefing's budget
+    for symptom in {s for m in lib.modes.values() for s in m.symptoms}:
+        assert 3 <= len(lib.candidates(symptom)) <= 6, symptom
+    # playbook ids are unique signals of their mode; no empty support lists
+    for m in lib.modes.values():
+        assert m.support and m.playbooks and m.required_sources
 
 
 def test_wait_graph_finds_cycle_in_deadlock_only():

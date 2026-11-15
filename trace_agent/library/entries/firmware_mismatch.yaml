@@ -1,0 +1,30 @@
+id: firmware_mismatch
+name: Firmware or config mismatch
+description: A recent firmware, map or config change left one machine incompatible with the rest, so it errors where the others run clean.
+applies_to: [agv, picker, palletizer]
+symptoms: [agv_stopped, station_starved, throughput_drop]
+support:
+  - id: recent_firmware_change
+    desc: A firmware, map or config change on the affected machine in the hours before the incident
+    test: what_changed_before
+    weight: strong
+  - id: errors_started_after_change
+    desc: The machine's first error follows the change, not the other way round
+    test: check_order
+    weight: strong
+  - id: single_entity_errors
+    desc: Errors confined to the changed machine while peers run clean
+    test: get_events
+    weight: moderate
+refute:
+  - id: no_recent_change
+    desc: No change events in the lookback before the incident
+    test: what_changed_before
+    weight: strong
+  - id: fleet_wide_errors
+    desc: Several machines error the same way, pointing to a shared cause
+    test: get_events
+    weight: moderate
+playbooks: [firmware_rollback, staged_rollout_policy, vendor_compat_check]
+leading_indicators: [error_rate_after_deploy]
+required_sources: [agv_fleet]

@@ -1,0 +1,26 @@
+id: gripper_wear
+name: Gripper wear or vacuum degradation
+description: Worn suction cups or a clogged vacuum line lower seal quality over days, so failures rise across all SKUs.
+applies_to: [picker]
+symptoms: [pick_failures, throughput_drop]
+support:
+  - id: vacuum_drift
+    desc: Window vacuum pressure well below the prior-day baseline
+    test: run_library_test
+    weight: strong
+  - id: failures_across_skus
+    desc: Failed attempts spread across SKUs and poses rather than one item
+    test: get_pick_attempts
+    weight: moderate
+  - id: seal_time_rising
+    desc: Seal time trending up within the window
+    test: get_metric
+    weight: moderate
+refute:
+  - id: vacuum_normal
+    desc: Vacuum pressure within the normal baseline band
+    test: compare_to_baseline
+    weight: strong
+playbooks: [replace_suction_cups, vacuum_line_inspection, maintenance_interval_review]
+leading_indicators: [vacuum_baseline_trend, seal_time_trend]
+required_sources: [picker]

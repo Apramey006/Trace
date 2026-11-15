@@ -1,0 +1,26 @@
+id: problem_sku
+name: Problem SKU
+description: One item defeats the picker regardless of grasp, typically shiny, clear or deformable packaging that breaks perception, while other SKUs pick normally.
+applies_to: [picker]
+symptoms: [pick_failures, throughput_drop]
+support:
+  - id: sku_concentration
+    desc: At least 70 percent of failed attempts are on a single SKU
+    test: run_library_test
+    weight: strong
+  - id: pose_varied_failures
+    desc: Failures on that SKU use different pose hashes across tasks, so the item, not a stuck grasp, is the problem
+    test: get_pick_attempts
+    weight: moderate
+refute:
+  - id: failures_across_skus
+    desc: Failures spread evenly across SKUs
+    test: get_pick_attempts
+    weight: strong
+  - id: vacuum_declining
+    desc: Vacuum readings decline over time, pointing to hardware wear instead
+    test: get_metric
+    weight: moderate
+playbooks: [route_sku_to_manual, packaging_change_request, grasp_params_per_sku]
+leading_indicators: [per_sku_failure_rate]
+required_sources: [picker]

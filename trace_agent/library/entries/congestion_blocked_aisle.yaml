@@ -1,0 +1,30 @@
+id: congestion_blocked_aisle
+name: Congestion from a blocked aisle
+description: A physical obstruction (pallet, forklift, person) triggers safety stops and AGVs queue behind it in a chain, without a true deadlock cycle.
+applies_to: [agv]
+symptoms: [agv_stopped, station_starved, throughput_drop]
+support:
+  - id: safety_stop_obstacle
+    desc: Safety-scanner stop with an obstacle reason at the head of the queue
+    test: get_events
+    weight: strong
+  - id: wait_chain_no_cycle
+    desc: A long wait chain behind one AGV with no cycle in the wait graph
+    test: get_wait_graph
+    weight: moderate
+  - id: camera_obstruction
+    desc: A camera event confirms an obstruction at that location
+    test: get_events
+    weight: moderate
+refute:
+  - id: wait_cycle_present
+    desc: The wait graph has a cycle, which points to a deadlock instead
+    test: get_wait_graph
+    weight: strong
+  - id: no_safety_stops
+    desc: No safety-scanner stops in the window
+    test: get_events
+    weight: strong
+playbooks: [clear_aisle_sop, keep_clear_zone_marking, reroute_around_block]
+leading_indicators: [safety_stop_rate_by_node]
+required_sources: [agv_fleet]

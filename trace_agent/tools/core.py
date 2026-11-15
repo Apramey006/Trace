@@ -63,6 +63,65 @@ def check_order(ctx: ToolContext, event_a: str, event_b: str, max_gap_s: float |
     return ToolResult(tool="check_order", data=data, event_ids=[event_a, event_b])
 
 
+def get_pick_attempts(
+    ctx: ToolContext,
+    entity: str | None = None,
+    start: str | None = None,
+    end: str | None = None,
+    sku: str | None = None,
+) -> ToolResult:
+    events = ctx.store.query_events(
+        start=_ts(start, ctx.incident.window_start),
+        end=_ts(end, ctx.incident.window_end),
+        entities=[entity] if entity else None,
+        event_types=["pick_attempt"],
+        limit=MAX_EVENTS,
+    )
+    if sku:
+        events = [e for e in events if e.payload.get("sku") == sku]
+
+    attempts = []
+    by_sku: dict[str, dict[str, int]] = {}
+    streak = best_streak = 0
+    prev_pose: str | None = None
+    for e in events:  # store returns time order
+        p = e.payload
+        failed = p.get("outcome") != "success"
+        attempts.append({
+            "event_id": e.event_id,
+            "ts": e.ts.isoformat(),
+            "task_id": p.get("task_id"),
+            "sku": p.get("sku"),
+            "pose_hash": p.get("pose_hash"),
+            "retry_index": p.get("retry_index"),
+            "vacuum_kpa": p.get("vacuum_kpa"),
+            "seal_time_ms": p.get("seal_time_ms"),
+            "outcome": p.get("outcome"),
+        })
+        s = by_sku.setdefault(p.get("sku") or "unknown", {"attempts": 0, "failed": 0})
+        s["attempts"] += 1
+        if failed:
+            s["failed"] += 1
+            streak = streak + 1 if p.get("pose_hash") == prev_pose else 1
+            best_streak = max(best_streak, streak)
+        else:
+            streak = 0
+        prev_pose = p.get("pose_hash")
+
+    return ToolResult(
+        tool="get_pick_attempts",
+        data={
+            "count": len(attempts),
+            "failed": sum(1 for a in attempts if a["outcome"] != "success"),
+            "distinct_pose_hashes": len({a["pose_hash"] for a in attempts}),
+            "max_same_pose_fail_streak": best_streak,
+            "by_sku": by_sku,
+            "attempts": attempts,
+        },
+        event_ids=[a["event_id"] for a in attempts],
+    )
+
+
 def get_wait_graph(ctx: ToolContext, at: str, lookback_s: float = 60) -> ToolResult:
     t = datetime.fromisoformat(at)
     states = ctx.store.query_events(start=t - timedelta(seconds=lookback_s), end=t, event_types=["agv_state"], limit=MAX_EVENTS)

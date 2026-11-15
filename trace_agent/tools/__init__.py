@@ -1,8 +1,8 @@
 """Tool registry: maps tool names to functions and the JSON schemas the model sees.
 
-Implemented: get_events, check_order, get_wait_graph.
+Implemented: get_events, check_order, get_wait_graph, get_pick_attempts.
 TODO (see docs/agent-spec.md): get_metric, compare_to_baseline, what_changed_before,
-get_pick_attempts, find_similar_incidents, run_library_test, ask_camera.
+find_similar_incidents, run_library_test, ask_camera.
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from typing import Any, Callable
 
 from ..schema import ToolResult
 from .context import ToolContext
-from .core import check_order, get_events, get_wait_graph
+from .core import check_order, get_events, get_pick_attempts, get_wait_graph
 
 ToolFn = Callable[..., ToolResult]
 
@@ -47,6 +47,22 @@ TOOLS: dict[str, tuple[ToolFn, dict[str, Any]]] = {
                     "max_gap_s": {"type": "number"},
                 },
                 "required": ["event_a", "event_b"],
+            },
+        },
+    ),
+    "get_pick_attempts": (
+        get_pick_attempts,
+        {
+            "name": "get_pick_attempts",
+            "description": "Pick attempts with pose hash, retry index, vacuum, seal time, outcome and SKU, plus per-SKU failure counts and the longest same-pose failure streak.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "entity": {"type": "string", "description": "picker entity id"},
+                    "start": {"type": "string", "description": "ISO timestamp; defaults to incident window start"},
+                    "end": {"type": "string", "description": "ISO timestamp; defaults to incident window end"},
+                    "sku": {"type": "string", "description": "filter to one SKU"},
+                },
             },
         },
     ),

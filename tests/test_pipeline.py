@@ -7,7 +7,7 @@ import json
 from trace_agent.library import Library
 from trace_agent.llm import LLMResponse, ScriptedLLM, ToolCall
 from trace_agent.pipeline import run_incident
-from trace_agent.sim import dead_zone_scenario, deadlock_scenario
+from trace_agent.sim import dead_zone_scenario, deadlock_scenario, grasp_retry_loop_scenario
 from trace_agent.tools import ToolContext, run_tool
 
 
@@ -42,6 +42,26 @@ def test_check_order():
     stop = sc.store.query_events(event_types=["agv_state"])[0]
     res = run_tool("check_order", ctx, {"event_a": disc.event_id, "event_b": stop.event_id})
     assert res.data["a_before_b"] and res.data["gap_s"] == 10.0
+
+
+def test_get_pick_attempts_finds_retry_loop():
+    sc = grasp_retry_loop_scenario()
+    res = run_tool("get_pick_attempts", _ctx(sc), {"entity": "PICK-01"})
+    assert res.ok and res.data["count"] == 13 and res.data["failed"] == 8
+    assert res.data["max_same_pose_fail_streak"] == 8
+    assert res.data["by_sku"]["SKU-4471"] == {"attempts": 8, "failed": 8}
+    assert res.data["by_sku"]["SKU-BOX-S"]["failed"] == 0
+    assert len(res.event_ids) == 13
+
+    sku_only = run_tool("get_pick_attempts", _ctx(sc), {"sku": "SKU-4471"})
+    assert sku_only.data["count"] == 8 and sku_only.data["distinct_pose_hashes"] == 1
+
+
+def test_retry_loop_scenario_shape():
+    sc = grasp_retry_loop_scenario()
+    assert sc.truth.cause_id == "grasp_retry_loop"
+    assert sc.incident.symptom == "pick_failures"
+    assert Library.load().get("grasp_retry_loop") is not None
 
 
 def _deadlock_script():

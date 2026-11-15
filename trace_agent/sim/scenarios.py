@@ -100,5 +100,35 @@ def dead_zone_scenario(seed: int = 0) -> Scenario:
     return b.build("dead_zone", zone, inc, "network_dead_zone")
 
 
-# TODO: grasp_retry_loop_scenario, upstream_starvation_scenario, and parameterized variation.
-SCENARIOS = {"deadlock": deadlock_scenario, "dead_zone": dead_zone_scenario}
+def grasp_retry_loop_scenario(seed: int = 0) -> Scenario:
+    """PICK-01 retries the identical failing grasp on one bin; other SKUs pick fine."""
+    zone = "A"
+    b = _Builder(seed)
+    b.background(zone)
+
+    def ok_vac() -> float:
+        return round(79 + b.rng.uniform(-2, 2), 1)
+
+    for i, sec in enumerate((20, 50, 80)):
+        b.add(sec, "picker", "PICK-01", zone, "pick_attempt", task_id=f"T-20{i}", sku="SKU-BOX-S",
+              pose_hash=f"ph-a{i}", retry_index=0, vacuum_kpa=ok_vac(), seal_time_ms=120, outcome="success")
+    for r in range(8):
+        b.add(110 + 20 * r, "picker", "PICK-01", zone, "pick_attempt", task_id="T-210", sku="SKU-4471",
+              pose_hash="ph-9f3a", retry_index=r, vacuum_kpa=ok_vac(), seal_time_ms=130, outcome="fail_no_lift")
+    b.add(290, "picker", "PICK-01", zone, "routed_to_manual", task_id="T-210", sku="SKU-4471", after_retries=8)
+    b.add(320, "palletizer", "PAL-02", zone, "idle_starved", awaiting_task="T-210")
+    for i, sec in enumerate((360, 400)):
+        b.add(sec, "picker", "PICK-01", zone, "pick_attempt", task_id=f"T-21{i + 1}", sku="SKU-JAR-M",
+              pose_hash=f"ph-b{i}", retry_index=0, vacuum_kpa=ok_vac(), seal_time_ms=118, outcome="success")
+    inc = Incident(incident_id=f"INC-RL-{seed}", symptom="pick_failures", primary_entity="PICK-01", zone=zone,
+                   window_start=BASE, window_end=BASE + timedelta(minutes=15),
+                   detector_hits=["repeated_failed_picks_same_task"])
+    return b.build("grasp_retry_loop", zone, inc, "grasp_retry_loop")
+
+
+# TODO: remaining failure-mode scenarios and parameterized variation (fleet size, noise, missing sources).
+SCENARIOS = {
+    "deadlock": deadlock_scenario,
+    "dead_zone": dead_zone_scenario,
+    "grasp_retry_loop": grasp_retry_loop_scenario,
+}

@@ -1,0 +1,30 @@
+id: grasp_retry_loop
+name: Grasp retry loop
+description: The picker retries the identical failing grasp on an unchanged bin, because the sensor input does not change, until a timeout or manual routing.
+applies_to: [picker]
+symptoms: [pick_failures, station_starved, throughput_drop]
+support:
+  - id: same_pose_repeat
+    desc: Three or more consecutive failed attempts with the same pose hash on one task
+    test: run_library_test
+    weight: strong
+  - id: single_task_concentration
+    desc: Failures concentrated in one task and bin while other tasks succeed
+    test: get_pick_attempts
+    weight: moderate
+  - id: routed_to_manual
+    desc: The task was routed to a human after repeated retries
+    test: get_events
+    weight: weak
+refute:
+  - id: pose_varied
+    desc: Failed attempts use different pose hashes, so the grasp is being recomputed each time
+    test: get_pick_attempts
+    weight: strong
+  - id: vacuum_declining
+    desc: Vacuum readings decline across attempts and SKUs, pointing to hardware wear instead
+    test: get_metric
+    weight: moderate
+playbooks: [perturb_bin_on_retry, reimage_after_n_failures, grasp_blacklist, route_to_manual_after_n]
+leading_indicators: [retry_rate, same_pose_streak]
+required_sources: [picker]

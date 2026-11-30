@@ -1,0 +1,4102 @@
+[
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 950815302,
+      "task_mean_interval_s": 5.122,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0000",
+    "kind": "normal",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [
+        {
+          "duration_s": 205,
+          "kind": "vacuum_leak",
+          "severity": 0.267,
+          "start_s": 553,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 586372009,
+      "task_mean_interval_s": 6.767,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0001",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2918691400,
+      "task_mean_interval_s": 5.228,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0002",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 180,
+          "kind": "vacuum_leak",
+          "severity": 0.967,
+          "start_s": 920,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3476515941,
+      "task_mean_interval_s": 4.798,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0003",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2466492717,
+      "task_mean_interval_s": 4.023,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0004",
+    "kind": "normal",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 195,
+          "kind": "vacuum_leak",
+          "severity": 0.467,
+          "start_s": 880,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2520267167,
+      "task_mean_interval_s": 5.368,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0005",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 48559901,
+      "task_mean_interval_s": 6.392,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0006",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [
+        {
+          "duration_s": 116,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 1579,
+          "targets": [
+            "agv_1",
+            "agv_3",
+            "agv_4"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1228951297,
+      "task_mean_interval_s": 4.034,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0007",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [
+        {
+          "duration_s": 163,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 940,
+          "targets": [
+            "agv_0",
+            "agv_4",
+            "agv_2"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2055708620,
+      "task_mean_interval_s": 6.311,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0008",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 153,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 1153,
+          "targets": [
+            "agv_1",
+            "agv_3",
+            "agv_2"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1898011709,
+      "task_mean_interval_s": 3.955,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0009",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2436108292,
+      "task_mean_interval_s": 3.532,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0010",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 787233681,
+      "task_mean_interval_s": 6.051,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0011",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 187,
+          "kind": "vacuum_leak",
+          "severity": 0.567,
+          "start_s": 1572,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3967442048,
+      "task_mean_interval_s": 6.172,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0012",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3106458719,
+      "task_mean_interval_s": 4.657,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0013",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 194,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 1502,
+          "targets": [
+            "agv_4",
+            "agv_3",
+            "agv_1"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2877022926,
+      "task_mean_interval_s": 3.099,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0014",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3589080728,
+      "task_mean_interval_s": 5.217,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0015",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 159,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 2921,
+          "targets": [
+            "agv_4",
+            "agv_2",
+            "agv_1"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 593908664,
+      "task_mean_interval_s": 4.817,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0016",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 220,
+          "kind": "vacuum_leak",
+          "severity": 0.933,
+          "start_s": 575,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2704373710,
+      "task_mean_interval_s": 6.75,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0017",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1530607705,
+      "task_mean_interval_s": 5.855,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0018",
+    "kind": "normal",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [
+        {
+          "duration_s": 105,
+          "kind": "vacuum_leak",
+          "severity": 0.667,
+          "start_s": 1544,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3789501878,
+      "task_mean_interval_s": 3.933,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0019",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1885933651,
+      "task_mean_interval_s": 3.996,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0020",
+    "kind": "normal",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3323079271,
+      "task_mean_interval_s": 3.651,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0021",
+    "kind": "normal",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 240,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 1172,
+          "targets": [
+            "agv_3",
+            "agv_2",
+            "agv_1"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 840904418,
+      "task_mean_interval_s": 3.895,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0022",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 869855949,
+      "task_mean_interval_s": 6.503,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0023",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 128,
+          "kind": "vacuum_leak",
+          "severity": 0.833,
+          "start_s": 1762,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 8926928,
+      "task_mean_interval_s": 4.096,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0024",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1111307217,
+      "task_mean_interval_s": 5.073,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0025",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1299426077,
+      "task_mean_interval_s": 6.938,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0026",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 380587245,
+      "task_mean_interval_s": 6.937,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0027",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 160,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 675,
+          "targets": [
+            "agv_0",
+            "agv_3",
+            "agv_2"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2560856055,
+      "task_mean_interval_s": 5.533,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0028",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 198,
+          "kind": "vacuum_leak",
+          "severity": 0.7,
+          "start_s": 2639,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1176541732,
+      "task_mean_interval_s": 4.622,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0029",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 103,
+          "kind": "vacuum_leak",
+          "severity": 0.4,
+          "start_s": 810,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3595969286,
+      "task_mean_interval_s": 4.732,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0030",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [
+        {
+          "duration_s": 178,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 544,
+          "targets": [
+            "agv_4",
+            "agv_2",
+            "agv_3"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3416913777,
+      "task_mean_interval_s": 5.168,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0031",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 690994349,
+      "task_mean_interval_s": 6.314,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0032",
+    "kind": "normal",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 227,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 2707,
+          "targets": [
+            "agv_4",
+            "agv_3",
+            "agv_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1218153008,
+      "task_mean_interval_s": 5.035,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0033",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 187,
+          "kind": "vacuum_leak",
+          "severity": 0.667,
+          "start_s": 1220,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2167181849,
+      "task_mean_interval_s": 4.525,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0034",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 202,
+          "kind": "vacuum_leak",
+          "severity": 0.3,
+          "start_s": 440,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1039072503,
+      "task_mean_interval_s": 5.77,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0035",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 106,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 1707,
+          "targets": [
+            "agv_0",
+            "agv_1",
+            "agv_2"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2014848273,
+      "task_mean_interval_s": 5.154,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0036",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [
+        {
+          "duration_s": 185,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 383,
+          "targets": [
+            "agv_1",
+            "agv_4",
+            "agv_3"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2485434566,
+      "task_mean_interval_s": 5.324,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0037",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 166466746,
+      "task_mean_interval_s": 5.145,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0038",
+    "kind": "normal",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2314273279,
+      "task_mean_interval_s": 6.081,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0039",
+    "kind": "normal",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3497164676,
+      "task_mean_interval_s": 6.753,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0040",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 125,
+          "kind": "vacuum_leak",
+          "severity": 0.867,
+          "start_s": 1776,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1822703099,
+      "task_mean_interval_s": 6.789,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0041",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3727845624,
+      "task_mean_interval_s": 5.64,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0042",
+    "kind": "normal",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3478892485,
+      "task_mean_interval_s": 5.818,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0043",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2477681380,
+      "task_mean_interval_s": 4.292,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0044",
+    "kind": "normal",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3286056407,
+      "task_mean_interval_s": 5.226,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0045",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 155,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 2079,
+          "targets": [
+            "agv_2",
+            "agv_4",
+            "agv_1"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2701366892,
+      "task_mean_interval_s": 4.086,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0046",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1882609829,
+      "task_mean_interval_s": 4.925,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0047",
+    "kind": "normal",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2165287596,
+      "task_mean_interval_s": 6.187,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0048",
+    "kind": "normal",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 198,
+          "kind": "vacuum_leak",
+          "severity": 0.233,
+          "start_s": 2247,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1107666006,
+      "task_mean_interval_s": 6.199,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0049",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 99,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 1023,
+          "targets": [
+            "agv_3",
+            "agv_0",
+            "agv_4"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 4113130131,
+      "task_mean_interval_s": 3.527,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0050",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 147,
+          "kind": "vacuum_leak",
+          "severity": 0.8,
+          "start_s": 1199,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1845108224,
+      "task_mean_interval_s": 3.831,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0051",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 457103713,
+      "task_mean_interval_s": 4.849,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0052",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 562451368,
+      "task_mean_interval_s": 6.159,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0053",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 110,
+          "kind": "vacuum_leak",
+          "severity": 0.333,
+          "start_s": 1686,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 253214657,
+      "task_mean_interval_s": 3.664,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0054",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 207,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 972,
+          "targets": [
+            "agv_0",
+            "agv_4",
+            "agv_3"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3082453694,
+      "task_mean_interval_s": 5.625,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0055",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 116,
+          "kind": "vacuum_leak",
+          "severity": 0.567,
+          "start_s": 982,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1298122311,
+      "task_mean_interval_s": 6.387,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0056",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 200,
+          "kind": "vacuum_leak",
+          "severity": 0.333,
+          "start_s": 551,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3376627939,
+      "task_mean_interval_s": 3.28,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0057",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 239,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 1369,
+          "targets": [
+            "agv_2",
+            "agv_4",
+            "agv_3"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1555555518,
+      "task_mean_interval_s": 3.554,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0058",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 993837700,
+      "task_mean_interval_s": 4.918,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0059",
+    "kind": "normal",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 118,
+          "kind": "vacuum_leak",
+          "severity": 0.733,
+          "start_s": 2551,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2413784311,
+      "task_mean_interval_s": 5.263,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0060",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 664332254,
+      "task_mean_interval_s": 5.969,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0061",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [
+        {
+          "duration_s": 179,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 636,
+          "targets": [
+            "agv_3",
+            "agv_0",
+            "agv_1"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3239402513,
+      "task_mean_interval_s": 3.832,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0062",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [
+        {
+          "duration_s": 110,
+          "kind": "vacuum_leak",
+          "severity": 0.733,
+          "start_s": 1280,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2184342435,
+      "task_mean_interval_s": 6.199,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0063",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [
+        {
+          "duration_s": 227,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 921,
+          "targets": [
+            "agv_0",
+            "agv_4",
+            "agv_1"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 4235100439,
+      "task_mean_interval_s": 4.728,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0064",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2637494340,
+      "task_mean_interval_s": 5.52,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0065",
+    "kind": "normal",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 179,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 978,
+          "targets": [
+            "agv_3",
+            "agv_4",
+            "agv_1"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3559632406,
+      "task_mean_interval_s": 5.747,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0066",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [
+        {
+          "duration_s": 109,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 1411,
+          "targets": [
+            "agv_4",
+            "agv_3",
+            "agv_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2830157405,
+      "task_mean_interval_s": 5.05,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0067",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 187,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 480,
+          "targets": [
+            "agv_0",
+            "agv_3",
+            "agv_2"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1736129701,
+      "task_mean_interval_s": 6.732,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0068",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 857777867,
+      "task_mean_interval_s": 5.924,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0069",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1992907822,
+      "task_mean_interval_s": 3.193,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0070",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [
+        {
+          "duration_s": 169,
+          "kind": "vacuum_leak",
+          "severity": 0.767,
+          "start_s": 1269,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2176621773,
+      "task_mean_interval_s": 5.728,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0071",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 530908082,
+      "task_mean_interval_s": 6.03,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0072",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 168,
+          "kind": "vacuum_leak",
+          "severity": 0.967,
+          "start_s": 913,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2904848159,
+      "task_mean_interval_s": 6.854,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0073",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 152,
+          "kind": "vacuum_leak",
+          "severity": 0.533,
+          "start_s": 520,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2614148093,
+      "task_mean_interval_s": 6.797,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0074",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 698886734,
+      "task_mean_interval_s": 4.714,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0075",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 223,
+          "kind": "vacuum_leak",
+          "severity": 0.267,
+          "start_s": 2190,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 392862941,
+      "task_mean_interval_s": 3.013,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0076",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2003104152,
+      "task_mean_interval_s": 4.892,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0077",
+    "kind": "normal",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3039689201,
+      "task_mean_interval_s": 3.485,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0078",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 317763862,
+      "task_mean_interval_s": 4.64,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0079",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2326588309,
+      "task_mean_interval_s": 4.431,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0080",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 683516074,
+      "task_mean_interval_s": 4.548,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0081",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1628470698,
+      "task_mean_interval_s": 3.113,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0082",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [
+        {
+          "duration_s": 169,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 1540,
+          "targets": [
+            "agv_0",
+            "agv_4",
+            "agv_2"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 958522382,
+      "task_mean_interval_s": 6.497,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0083",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3680754598,
+      "task_mean_interval_s": 4.876,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0084",
+    "kind": "normal",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 111,
+          "kind": "vacuum_leak",
+          "severity": 0.4,
+          "start_s": 1271,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 359636380,
+      "task_mean_interval_s": 3.274,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0085",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1911611343,
+      "task_mean_interval_s": 5.543,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0086",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 815351741,
+      "task_mean_interval_s": 3.161,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0087",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3073043310,
+      "task_mean_interval_s": 6.96,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0088",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [
+        {
+          "duration_s": 202,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 1718,
+          "targets": [
+            "agv_4",
+            "agv_2",
+            "agv_1"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3902471953,
+      "task_mean_interval_s": 5.15,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0089",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 234,
+          "kind": "vacuum_leak",
+          "severity": 0.633,
+          "start_s": 380,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 880685184,
+      "task_mean_interval_s": 3.524,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0090",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2890866727,
+      "task_mean_interval_s": 4.162,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0091",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 96,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 2230,
+          "targets": [
+            "agv_2",
+            "agv_3",
+            "agv_1"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2948944117,
+      "task_mean_interval_s": 3.881,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0092",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 4013754379,
+      "task_mean_interval_s": 5.464,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0093",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1034345985,
+      "task_mean_interval_s": 4.32,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0094",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 158,
+          "kind": "vacuum_leak",
+          "severity": 0.9,
+          "start_s": 1013,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3659084019,
+      "task_mean_interval_s": 5.407,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0095",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 117,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 1832,
+          "targets": [
+            "agv_4",
+            "agv_2",
+            "agv_1"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3301672937,
+      "task_mean_interval_s": 3.238,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0096",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2332659997,
+      "task_mean_interval_s": 4.164,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0097",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 156,
+          "kind": "vacuum_leak",
+          "severity": 0.8,
+          "start_s": 515,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1535936418,
+      "task_mean_interval_s": 3.159,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0098",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 187703001,
+      "task_mean_interval_s": 5.111,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0099",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 208,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 1731,
+          "targets": [
+            "agv_0",
+            "agv_1",
+            "agv_4"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1089974194,
+      "task_mean_interval_s": 6.107,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0100",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1758859004,
+      "task_mean_interval_s": 5.284,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0101",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3508549866,
+      "task_mean_interval_s": 4.601,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0102",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 120,
+          "kind": "vacuum_leak",
+          "severity": 0.767,
+          "start_s": 1340,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2950942683,
+      "task_mean_interval_s": 6.207,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0103",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1138026628,
+      "task_mean_interval_s": 5.935,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0104",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 185,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 1472,
+          "targets": [
+            "agv_2",
+            "agv_0",
+            "agv_4"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3459467448,
+      "task_mean_interval_s": 6.279,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0105",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1080532592,
+      "task_mean_interval_s": 6.357,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0106",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2580130866,
+      "task_mean_interval_s": 3.126,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0107",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 109,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 988,
+          "targets": [
+            "agv_1",
+            "agv_3",
+            "agv_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2729878497,
+      "task_mean_interval_s": 5.48,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0108",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 582995227,
+      "task_mean_interval_s": 4.733,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0109",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3955387363,
+      "task_mean_interval_s": 5.583,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0110",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1045382375,
+      "task_mean_interval_s": 4.52,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0111",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1812000124,
+      "task_mean_interval_s": 6.512,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0112",
+    "kind": "normal",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2872411528,
+      "task_mean_interval_s": 3.771,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0113",
+    "kind": "normal",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2623202391,
+      "task_mean_interval_s": 4.781,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0114",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2976943288,
+      "task_mean_interval_s": 5.442,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0115",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 100,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 2038,
+          "targets": [
+            "agv_1",
+            "agv_3",
+            "agv_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 4198782071,
+      "task_mean_interval_s": 3.154,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0116",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 210,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 1141,
+          "targets": [
+            "agv_0",
+            "agv_2",
+            "agv_3"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2117843099,
+      "task_mean_interval_s": 3.251,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0117",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3964241079,
+      "task_mean_interval_s": 3.352,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0118",
+    "kind": "normal",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 156,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 509,
+          "targets": [
+            "agv_2",
+            "agv_4",
+            "agv_3"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1470571753,
+      "task_mean_interval_s": 5.045,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0119",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 165,
+          "kind": "vacuum_leak",
+          "severity": 0.367,
+          "start_s": 533,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2534266209,
+      "task_mean_interval_s": 5.281,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0120",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2594961835,
+      "task_mean_interval_s": 4.023,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0121",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [
+        {
+          "duration_s": 230,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 755,
+          "targets": [
+            "agv_2",
+            "agv_4",
+            "agv_1"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3358962869,
+      "task_mean_interval_s": 6.459,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0122",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1263007967,
+      "task_mean_interval_s": 5.439,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0123",
+    "kind": "normal",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1333385825,
+      "task_mean_interval_s": 5.618,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0124",
+    "kind": "normal",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 115,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 518,
+          "targets": [
+            "agv_1",
+            "agv_0",
+            "agv_4"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1807969845,
+      "task_mean_interval_s": 5.258,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0125",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1599690028,
+      "task_mean_interval_s": 4.535,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0126",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2607077965,
+      "task_mean_interval_s": 4.934,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0127",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 200,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 716,
+          "targets": [
+            "agv_2",
+            "agv_3",
+            "agv_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3429023175,
+      "task_mean_interval_s": 3.876,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0128",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 220,
+          "kind": "vacuum_leak",
+          "severity": 0.367,
+          "start_s": 1785,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2808239263,
+      "task_mean_interval_s": 3.69,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0129",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 233,
+          "kind": "vacuum_leak",
+          "severity": 0.2,
+          "start_s": 1927,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3792479094,
+      "task_mean_interval_s": 3.939,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0130",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 368794422,
+      "task_mean_interval_s": 3.113,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0131",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1153962894,
+      "task_mean_interval_s": 5.689,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0132",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1963594190,
+      "task_mean_interval_s": 3.554,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0133",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 196,
+          "kind": "vacuum_leak",
+          "severity": 0.433,
+          "start_s": 406,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 301667028,
+      "task_mean_interval_s": 4.536,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0134",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2151612359,
+      "task_mean_interval_s": 4.278,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0135",
+    "kind": "normal",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 100,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 409,
+          "targets": [
+            "agv_1",
+            "agv_4",
+            "agv_2"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 752640969,
+      "task_mean_interval_s": 4.854,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0136",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 101,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 429,
+          "targets": [
+            "agv_2",
+            "agv_4",
+            "agv_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3970927510,
+      "task_mean_interval_s": 4.694,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0137",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 146,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 1089,
+          "targets": [
+            "agv_0",
+            "agv_3",
+            "agv_1"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2422231603,
+      "task_mean_interval_s": 5.668,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0138",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1972977099,
+      "task_mean_interval_s": 3.419,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0139",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1407434613,
+      "task_mean_interval_s": 3.012,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0140",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 4227923586,
+      "task_mean_interval_s": 6.623,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0141",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 209,
+          "kind": "vacuum_leak",
+          "severity": 0.467,
+          "start_s": 1078,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2126540064,
+      "task_mean_interval_s": 6.149,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0142",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 238,
+          "kind": "vacuum_leak",
+          "severity": 0.933,
+          "start_s": 531,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2987145497,
+      "task_mean_interval_s": 5.205,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0143",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 279295596,
+      "task_mean_interval_s": 4.882,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0144",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1574507384,
+      "task_mean_interval_s": 3.558,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0145",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2001542408,
+      "task_mean_interval_s": 5.392,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0146",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 193,
+          "kind": "vacuum_leak",
+          "severity": 0.5,
+          "start_s": 569,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3930693846,
+      "task_mean_interval_s": 3.169,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0147",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3067873396,
+      "task_mean_interval_s": 5.184,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0148",
+    "kind": "normal",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 126,
+          "kind": "vacuum_leak",
+          "severity": 0.533,
+          "start_s": 984,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3942259944,
+      "task_mean_interval_s": 6.253,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0149",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3707406480,
+      "task_mean_interval_s": 4.598,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0150",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2110939513,
+      "task_mean_interval_s": 4.545,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0151",
+    "kind": "normal",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3579347792,
+      "task_mean_interval_s": 3.944,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0152",
+    "kind": "normal",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 199,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 1475,
+          "targets": [
+            "agv_3",
+            "agv_4",
+            "agv_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2893809239,
+      "task_mean_interval_s": 6.951,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0153",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 171,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 1100,
+          "targets": [
+            "agv_4",
+            "agv_3",
+            "agv_2"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 4116163989,
+      "task_mean_interval_s": 6.741,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0154",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 148,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 615,
+          "targets": [
+            "agv_3",
+            "agv_1",
+            "agv_2"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3268859529,
+      "task_mean_interval_s": 4.495,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0155",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 185,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 574,
+          "targets": [
+            "agv_2",
+            "agv_1",
+            "agv_3"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2411873880,
+      "task_mean_interval_s": 3.776,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0156",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3497118294,
+      "task_mean_interval_s": 3.81,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0157",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 233,
+          "kind": "vacuum_leak",
+          "severity": 0.3,
+          "start_s": 1229,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3417004801,
+      "task_mean_interval_s": 6.682,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0158",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2543782298,
+      "task_mean_interval_s": 5.758,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0159",
+    "kind": "normal",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 167,
+          "kind": "vacuum_leak",
+          "severity": 0.6,
+          "start_s": 711,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2512684370,
+      "task_mean_interval_s": 4.472,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0160",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 213,
+          "kind": "vacuum_leak",
+          "severity": 0.233,
+          "start_s": 2064,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2563987842,
+      "task_mean_interval_s": 4.272,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0161",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2741749158,
+      "task_mean_interval_s": 4.95,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0162",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 220,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 564,
+          "targets": [
+            "agv_1",
+            "agv_0",
+            "agv_2"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1784935447,
+      "task_mean_interval_s": 6.017,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0163",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 207,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 2231,
+          "targets": [
+            "agv_3",
+            "agv_1",
+            "agv_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1104519467,
+      "task_mean_interval_s": 6.358,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0164",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3182134460,
+      "task_mean_interval_s": 3.277,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0165",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3358760194,
+      "task_mean_interval_s": 6.816,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0166",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 220,
+          "kind": "vacuum_leak",
+          "severity": 0.9,
+          "start_s": 727,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2369830355,
+      "task_mean_interval_s": 3.632,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0167",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1743987750,
+      "task_mean_interval_s": 3.229,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0168",
+    "kind": "normal",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 140,
+          "kind": "vacuum_leak",
+          "severity": 0.633,
+          "start_s": 1191,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 471937071,
+      "task_mean_interval_s": 5.55,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0169",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2988374717,
+      "task_mean_interval_s": 3.41,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0170",
+    "kind": "normal",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2744124550,
+      "task_mean_interval_s": 5.798,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0171",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 137,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 2696,
+          "targets": [
+            "agv_3",
+            "agv_0",
+            "agv_4"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2561487004,
+      "task_mean_interval_s": 6.929,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0172",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1294264817,
+      "task_mean_interval_s": 6.695,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0173",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 126,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 2278,
+          "targets": [
+            "agv_1",
+            "agv_3",
+            "agv_4"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 91367222,
+      "task_mean_interval_s": 5.028,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0174",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 160,
+          "kind": "vacuum_leak",
+          "severity": 0.833,
+          "start_s": 987,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1425768909,
+      "task_mean_interval_s": 4.847,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0175",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [
+        {
+          "duration_s": 155,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 688,
+          "targets": [
+            "agv_1",
+            "agv_3",
+            "agv_2"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 4005145233,
+      "task_mean_interval_s": 3.749,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0176",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 227,
+          "kind": "vacuum_leak",
+          "severity": 0.2,
+          "start_s": 524,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2676000237,
+      "task_mean_interval_s": 5.985,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0177",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1138057287,
+      "task_mean_interval_s": 4.03,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0178",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3005752184,
+      "task_mean_interval_s": 3.933,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0179",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1267496895,
+      "task_mean_interval_s": 5.466,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0180",
+    "kind": "normal",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 155,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 2583,
+          "targets": [
+            "agv_2",
+            "agv_1",
+            "agv_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 4046738013,
+      "task_mean_interval_s": 4.275,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0181",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 127,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 863,
+          "targets": [
+            "agv_4",
+            "agv_2",
+            "agv_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2312911014,
+      "task_mean_interval_s": 5.627,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0182",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3142712545,
+      "task_mean_interval_s": 6.433,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0183",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1128918939,
+      "task_mean_interval_s": 4.059,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0184",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1529410662,
+      "task_mean_interval_s": 3.452,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0185",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1147710744,
+      "task_mean_interval_s": 5.971,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0186",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 101,
+          "kind": "vacuum_leak",
+          "severity": 0.6,
+          "start_s": 687,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 436073025,
+      "task_mean_interval_s": 4.419,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0187",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 143,
+          "kind": "vacuum_leak",
+          "severity": 0.7,
+          "start_s": 964,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3512563360,
+      "task_mean_interval_s": 5.207,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0188",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 245297903,
+      "task_mean_interval_s": 5.153,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0189",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 208,
+          "kind": "vacuum_leak",
+          "severity": 0.5,
+          "start_s": 644,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 625901192,
+      "task_mean_interval_s": 5.006,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0190",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 198,
+          "kind": "vacuum_leak",
+          "severity": 1.0,
+          "start_s": 1995,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2478033992,
+      "task_mean_interval_s": 4.519,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0191",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 91,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 2895,
+          "targets": [
+            "agv_3",
+            "agv_2",
+            "agv_4"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 662013944,
+      "task_mean_interval_s": 5.181,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0192",
+    "kind": "deadlock",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 2400,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1466271152,
+      "task_mean_interval_s": 6.122,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0193",
+    "kind": "normal",
+    "split": "train"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 184,
+          "kind": "vacuum_leak",
+          "severity": 1.0,
+          "start_s": 1298,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1138930400,
+      "task_mean_interval_s": 3.139,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0194",
+    "kind": "vacuum_leak",
+    "split": "test"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1316671004,
+      "task_mean_interval_s": 6.158,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0195",
+    "kind": "normal",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 223,
+          "kind": "vacuum_leak",
+          "severity": 0.433,
+          "start_s": 1483,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3426715359,
+      "task_mean_interval_s": 6.876,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0196",
+    "kind": "vacuum_leak",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 168,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 770,
+          "targets": [
+            "agv_2",
+            "agv_0",
+            "agv_1"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3496481231,
+      "task_mean_interval_s": 5.604,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0197",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 198,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 1207,
+          "targets": [
+            "agv_2",
+            "agv_1",
+            "agv_3"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 542853451,
+      "task_mean_interval_s": 5.004,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0198",
+    "kind": "deadlock",
+    "split": "validation"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 130,
+          "kind": "vacuum_leak",
+          "severity": 0.867,
+          "start_s": 846,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3004911073,
+      "task_mean_interval_s": 5.987,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0199",
+    "kind": "vacuum_leak",
+    "split": "test"
+  }
+]

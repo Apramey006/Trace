@@ -1,0 +1,14 @@
+realistic_operation: false  # Legacy short smoke-test fixture
+seed: 42
+duration_s: 180
+task_mean_interval_s: 3
+faults:
+  - kind: deadlock
+    start_s: 40
+    duration_s: 60
+    targets: [agv_0, agv_1, agv_2]
+  - kind: vacuum_leak
+    start_s: 50
+    duration_s: 70
+    severity: 0.7
+    targets: [picker_0]

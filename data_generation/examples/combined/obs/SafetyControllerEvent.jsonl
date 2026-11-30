@@ -1,0 +1,6 @@
+{"action":"warning","event":"stall","robot_id":"agv_0","schema_version":"draft-1","sequence":1166,"task_id":"task_000013","time_s":50.0,"timestamp":"2026-01-01T00:00:50+00:00","zone":"home_0"}
+{"action":"warning","event":"stall","robot_id":"agv_1","schema_version":"draft-1","sequence":1170,"task_id":"task_000014","time_s":50.0,"timestamp":"2026-01-01T00:00:50+00:00","zone":"home_1"}
+{"action":"warning","event":"stall","robot_id":"agv_2","schema_version":"draft-1","sequence":1174,"task_id":"task_000015","time_s":50.0,"timestamp":"2026-01-01T00:00:50+00:00","zone":"home_2"}
+{"action":"clear","event":"stall_cleared","robot_id":"agv_0","schema_version":"draft-1","sequence":2476,"task_id":null,"time_s":100.0,"timestamp":"2026-01-01T00:01:40+00:00","zone":"home_0"}
+{"action":"clear","event":"stall_cleared","robot_id":"agv_1","schema_version":"draft-1","sequence":2479,"task_id":null,"time_s":100.0,"timestamp":"2026-01-01T00:01:40+00:00","zone":"home_1"}
+{"action":"clear","event":"stall_cleared","robot_id":"agv_2","schema_version":"draft-1","sequence":2482,"task_id":null,"time_s":100.0,"timestamp":"2026-01-01T00:01:40+00:00","zone":"home_2"}

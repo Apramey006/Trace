@@ -1,0 +1,120 @@
+{
+  "normal": {
+    "records": {
+      "NetworkHealthSample": 1080,
+      "FleetRoutePlan": 655,
+      "VisionObservation": 11,
+      "WarehouseTaskEvent": 143,
+      "GripperSensorSample": 508,
+      "GraspAttempt": 11,
+      "RobotState": 1080,
+      "SafetyControllerEvent": 0
+    },
+    "schema": "draft-1",
+    "kind": "normal",
+    "duration_s": 180.0,
+    "agents": 6,
+    "faults": 0,
+    "endpoint_records": 1,
+    "causal": "no injected fault or wait cycle"
+  },
+  "deadlock": {
+    "records": {
+      "NetworkHealthSample": 1080,
+      "FleetRoutePlan": 674,
+      "VisionObservation": 11,
+      "WarehouseTaskEvent": 191,
+      "GripperSensorSample": 508,
+      "GraspAttempt": 11,
+      "RobotState": 1080,
+      "SafetyControllerEvent": 6
+    },
+    "schema": "draft-1",
+    "kind": "deadlock",
+    "duration_s": 180.0,
+    "agents": 6,
+    "faults": 1,
+    "endpoint_records": 1,
+    "cycle_samples": 60,
+    "negative_evidence": {
+      "latency_ms": {
+        "baseline_mean": 17.006099885043902,
+        "fault_mean": 16.717979434656872,
+        "absolute_difference": 0.28812045038703005,
+        "tolerance": 5,
+        "pass": true
+      },
+      "rssi_dbm": {
+        "baseline_mean": -55.20935014253556,
+        "fault_mean": -55.3620135903243,
+        "absolute_difference": 0.15266344778873986,
+        "tolerance": 5,
+        "pass": true
+      },
+      "packet_loss_fraction": {
+        "baseline_mean": 0.003076923076923077,
+        "fault_mean": 0.0031111111111111114,
+        "absolute_difference": 3.418803418803445e-05,
+        "tolerance": 0.025,
+        "pass": true
+      },
+      "confidence": {
+        "baseline_mean": 0.9472343742664732,
+        "fault_mean": null,
+        "absolute_difference": null,
+        "tolerance": 0.12,
+        "pass": null
+      }
+    }
+  },
+  "vacuum_leak": {
+    "records": {
+      "NetworkHealthSample": 1080,
+      "FleetRoutePlan": 1255,
+      "VisionObservation": 34,
+      "WarehouseTaskEvent": 280,
+      "GripperSensorSample": 1085,
+      "GraspAttempt": 33,
+      "RobotState": 1080,
+      "SafetyControllerEvent": 0
+    },
+    "schema": "draft-1",
+    "kind": "vacuum_leak",
+    "duration_s": 180.0,
+    "agents": 6,
+    "faults": 1,
+    "endpoint_records": 1,
+    "active_attempts": 16,
+    "seal_failures": 16,
+    "negative_evidence": {
+      "latency_ms": {
+        "baseline_mean": 14.49660697808415,
+        "fault_mean": 15.320905828272668,
+        "absolute_difference": 0.8242988501885176,
+        "tolerance": 5,
+        "pass": true
+      },
+      "rssi_dbm": {
+        "baseline_mean": -53.83663125637177,
+        "fault_mean": -53.7593896355182,
+        "absolute_difference": 0.07724162085357023,
+        "tolerance": 5,
+        "pass": true
+      },
+      "packet_loss_fraction": {
+        "baseline_mean": 0.0,
+        "fault_mean": 0.0,
+        "absolute_difference": 0.0,
+        "tolerance": 0.025,
+        "pass": true
+      },
+      "confidence": {
+        "baseline_mean": 0.9472343742664732,
+        "fault_mean": 0.9477468769945917,
+        "absolute_difference": 0.0005125027281185357,
+        "tolerance": 0.12,
+        "pass": true
+      }
+    }
+  }
+}

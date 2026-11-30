@@ -1,0 +1,7 @@
+realistic_operation: false  # Legacy short smoke-test fixture
+seed: 42
+duration_s: 180
+agv_count: 5
+picker_count: 1
+task_mean_interval_s: 6
+faults: []

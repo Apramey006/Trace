@@ -1,0 +1,13 @@
+[
+  {
+    "actual_end_s": 120.0,
+    "actual_start_s": 40.0,
+    "duration_s": 80.0,
+    "kind": "vacuum_leak",
+    "requested_start_s": 40.0,
+    "severity": 1.0,
+    "targets": [
+      "picker_0"
+    ]
+  }
+]

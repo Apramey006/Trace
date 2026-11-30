@@ -1,0 +1,26 @@
+[
+  {
+    "actual_end_s": 100.0,
+    "actual_start_s": 40.0,
+    "duration_s": 60.0,
+    "kind": "deadlock",
+    "requested_start_s": 40.0,
+    "severity": 1,
+    "targets": [
+      "agv_0",
+      "agv_1",
+      "agv_2"
+    ]
+  },
+  {
+    "actual_end_s": 120.0,
+    "actual_start_s": 50.0,
+    "duration_s": 70.0,
+    "kind": "vacuum_leak",
+    "requested_start_s": 50.0,
+    "severity": 0.7,
+    "targets": [
+      "picker_0"
+    ]
+  }
+]

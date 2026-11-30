@@ -1,0 +1,78 @@
+{
+  "normal": {
+    "completed": 33,
+    "failed": 0,
+    "censored": 1,
+    "unassigned_jobs": 0,
+    "cycle_samples": 0,
+    "records": {
+      "FleetRoutePlan": 655,
+      "WarehouseTaskEvent": 143,
+      "RobotState": 1080,
+      "GraspAttempt": 11,
+      "GripperSensorSample": 508,
+      "VisionObservation": 11,
+      "SafetyControllerEvent": 0,
+      "NetworkHealthSample": 1080
+    }
+  },
+  "deadlock": {
+    "completed": 33,
+    "failed": 3,
+    "censored": 1,
+    "unassigned_jobs": 0,
+    "cycle_samples": 60,
+    "records": {
+      "FleetRoutePlan": 674,
+      "WarehouseTaskEvent": 191,
+      "RobotState": 1080,
+      "GraspAttempt": 11,
+      "GripperSensorSample": 508,
+      "VisionObservation": 11,
+      "SafetyControllerEvent": 6,
+      "NetworkHealthSample": 1080
+    }
+  },
+  "vacuum_leak": {
+    "completed": 58,
+    "failed": 5,
+    "censored": 2,
+    "unassigned_jobs": 0,
+    "cycle_samples": 0,
+    "records": {
+      "FleetRoutePlan": 1255,
+      "WarehouseTaskEvent": 280,
+      "RobotState": 1080,
+      "GraspAttempt": 33,
+      "GripperSensorSample": 1085,
+      "VisionObservation": 34,
+      "SafetyControllerEvent": 0,
+      "NetworkHealthSample": 1080
+    }
+  },
+  "combined": {
+    "completed": 58,
+    "failed": 8,
+    "censored": 2,
+    "unassigned_jobs": 0,
+    "cycle_samples": 59,
+    "records": {
+      "FleetRoutePlan": 1272,
+      "WarehouseTaskEvent": 323,
+      "RobotState": 1080,
+      "GraspAttempt": 33,
+      "GripperSensorSample": 1085,
+      "VisionObservation": 34,
+      "SafetyControllerEvent": 6,
+      "NetworkHealthSample": 1080
+    }
+  },
+  "validation": {
+    "unit_tests_passed": 17,
+    "additional_combined_seeds_passed": [
+      0,
+      7,
+      19
+    ]
+  }
+}

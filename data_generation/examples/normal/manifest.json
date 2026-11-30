@@ -1,0 +1,31 @@
+{
+  "code_sha256": "c6f24b5532a4a8fabe0759aa2a0ac17a6352ca3e8d303aa0c394a9ea8b4c4f77",
+  "config_sha256": "5494b95dd0f0384392ec6d9c8e49bc7d7d7ac8e88c9d2da3f5c794e9a5c71601",
+  "duration_s": 180.0,
+  "package_versions": {
+    "PyYAML": "6.0.3",
+    "networkx": "3.4.2",
+    "numpy": "2.3.5",
+    "pydantic": "2.13.4",
+    "simpy": "4.1.1"
+  },
+  "schema_version": "draft-1",
+  "seed": 42,
+  "summary": {
+    "censored": 1,
+    "completed": 33,
+    "cycle_samples": 0,
+    "failed": 0,
+    "records": {
+      "FleetRoutePlan": 655,
+      "GraspAttempt": 11,
+      "GripperSensorSample": 508,
+      "NetworkHealthSample": 1080,
+      "RobotState": 1080,
+      "SafetyControllerEvent": 0,
+      "VisionObservation": 11,
+      "WarehouseTaskEvent": 143
+    },
+    "unassigned_jobs": 0
+  }
+}

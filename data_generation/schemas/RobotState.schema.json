@@ -1,0 +1,154 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "draft-1",
+      "default": "draft-1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sequence": {
+      "minimum": 0,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "timestamp": {
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "time_s": {
+      "minimum": 0,
+      "title": "Time S",
+      "type": "number"
+    },
+    "robot_id": {
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "task_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Task Id"
+    },
+    "robot_type": {
+      "enum": [
+        "agv",
+        "picker"
+      ],
+      "title": "Robot Type",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "IDLE",
+        "WAITING",
+        "MOVING",
+        "DETECT",
+        "APPROACH",
+        "SEAL",
+        "LIFT",
+        "VERIFY",
+        "PLACE",
+        "RETRY"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "node": {
+      "title": "Node",
+      "type": "string"
+    },
+    "position_m": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Position M",
+      "type": "array"
+    },
+    "velocity_mps": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Velocity Mps",
+      "type": "array"
+    },
+    "route": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Route",
+      "type": "array"
+    },
+    "segment_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Segment Id"
+    },
+    "blocked_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Blocked By"
+    },
+    "wait_s": {
+      "minimum": 0,
+      "title": "Wait S",
+      "type": "number"
+    },
+    "load_kg": {
+      "minimum": 0,
+      "title": "Load Kg",
+      "type": "number"
+    }
+  },
+  "required": [
+    "sequence",
+    "timestamp",
+    "time_s",
+    "robot_id",
+    "robot_type",
+    "status",
+    "node",
+    "position_m",
+    "velocity_mps",
+    "route",
+    "wait_s",
+    "load_kg"
+  ],
+  "title": "RobotState",
+  "type": "object"
+}

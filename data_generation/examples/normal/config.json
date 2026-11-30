@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "duration_s": 180.0,
+  "base_time": "2026-01-01T00:00:00Z",
+  "agv_count": 5,
+  "picker_count": 1,
+  "task_mean_interval_s": 6.0,
+  "task_timeout_s": 120.0,
+  "stall_threshold_s": 10.0,
+  "faults": []
+}

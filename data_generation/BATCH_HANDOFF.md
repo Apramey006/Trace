@@ -29,7 +29,7 @@ Windows activation: `.venv\Scripts\activate`. If a pinned dependency cannot be i
 | Vacuum leak | 0 | 25 | 25 | 50 |
 | Total | 70 | 65 | 65 | 200 |
 
-The split is a proposal for the normal-only Isolation Forest, not a 70/15/15 split of all data. Validation is for thresholds and model selection; test is held out. No model is trained here. Feature extraction is Muskan's responsibility; the existing build_features.py does not implement her complete feature contract and reads uncompressed JSONL only.
+The split is a proposal for the normal-only Isolation Forest, not a 70/15/15 split of all data. Validation is for thresholds and model selection; test is held out. No model is trained here. Feature extraction is Muskan's responsibility; the existing build_features.py does not implement her complete feature contract. It reads both JSONL and batch-compressed JSONL.gz observations, preferring plain JSONL if both exist.
 
 ## Changes and caveats
 
@@ -39,3 +39,9 @@ The split is a proposal for the normal-only Isolation Forest, not a 70/15/15 spl
 - Existing sample audit: three scenarios passed schema/correlation and core causal checks under legacy mode, each with one endpoint sample at t=180 s (fixed prospectively). Deadlock shows 60 cycle samples; vacuum has 16/16 fully contained attempts failing seal. Deadlock has no vision observations during the injected fault, so that negative check is unavailable. They are smoke tests, not the five-episode pilot. The original 19 tests passed on the team's Mac before this revision; rerun all tests with the revised code.
 - `truth/faults.json` gains fault_id, type, actual t0, duration and wait_for_cycle; old fields retained for compatibility. All truth, configs and split metadata are evaluation/orchestration inputs only. Generic timeout reason used for reset rather than an injection-specific marker; the recovery behavior is still a simulation assumption. Review the patched engine with pilot tests before release.
 - No real warehouse validation, no physical model, no guarantee of generalization, and no full-batch causal or negative-evidence results yet. The final agreed production schemas and bucket location are not provided.
+
+## Feature handoff restriction
+
+Run `python build_features.py --obs batch_002/data/ep_0000/obs --output features/ep_0000` after generation; no decompression or truth access is required.
+
+Do not add route length, route shape, segment count, route identity or raw IDs as predictive features. Injected deadlocks currently use one-segment routes while ordinary tasks use four, so these reveal the synthetic scenario rather than evidence of a stall. The current starter tables exclude these route fields, and a regression test locks their column contract. Window boundaries and picker IDs are join metadata, not predictive inputs. This restriction mitigates the known route shortcut; it does not establish real-world validity. Healthy short-route traffic is a separate simulator improvement that would require regenerating data.

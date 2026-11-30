@@ -1,13 +1,21 @@
 """Build label-free 60-second feature windows from obs/ only. No model fitting."""
 import argparse
 import csv
+import gzip
 import json
 import math
 from pathlib import Path
 from statistics import mean
 
 def load(obs,source):
-    return [json.loads(line) for line in (obs/f'{source}.jsonl').read_text().splitlines()]
+    """Read ordinary or batch-compressed logs; prefer plain JSONL if both exist."""
+    path = obs / f'{source}.jsonl'
+    if path.exists():
+        stream = path.open('rt', encoding='utf-8')
+    else:
+        stream = gzip.open(obs / f'{source}.jsonl.gz', 'rt', encoding='utf-8')
+    with stream:
+        return [json.loads(line) for line in stream]
 
 def build(obs, output, window=60, stride=15):
     if not all(math.isfinite(x) and x>0 for x in (window,stride)):

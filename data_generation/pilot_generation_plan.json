@@ -1,0 +1,136 @@
+[
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 240,
+          "kind": "vacuum_leak",
+          "severity": 0.2,
+          "start_s": 1895,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3488107865,
+      "task_mean_interval_s": 4.107,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0000",
+    "kind": "vacuum_leak",
+    "split": "pilot"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 3231010729,
+      "task_mean_interval_s": 3.575,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0001",
+    "kind": "normal",
+    "split": "pilot"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 233424548,
+      "task_mean_interval_s": 5.666,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0002",
+    "kind": "normal",
+    "split": "pilot"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3600,
+      "faults": [
+        {
+          "duration_s": 141,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 1614,
+          "targets": [
+            "agv_1",
+            "agv_0",
+            "agv_4"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 1086225533,
+      "task_mean_interval_s": 5.184,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0003",
+    "kind": "deadlock",
+    "split": "pilot"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 1800,
+      "faults": [
+        {
+          "duration_s": 93,
+          "kind": "deadlock",
+          "severity": 1.0,
+          "start_s": 399,
+          "targets": [
+            "agv_0",
+            "agv_1",
+            "agv_3"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 2526312775,
+      "task_mean_interval_s": 3.986,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0004",
+    "kind": "deadlock",
+    "split": "pilot"
+  },
+  {
+    "config": {
+      "agv_count": 5,
+      "duration_s": 3000,
+      "faults": [
+        {
+          "duration_s": 240,
+          "kind": "vacuum_leak",
+          "severity": 0.9,
+          "start_s": 1728,
+          "targets": [
+            "picker_0"
+          ]
+        }
+      ],
+      "picker_count": 1,
+      "realistic_operation": true,
+      "seed": 809935690,
+      "task_mean_interval_s": 4.658,
+      "task_timeout_s": 360
+    },
+    "episode_id": "ep_0005",
+    "kind": "vacuum_leak",
+    "split": "pilot"
+  }
+]

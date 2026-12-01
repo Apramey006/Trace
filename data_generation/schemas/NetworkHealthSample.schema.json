@@ -1,0 +1,72 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "draft-1",
+      "default": "draft-1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sequence": {
+      "minimum": 0,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "timestamp": {
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "time_s": {
+      "minimum": 0,
+      "title": "Time S",
+      "type": "number"
+    },
+    "robot_id": {
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "task_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Task Id"
+    },
+    "latency_ms": {
+      "minimum": 0,
+      "title": "Latency Ms",
+      "type": "number"
+    },
+    "rssi_dbm": {
+      "title": "Rssi Dbm",
+      "type": "number"
+    },
+    "packet_loss_fraction": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Packet Loss Fraction",
+      "type": "number"
+    },
+    "connected": {
+      "title": "Connected",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "sequence",
+    "timestamp",
+    "time_s",
+    "robot_id",
+    "latency_ms",
+    "rssi_dbm",
+    "packet_loss_fraction",
+    "connected"
+  ],
+  "title": "NetworkHealthSample",
+  "type": "object"
+}

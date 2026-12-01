@@ -1,0 +1,90 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "draft-1",
+      "default": "draft-1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sequence": {
+      "minimum": 0,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "timestamp": {
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "time_s": {
+      "minimum": 0,
+      "title": "Time S",
+      "type": "number"
+    },
+    "robot_id": {
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "task_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Task Id"
+    },
+    "attempt_id": {
+      "title": "Attempt Id",
+      "type": "string"
+    },
+    "object_id": {
+      "title": "Object Id",
+      "type": "string"
+    },
+    "attempt_number": {
+      "maximum": 3,
+      "minimum": 1,
+      "title": "Attempt Number",
+      "type": "integer"
+    },
+    "outcome": {
+      "enum": [
+        "success",
+        "seal_failed",
+        "slip",
+        "cancelled"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "duration_s": {
+      "minimum": 0,
+      "title": "Duration S",
+      "type": "number"
+    },
+    "vision_confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Vision Confidence",
+      "type": "number"
+    }
+  },
+  "required": [
+    "sequence",
+    "timestamp",
+    "time_s",
+    "robot_id",
+    "attempt_id",
+    "object_id",
+    "attempt_number",
+    "outcome",
+    "duration_s",
+    "vision_confidence"
+  ],
+  "title": "GraspAttempt",
+  "type": "object"
+}

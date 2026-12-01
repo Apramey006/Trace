@@ -1,0 +1,7 @@
+simpy==4.1.1
+networkx==3.4.2
+numpy==2.3.5
+pydantic==2.13.4
+PyYAML==6.0.3
+
+fastjsonschema>=2.19,<3

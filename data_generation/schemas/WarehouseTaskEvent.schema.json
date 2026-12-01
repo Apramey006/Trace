@@ -1,0 +1,90 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "draft-1",
+      "default": "draft-1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sequence": {
+      "minimum": 0,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "timestamp": {
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "time_s": {
+      "minimum": 0,
+      "title": "Time S",
+      "type": "number"
+    },
+    "robot_id": {
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "task_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Task Id"
+    },
+    "event": {
+      "enum": [
+        "created",
+        "assigned",
+        "started",
+        "completed",
+        "failed",
+        "delayed",
+        "cancelled"
+      ],
+      "title": "Event",
+      "type": "string"
+    },
+    "task_type": {
+      "enum": [
+        "transport",
+        "pick"
+      ],
+      "title": "Task Type",
+      "type": "string"
+    },
+    "age_s": {
+      "minimum": 0,
+      "title": "Age S",
+      "type": "number"
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reason"
+    }
+  },
+  "required": [
+    "sequence",
+    "timestamp",
+    "time_s",
+    "robot_id",
+    "event",
+    "task_type",
+    "age_s"
+  ],
+  "title": "WarehouseTaskEvent",
+  "type": "object"
+}

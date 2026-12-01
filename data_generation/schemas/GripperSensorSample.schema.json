@@ -1,0 +1,91 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "draft-1",
+      "default": "draft-1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sequence": {
+      "minimum": 0,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "timestamp": {
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "time_s": {
+      "minimum": 0,
+      "title": "Time S",
+      "type": "number"
+    },
+    "robot_id": {
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "task_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Task Id"
+    },
+    "attempt_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Attempt Id"
+    },
+    "pressure_kpa_abs": {
+      "maximum": 110,
+      "minimum": 0,
+      "title": "Pressure Kpa Abs",
+      "type": "number"
+    },
+    "seal": {
+      "title": "Seal",
+      "type": "boolean"
+    },
+    "force_n": {
+      "minimum": 0,
+      "title": "Force N",
+      "type": "number"
+    },
+    "torque_nm": {
+      "title": "Torque Nm",
+      "type": "number"
+    },
+    "slip": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Slip",
+      "type": "number"
+    }
+  },
+  "required": [
+    "sequence",
+    "timestamp",
+    "time_s",
+    "robot_id",
+    "pressure_kpa_abs",
+    "seal",
+    "force_n",
+    "torque_nm",
+    "slip"
+  ],
+  "title": "GripperSensorSample",
+  "type": "object"
+}

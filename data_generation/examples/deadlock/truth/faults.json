@@ -1,0 +1,15 @@
+[
+  {
+    "actual_end_s": 111.60000000000016,
+    "actual_start_s": 51.600000000000165,
+    "duration_s": 60.0,
+    "kind": "deadlock",
+    "requested_start_s": 40.0,
+    "severity": 1.0,
+    "targets": [
+      "agv_0",
+      "agv_1",
+      "agv_2"
+    ]
+  }
+]

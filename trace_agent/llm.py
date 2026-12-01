@@ -32,7 +32,9 @@ class LLM(Protocol):
 
 
 class LiteLLMClient:
-    def __init__(self, model: str, temperature: float = 0.0, **kwargs: Any) -> None:
+    def __init__(self, model: str, temperature: float | None = None, **kwargs: Any) -> None:
+        # temperature=None omits the parameter: reasoning models (e.g. Sonnet 5.5 on Bedrock)
+        # reject anything but their default, while older models fall back to the provider default.
         self.model = model
         self.temperature = temperature
         self.kwargs = kwargs
@@ -40,11 +42,12 @@ class LiteLLMClient:
     def chat(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]] | None = None) -> LLMResponse:
         import litellm  # optional dependency: pip install -e ".[llm]"
 
+        litellm.drop_params = True  # ignore params a provider does not support instead of erroring
         resp = litellm.completion(
             model=self.model,
             messages=messages,
             tools=[{"type": "function", "function": t} for t in tools] if tools else None,
-            temperature=self.temperature,
+            **({"temperature": self.temperature} if self.temperature is not None else {}),
             **self.kwargs,
         )
         msg = resp.choices[0].message

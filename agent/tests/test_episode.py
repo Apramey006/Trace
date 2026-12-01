@@ -14,7 +14,7 @@ from trace_agent.llm import LLMResponse, ScriptedLLM, ToolCall
 from trace_agent.pipeline import run_incident
 from trace_agent.tools import ToolContext, run_tool
 
-EXAMPLES = Path(__file__).resolve().parent.parent / "data_generation" / "examples"
+EXAMPLES = Path(__file__).resolve().parents[2] / "data_generation" / "examples"  # repo root / data_generation
 LIB = Library.load()
 
 pytestmark = pytest.mark.skipif(not EXAMPLES.exists(), reason="data_generation examples not present")

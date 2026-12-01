@@ -1,6 +1,6 @@
 """Run the RCA pipeline on data_generation episodes, scored against truth/.
 
-python -m evals.run_episode --episodes data_generation/examples/deadlock [more...] --model <litellm-id>
+python -m evals.run_episode --episodes ../data_generation/examples/deadlock [more...] --model <litellm-id>
     [--judge-model <id>] [--margin 60]
 
 Incidents come from truth/faults.json until the anomaly-detection alerts land; the agent

@@ -1,27 +1,13 @@
-# CS4803
-- Repo to work with 
+# TRACE (CS4803)
 
+Root cause analysis for warehouse robotics: ingest cross-vendor logs, detect anomalies, and investigate incidents with an evidence-citing agent.
 
-Root cause analysis agent for warehouse robotics (pick-to-pallet: picker, AGV fleet, palletizer, WMS, network).
+One top-level folder per workstream:
 
-Given a detected incident, the agent builds a compact briefing, investigates with deterministic tools, and returns a ranked, evidence-backed root cause. Code verifies every claim and computes the ranking; a separate judge model reviews the reasoning.
+| Folder | Workstream |
+| --- | --- |
+| `data_generation/` | State-based warehouse simulator: eight log streams per episode, fault injection (AGV deadlock, picker vacuum leak), batch generation and validation |
+| `anomaly/` | Anomaly detection: windowed features, Isolation Forest plus rules, alerts (being pushed) |
+| `agent/` | LLM root cause analysis: evidence tools, investigator loop, verifier, judge, scorer, evals. See `agent/CLAUDE.md` |
 
-- Strategy and principles: `docs/context.md`
-- Agent design: `docs/agent-spec.md`
-- Incident research: `docs/incidents.md`
-- Working with Claude Code: `CLAUDE.md`
-
-## Quick start
-
-```
-pip install -e ".[dev]"
-pytest -q
-```
-
-To run against a real model:
-
-```
-pip install -e ".[llm]"
-export ANTHROPIC_API_KEY=...   # or OPENAI_API_KEY, etc.
-python -m evals.run_eval --model <litellm-model-id>
-```
+The seams: `data_generation` episodes feed both other workstreams; `anomaly` alerts open incidents that `agent` investigates against the raw episode streams (`agent/trace_agent/episode.py` is the adapter).

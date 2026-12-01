@@ -1,0 +1,30 @@
+id: vacuum_leak
+name: Gripper vacuum leak
+description: A leak in the vacuum line or cup keeps gripper pressure above the seal threshold, so grasps fail to seal while perception stays normal. Faster onset than gradual wear.
+applies_to: [picker]
+symptoms: [pick_failures, throughput_drop]
+support:
+  - id: pressure_stays_above_seal_threshold
+    desc: Failed attempts whose gripper pressure never crossed the 45 kPa absolute seal threshold
+    test: run_library_test
+    weight: strong
+  - id: seal_failures_normal_vision
+    desc: Grasps fail to seal while vision confidence stays normal, ruling out perception
+    test: run_library_test
+    weight: moderate
+  - id: retries_accumulate
+    desc: Retry counts climb on the affected picker while other work proceeds
+    test: get_pick_attempts
+    weight: weak
+refute:
+  - id: pressure_reaches_target
+    desc: Pressure reaches the seal threshold during failed attempts, so the vacuum itself is fine
+    test: get_metric
+    weight: strong
+  - id: vision_confidence_low
+    desc: Low vision confidence on the failed attempts points to perception or the object instead
+    test: get_metric
+    weight: moderate
+playbooks: [vacuum_line_inspection, replace_suction_cups, pump_service_check]
+leading_indicators: [attempt_min_pressure_trend, seal_failure_rate]
+required_sources: [picker]

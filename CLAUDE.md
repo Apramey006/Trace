@@ -67,10 +67,12 @@ python -m evals.run_eval --model <litellm-model-id> --judge-model <litellm-model
 
 Done: schema, in-memory store, all 8 library entries, 9 of 10 tools (`get_events`, `check_order`, `get_wait_graph`, `get_pick_attempts`, `get_metric`, `compare_to_baseline`, `what_changed_before`, `find_similar_incidents`, `run_library_test`), simulator scenarios for all 8 failure modes with seed-driven variation and prior-day baselines, the 40-incident benchmark with a fixed 30/10 train/holdout split (`sim.benchmark()`), briefing with similar-incident history, investigator loop with `ask_user` pause/resume and JSON checkpoints (`resume_incident`), verifier (with 7-day slack for cited maintenance events), judge with the extra investigator round, scorer, trajectory logging, pipeline, eval runner (`--set train|holdout|all`), raw-logs baseline (`python -m evals.baseline`), offline tests for all of it. Design choices made along the way are in `DECISIONS.md`.
 
+Integration with the team's simulator (`data_generation/` on main): `trace_agent/episode.py` loads an episode's eight JSONL streams into the agent's store (event ids = stream + sequence), builds incidents from `truth/faults.json` (eval side only) or from a detection alert, and a ninth library entry `vacuum_leak` covers the simulator's second MVP fault. `python -m evals.run_episode --episodes data_generation/examples/deadlock --model <id>` runs the full pipeline on real episodes; offline tests cover the adapter end to end.
+
 Next, in order:
 
-1. Confirm `schema.py` fields (including the new `LabeledIncident`) with the schema owner; adjust the mock store if infra's query API differs.
-2. Run the benchmark live: `python -m evals.run_eval --model <id> --judge-model <id> --set train` and `python -m evals.baseline --model <id> --set train`; compare, iterate on the weakest metric, then report holdout once.
-3. Extend `evals/metrics.py`: citation precision against the true cause, correct abstention, tokens and latency.
-4. Implement `ask_camera` behind a vision model.
-5. Fit the judge weight and calibrate scores once labeled incidents exist; wire output into the Figma report screen.
+1. Run live on the example episodes: `python -m evals.run_episode --episodes data_generation/examples/deadlock data_generation/examples/vacuum_leak data_generation/examples/combined --model <id> --judge-model <id>` (needs a provider key, e.g. ANTHROPIC_API_KEY). Then the internal benchmark: `python -m evals.run_eval --model <id> --set train` vs `python -m evals.baseline --model <id> --set train`.
+2. Swap `incidents_from_truth` for real detection alerts once Muskan's alert schema is final (`incident_from_alert` has the draft mapping).
+3. Confirm the eight draft Pydantic contracts and `LabeledIncident` with the team (the data_generation README asks for this too); raise the likelihood-vs-scorer conflict noted in DECISIONS.md.
+4. Extend `evals/metrics.py`: citation precision, correct abstention, tokens and latency.
+5. `ask_camera` behind a vision model; judge-weight calibration; wire output into the report screen.

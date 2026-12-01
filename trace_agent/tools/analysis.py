@@ -14,10 +14,16 @@ from .core import MAX_EVENTS, _ts
 
 # metric name -> (event types carrying it, payload key)
 METRICS: dict[str, tuple[list[str], str]] = {
-    "rssi_dbm": (["heartbeat", "rssi_low"], "rssi_dbm"),
+    "rssi_dbm": (["heartbeat", "rssi_low", "network_sample"], "rssi_dbm"),
     "vacuum_kpa": (["pick_attempt"], "vacuum_kpa"),
     "seal_time_ms": (["pick_attempt"], "seal_time_ms"),
     "queue_depth": (["queue_depth"], "depth"),
+    # data_generation episode streams
+    "pressure_kpa_abs": (["gripper_sample"], "pressure_kpa_abs"),  # absolute kPa; lower is stronger vacuum
+    "latency_ms": (["network_sample"], "latency_ms"),
+    "packet_loss": (["network_sample"], "packet_loss_fraction"),
+    "vision_confidence": (["vision_observation", "pick_attempt"], "vision_confidence"),
+    "agv_wait_s": (["agv_state", "agv_telemetry"], "wait_s"),
 }
 
 BASELINE_DAYS = 3
@@ -225,6 +231,8 @@ def _same_pose_repeat(ctx: ToolContext) -> tuple[str, str, list[str]]:
     attempts = ctx.store.query_events(start=inc.window_start, end=inc.window_end, event_types=["pick_attempt"], limit=MAX_EVENTS)
     if not attempts:
         return "untestable", "no pick attempts in the window", []
+    if not any(e.payload.get("pose_hash") for e in attempts):
+        return "untestable", "attempts carry no pose hashes; cannot test grasp repetition", []
     streak: list[Event] = []
     best: list[Event] = []
     prev_pose = None
@@ -272,11 +280,72 @@ def _vacuum_drift(ctx: ToolContext) -> tuple[str, str, list[str]]:
     return "fail", f"window vacuum mean {d['window_mean']} kPa is near baseline {d['baseline_mean']} (z={d['z_score']})", res.event_ids
 
 
+def _pressure_stays_above_seal_threshold(ctx: ToolContext) -> tuple[str, str, list[str]]:
+    """Vacuum leak signature: failed grasps whose gripper pressure never crossed the seal threshold."""
+    from ..episode import SEAL_THRESHOLD_KPA_ABS
+
+    inc = ctx.incident
+    fails = [
+        e for e in ctx.store.query_events(start=inc.window_start, end=inc.window_end,
+                                          event_types=["pick_attempt"], limit=MAX_EVENTS)
+        if e.payload.get("outcome") != "success"
+    ]
+    samples = ctx.store.query_events(start=inc.window_start, end=inc.window_end,
+                                     event_types=["gripper_sample"], limit=1000)
+    by_attempt: dict[str, list[Event]] = {}
+    for s in samples:
+        if isinstance(s.payload.get("pressure_kpa_abs"), (int, float)) and s.payload.get("attempt_id"):
+            by_attempt.setdefault(s.payload["attempt_id"], []).append(s)
+    if not fails:
+        return "untestable", "no failed pick attempts in the window", []
+    if not by_attempt:
+        return "untestable", "no gripper pressure samples in the window", []
+
+    never_sealed, evidence = 0, []
+    matched = 0
+    for f in fails:
+        traces = by_attempt.get(f.payload.get("attempt_id"), [])
+        if not traces:
+            continue
+        matched += 1
+        low = min(traces, key=lambda s: s.payload["pressure_kpa_abs"])
+        if low.payload["pressure_kpa_abs"] > SEAL_THRESHOLD_KPA_ABS:
+            never_sealed += 1
+            evidence += [f.event_id, low.event_id]
+    if matched == 0:
+        return "untestable", "failed attempts have no linked gripper samples", []
+    if matched >= 2 and never_sealed / matched >= 0.8:
+        return "pass", (f"{never_sealed} of {matched} failed attempts never reached the "
+                        f"{SEAL_THRESHOLD_KPA_ABS} kPa seal threshold"), evidence
+    return "fail", f"only {never_sealed} of {matched} failed attempts stayed above the seal threshold", evidence
+
+
+def _seal_failures_normal_vision(ctx: ToolContext) -> tuple[str, str, list[str]]:
+    """Leak, not perception: grasps fail while vision confidence stays normal."""
+    inc = ctx.incident
+    fails = [
+        e for e in ctx.store.query_events(start=inc.window_start, end=inc.window_end,
+                                          event_types=["pick_attempt"], limit=MAX_EVENTS)
+        if e.payload.get("outcome") != "success"
+    ]
+    scored = [e for e in fails if isinstance(e.payload.get("vision_confidence"), (int, float))]
+    if not scored:
+        return "untestable", "no failed attempts with vision confidence in the window", []
+    confident = [e for e in scored if e.payload["vision_confidence"] >= 0.75]
+    frac = len(confident) / len(scored)
+    ids = [e.event_id for e in scored[:8]]
+    if frac >= 0.8:
+        return "pass", f"{len(confident)} of {len(scored)} failed attempts had normal vision confidence", ids
+    return "fail", f"only {round(100 * frac)}% of failed attempts had normal vision confidence; perception is suspect", ids
+
+
 CANNED_TESTS: dict[tuple[str, str], CannedTest] = {
     ("fleet_deadlock", "stale_reservation"): _stale_reservation,
     ("grasp_retry_loop", "same_pose_repeat"): _same_pose_repeat,
     ("problem_sku", "sku_concentration"): _sku_concentration,
     ("gripper_wear", "vacuum_drift"): _vacuum_drift,
+    ("vacuum_leak", "pressure_stays_above_seal_threshold"): _pressure_stays_above_seal_threshold,
+    ("vacuum_leak", "seal_failures_normal_vision"): _seal_failures_normal_vision,
 }
 
 

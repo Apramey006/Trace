@@ -4,7 +4,16 @@ from __future__ import annotations
 
 from .tools.context import ToolContext
 
-ROUTINE_TYPES = {"heartbeat", "task_created", "queue_depth"}  # left out of the digest; available through tools
+# Left out of the digest; still available through tools. Covers both the internal mini-sim
+# (heartbeat, task_created, queue_depth) and data_generation episodes (telemetry repeats,
+# per-sample sensor streams, routine task/route lifecycle).
+ROUTINE_TYPES = {
+    "heartbeat", "task_created", "queue_depth",
+    "agv_telemetry", "picker_state", "picker_telemetry",
+    "gripper_sample", "network_sample", "vision_observation",
+    "task_assigned", "task_started", "task_completed",
+    "route_planned", "route_requested", "route_granted", "route_released",
+}
 MAX_DIGEST = 40
 
 

@@ -83,7 +83,7 @@ TOOLS: dict[str, tuple[ToolFn, dict[str, Any]]] = {
                 "type": "object",
                 "properties": {
                     "at": {"type": "string", "description": "ISO timestamp"},
-                    "lookback_s": {"type": "number", "default": 60},
+                    "lookback_s": {"type": "number", "default": 300, "description": "how far back to look for the latest state per AGV"},
                 },
                 "required": ["at"],
             },

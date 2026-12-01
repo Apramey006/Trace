@@ -102,7 +102,9 @@ def get_pick_attempts(
         s["attempts"] += 1
         if failed:
             s["failed"] += 1
-            streak = streak + 1 if p.get("pose_hash") == prev_pose else 1
+            # a same-pose streak needs a real pose hash; sources without one never match
+            same_pose = p.get("pose_hash") is not None and p.get("pose_hash") == prev_pose
+            streak = streak + 1 if same_pose else 1
             best_streak = max(best_streak, streak)
         else:
             streak = 0
@@ -122,7 +124,7 @@ def get_pick_attempts(
     )
 
 
-def get_wait_graph(ctx: ToolContext, at: str, lookback_s: float = 60) -> ToolResult:
+def get_wait_graph(ctx: ToolContext, at: str, lookback_s: float = 300) -> ToolResult:
     t = datetime.fromisoformat(at)
     states = ctx.store.query_events(start=t - timedelta(seconds=lookback_s), end=t, event_types=["agv_state"], limit=MAX_EVENTS)
     latest: dict[str, Event] = {}

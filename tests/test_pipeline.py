@@ -22,6 +22,7 @@ def _last_tool_data(messages):
 ALL_MODES = {
     "fleet_deadlock", "network_dead_zone", "grasp_retry_loop", "problem_sku",
     "gripper_wear", "upstream_starvation", "firmware_mismatch", "congestion_blocked_aisle",
+    "vacuum_leak",  # data_generation's second MVP fault
 }
 
 

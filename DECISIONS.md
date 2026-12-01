@@ -34,6 +34,18 @@ Cited events must fall near the incident window, but firmware and maintenance ch
 
 Spec asks for 40 incidents with 10 held out, 5 seeds per mode. Fixed split, not random: seed 4 of every mode (8) plus seed 3 of deadlock and dead zone (the two modes whose symptoms most resemble each other's). Tune on train, report holdout untouched.
 
+## Episode adapter (integration with data_generation)
+
+The team's simulator on main emits eight JSONL streams per episode; the agent runs on Event/Incident. `trace_agent/episode.py` maps between them instead of forking either contract: event_id is `<Stream>:<sequence>` (the simulator's global counter, so IDs are stable and point back to a file line), AGV RobotState becomes a change-only `agv_state` stream (repeats become routine `agv_telemetry`, which keeps the briefing digest to state transitions while tools can still read everything), and `blocked_by` maps straight onto `waiting_on` so `get_wait_graph` works unchanged. `get_wait_graph` default lookback went from 60 s to 300 s so change-only state streams reconstruct correctly. Incidents come from `truth/faults.json` (eval side only) until the anomaly-detection alert format is final; `incident_from_alert` sketches that mapping per the architecture doc.
+
+## vacuum_leak as a ninth library entry
+
+The simulator's second MVP fault is an injected vacuum leak. `gripper_wear` is close but its signals assume our mini-sim's `vacuum_kpa` (higher = stronger) while episodes log absolute `pressure_kpa_abs` where a seal needs <= 45. A separate `vacuum_leak` entry with canned tests (failed attempts whose pressure never crossed the threshold; failures with normal vision confidence) avoids overloading one entry with two sensor conventions. The grasp retry-loop canned test now abstains (`untestable`) when attempts carry no pose hashes, since episode GraspAttempt records have none.
+
+## Where the likelihood ask lands
+
+The "Infra for Trace" doc asks the LLM for `top_k_causes` with likelihoods. That conflicts with the repo rule that the model never assigns probabilities; the scorer's deterministic ranking plus per-cause evidence satisfies the same user story. Flag to the team rather than changing either side silently.
+
 ## ask_camera deferred
 
 Not in the task list (tasks 2 to 7), no vision model available offline. The congestion scenario carries a camera `obstruction_detected` event in the timeline instead, so the failure mode is still diagnosable. Wire `ask_camera` when a vision model is chosen.

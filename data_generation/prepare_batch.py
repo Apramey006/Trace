@@ -314,7 +314,19 @@ def normalize(root,episode_id,kind):
     faults=read(root/'truth/faults.json'); cycles=read(root/'truth/wait_cycles.json')
     for i,f in enumerate(faults):
         f.update(fault_id=f'{episode_id}_f{i:02d}',type=f['kind'],t0=f['actual_start_s'],duration=f['actual_end_s']-f['actual_start_s'])
-        if f['kind']=='deadlock': f['wait_for_cycle']=cycles[0]['cycles'][0] if cycles else []
+        if f['kind'] == 'deadlock':
+            matching_cycles = [
+                cycle
+                for sample in cycles
+                if f['actual_start_s'] <= sample['time_s'] <= f['actual_end_s']
+                for cycle in sample['cycles']
+                if set(cycle) == set(f['targets'])
+            ]
+            require(
+                bool(matching_cycles),
+                'Missing persistent deadlock cycle'
+            )
+            f['wait_for_cycle'] = matching_cycles[0]
     write(root/'truth/faults.json',faults)
     m=read(root/'manifest.json'); m['episode_id']=episode_id; m['config_sha256']=sha(root/'config.yaml')
     try: m['git_sha']=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,stderr=subprocess.DEVNULL,text=True).strip()

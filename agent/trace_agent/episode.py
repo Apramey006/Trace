@@ -177,18 +177,36 @@ def incidents_from_truth(episode_dir: str | Path, margin_s: float = 60.0) -> lis
 def incident_from_alert(alert: dict, base_ts: datetime, episode_id: str = "episode") -> Incident:
     """Map a detection-layer alert to an Incident.
 
-    Expected keys per the architecture doc: window_start_s, window_end_s, entity_type,
-    entity_id, rule_hits (optional). The symptom is inferred from the entity type; the agent
-    does not get told the cause. Adjust once the alert schema is final.
+    Primary format: trace_anomaly_detection's alert JSONL (all-IF detector). Fields used:
+    alert_id, entity_type (fleet | picker), entity_ids, implicated_robots,
+    evidence_window.start_s/end_s (already padded by the detector), rule_hits (usually []),
+    top_features. The symptom is inferred from the entity type; the agent is never told
+    the cause. The older draft keys (window_start_s/window_end_s, entity_id) still work.
     """
     etype = alert.get("entity_type", "fleet")
-    symptom = "pick_failures" if etype == "picker" else "agv_stopped" if etype == "agv" else "throughput_drop"
+    symptom = "pick_failures" if etype == "picker" else "agv_stopped" if etype in ("agv", "fleet") else "throughput_drop"
+
+    implicated = list(alert.get("implicated_robots", []))
+    entity_ids = list(alert.get("entity_ids", []))
+    primary = (implicated or [e for e in entity_ids if e != "fleet"] or
+               [alert.get("entity_id") or (entity_ids[0] if entity_ids else "fleet")])[0]
+
+    ew = alert.get("evidence_window")
+    if ew:  # the detector already padded this window; take it as is
+        start_s, end_s = float(ew["start_s"]), float(ew["end_s"])
+    else:  # draft schema: pad the raw detection window ourselves
+        start_s = float(alert.get("window_start_s", alert.get("start_s", 0.0))) - 120
+        end_s = float(alert.get("window_end_s", alert.get("end_s", 0.0))) + 15
+
+    hits = list(alert.get("rule_hits", [])) or [f"isolation_forest_{etype}"]
+    hits += [f["name"] for f in alert.get("top_features", [])[:3]]
+
     return Incident(
         incident_id=alert.get("alert_id", f"{episode_id}-alert"),
         symptom=symptom,
-        primary_entity=alert.get("entity_id", "fleet"),
+        primary_entity=primary,
         zone=None,
-        window_start=base_ts + timedelta(seconds=float(alert["window_start_s"]) - 120),
-        window_end=base_ts + timedelta(seconds=float(alert["window_end_s"]) + 15),
-        detector_hits=list(alert.get("rule_hits", [])) or ["anomaly_score"],
+        window_start=base_ts + timedelta(seconds=start_s),
+        window_end=base_ts + timedelta(seconds=end_s),
+        detector_hits=hits,
     )

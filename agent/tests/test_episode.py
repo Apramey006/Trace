@@ -104,6 +104,28 @@ def test_end_to_end_on_real_deadlock_episode(tmp_path):
     assert report.ranking[0].score == 3.0 and not report.verifier_log  # real RobotState ids verify cleanly
 
 
+ALERTS = Path(__file__).resolve().parents[2] / "trace_anomaly_detection" / "alerts" / "validation.jsonl"
+
+
+@pytest.mark.skipif(not ALERTS.exists(), reason="anomaly-detection alerts not present")
+def test_incident_from_real_detector_alert():
+    base = episode_base_ts(EXAMPLES / "deadlock")
+    alerts = [json.loads(line) for line in ALERTS.read_text().splitlines() if line.strip()]
+    picker = next(a for a in alerts if a["entity_type"] == "picker")
+    inc = incident_from_alert(picker, base, episode_id=picker["episode_id"])
+    assert inc.symptom == "pick_failures"
+    assert inc.primary_entity == picker["implicated_robots"][0]
+    assert inc.window_start == base + timedelta(seconds=picker["evidence_window"]["start_s"])
+    assert inc.window_end == base + timedelta(seconds=picker["evidence_window"]["end_s"])
+    assert inc.detector_hits[0] == "isolation_forest_picker"  # rule_hits is always [] in all-IF
+    assert any(h.startswith("min_p") or "pressure" in h or "seal" in h for h in inc.detector_hits)
+
+    fleet = next(a for a in alerts if a["entity_type"] == "fleet")
+    finc = incident_from_alert(fleet, base, episode_id=fleet["episode_id"])
+    assert finc.symptom == "agv_stopped"
+    assert finc.primary_entity.startswith("agv_")  # first implicated robot, not the fleet pseudo-entity
+
+
 def test_incident_from_alert_mapping():
     base = episode_base_ts(EXAMPLES / "deadlock")
     inc = incident_from_alert(

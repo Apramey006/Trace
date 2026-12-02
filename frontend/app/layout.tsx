@@ -15,7 +15,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header style={{ borderBottom: "1px solid var(--border)", background: "var(--surface)" }}>
           <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
             <Link href="/" className="flex items-baseline gap-3">
-              <span className="text-lg font-bold tracking-tight">TRACE</span>
+              <span className="text-lg font-bold tracking-tight" style={{ color: "var(--accent)" }}>
+                TRACE
+              </span>
               <span className="hidden text-sm sm:inline" style={{ color: "var(--ink-2)" }}>
                 Root cause analysis for warehouse robotics
               </span>

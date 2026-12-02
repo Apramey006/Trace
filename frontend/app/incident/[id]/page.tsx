@@ -80,7 +80,7 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
       </div>
 
       {report.findings.operator_summary && (
-        <div className="card mt-6 px-5 py-4" style={{ borderLeft: "3px solid var(--accent)" }}>
+        <div className="card mt-6 px-5 py-4" style={{ borderLeft: "3px solid var(--accent-fill)" }}>
           <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
             Operator summary
           </div>

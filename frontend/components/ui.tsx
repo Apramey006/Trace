@@ -26,7 +26,7 @@ export function ScoreBar({ score, max }: { score: number; max: number }) {
     <div className="h-2 w-full rounded-full" style={{ background: "var(--grid)" }}>
       <div
         className="h-2 rounded-full"
-        style={{ width: `${pct}%`, background: "var(--accent)", minWidth: score > 0 ? 8 : 0 }}
+        style={{ width: `${pct}%`, background: "var(--accent-fill)", minWidth: score > 0 ? 8 : 0 }}
       />
     </div>
   );

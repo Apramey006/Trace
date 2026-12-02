@@ -1,18 +1,21 @@
 @import "tailwindcss";
 
+/* TRACE brand palette (landing page): #dad4d1 White Castle, #afa19a Moleskin,
+   #cc6a47 Enshucha Red, #81736c Tattletail, #6e4136 Heartwood, #361b16 Scorched.
+   Status colors (good/critical) stay reserved and are never themed. */
+
 :root {
   color-scheme: light;
-  --page: #f9f9f7;
-  --surface: #fcfcfb;
-  --ink: #0b0b0b;
-  --ink-2: #52514e;
-  --muted: #898781;
-  --grid: #e1e0d9;
-  --baseline: #c3c2b7;
-  --border: rgba(11, 11, 11, 0.1);
-  --accent: #2a78d6;
-  --accent-deep: #1c5cab;
-  --accent-soft: #86b6ef;
+  --page: #dad4d1;
+  --surface: #f2eeec;
+  --ink: #361b16;
+  --ink-2: #6e4136;
+  --muted: #81736c;
+  --grid: #c9c1bd;
+  --baseline: #afa19a;
+  --border: rgba(54, 27, 22, 0.12);
+  --accent: #a04b2d; /* text-safe shade of Enshucha */
+  --accent-fill: #cc6a47; /* meters, fills, accents */
   --good: #0ca30c;
   --good-text: #006300;
   --warning: #fab219;
@@ -23,17 +26,16 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --page: #0d0d0d;
-    --surface: #1a1a19;
-    --ink: #f0efec;
-    --ink-2: #c3c2b7;
-    --muted: #898781;
-    --grid: #2c2c2a;
-    --baseline: #383835;
+    --page: #190d0a;
+    --surface: #2a1712;
+    --ink: #f0e9e6;
+    --ink-2: #d4c4bc;
+    --muted: #a2958e;
+    --grid: #41291f;
+    --baseline: #553a2f;
     --border: rgba(255, 255, 255, 0.1);
-    --accent: #3987e5;
-    --accent-deep: #184f95;
-    --accent-soft: #1c5cab;
+    --accent: #d97f5c;
+    --accent-fill: #cc6a47;
     --good-text: #0ca30c;
   }
 }

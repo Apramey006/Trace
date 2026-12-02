@@ -1,0 +1,18 @@
+[project]
+name = "trace-ad"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = ["pandas", "numpy", "pyarrow", "scikit-learn", "networkx", "joblib", "matplotlib", "pyyaml", "tabulate"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

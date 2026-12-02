@@ -1,0 +1,71 @@
+{
+  "rules": {
+    "r1_cycle_seconds": 10,
+    "r1_min_cycle_size": 3,
+    "r2_max_success_rate": 0.5,
+    "r2_min_attempts": 2
+  },
+  "if": {
+    "fleet": {
+      "threshold": 0.762305377941907,
+      "feature_set": "loop_blocking",
+      "post": {
+        "smooth": 1,
+        "k": 1,
+        "n": 1,
+        "hold": 0
+      },
+      "budget_per_hour": 0.2,
+      "cv": {
+        "features": "loop_blocking",
+        "smooth": 1,
+        "k": 1,
+        "n": 1,
+        "hold": 0,
+        "budget/h": 0.2,
+        "caught": 25,
+        "faults": 25,
+        "mild": "-",
+        "p50 s": 29.79999999999768,
+        "p90 s": 35.55999999999917,
+        "alerts/fault": 1.04,
+        "false alarms": 12,
+        "FA/h": 0.18877076150649555
+      },
+      "f1_threshold": 0.7441324492542849
+    },
+    "picker": {
+      "threshold": 0.7168284502363378,
+      "feature_set": "b002_p2",
+      "post": {
+        "smooth": 2,
+        "k": 1,
+        "n": 1,
+        "hold": 0
+      },
+      "budget_per_hour": 0.3,
+      "cv": {
+        "features": "b002_p2",
+        "smooth": 2,
+        "k": 1,
+        "n": 1,
+        "hold": 0,
+        "budget/h": 0.3,
+        "caught": 46,
+        "faults": 50,
+        "mild": "28/32",
+        "p50 s": 55.0,
+        "p90 s": 93.5,
+        "alerts/fault": 1.1304347826086956,
+        "false alarms": 19,
+        "FA/h": 0.2988870390519513
+      },
+      "f1_threshold": 0.7171821316475233
+    },
+    "agv": {
+      "threshold": 0.7001047457921996,
+      "validation_false_alarms_per_hour": 0.9850746268656717,
+      "f1_threshold": 0.7112375882504559
+    }
+  }
+}

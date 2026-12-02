@@ -70,9 +70,12 @@ export function UploadClient({ knownIds, modeNames }: { knownIds: string[]; mode
         "Uploads without a truth/faults.json need a live model id, since the scripted demo investigator only knows the sample faults."
       );
     }
-    const up = await fetch(`${API}/upload`, { method: "POST", body: form });
-    if (!up.ok) throw new Error((await up.json()).detail ?? `HTTP ${up.status}`);
-    await investigate((await up.json()).episode);
+    const qs = model ? `?model=${encodeURIComponent(model)}` : "";
+    const res = await fetch(`${API}/investigate_files${qs}`, { method: "POST", body: form });
+    if (!res.ok) throw new Error((await res.json()).detail ?? `HTTP ${res.status}`);
+    const data = await res.json();
+    setRuns(data.runs);
+    if (data.runs.length === 0) setError(data.note ?? "No incidents found in this upload.");
   }
 
   return (

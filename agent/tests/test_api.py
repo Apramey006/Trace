@@ -70,6 +70,22 @@ def test_upload_then_investigate(client, tmp_path, monkeypatch):
     assert res.json()["runs"][0]["report"]["ranking"][0]["id"] == "vacuum_leak"
 
 
+def test_investigate_files_single_request(client):
+    obs = EXAMPLES / "deadlock" / "obs"
+    files = [("files", (p.name, p.read_bytes())) for p in sorted(obs.iterdir())]
+    truth = ("truth", ("faults.json", (EXAMPLES / "deadlock" / "truth" / "faults.json").read_bytes()))
+    res = client.post("/investigate_files", files=files + [truth])
+    assert res.status_code == 200
+    assert res.json()["runs"][0]["report"]["ranking"][0]["id"] == "fleet_deadlock"
+
+
+def test_investigate_files_without_truth_notes(client):
+    obs = EXAMPLES / "deadlock" / "obs"
+    files = [("files", (p.name, p.read_bytes())) for p in sorted(obs.iterdir())][:1]
+    res = client.post("/investigate_files", files=files)
+    assert res.status_code == 200 and res.json()["runs"] == []
+
+
 def test_alert_requires_model_without_script(client):
     fault = json.loads((EXAMPLES / "vacuum_leak" / "truth" / "faults.json").read_text())[0]
     alert = {"alert_id": "al-1", "entity_type": "picker", "entity_id": "picker_0",

@@ -22,6 +22,7 @@ bedrock/us.anthropic.claude-sonnet-5-5) for real investigations.
 from __future__ import annotations
 
 import json
+import os
 import uuid
 from pathlib import Path
 from typing import Any, Callable
@@ -39,8 +40,8 @@ from .pipeline import PausedRun, resume_incident, run_incident
 from .schema import Incident
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-EXAMPLES_DIR = REPO_ROOT / "data_generation" / "examples"
-UPLOAD_DIR = Path(__file__).resolve().parents[1] / "runs_uploads"
+EXAMPLES_DIR = Path(os.environ.get("TRACE_EXAMPLES_DIR", str(REPO_ROOT / "data_generation" / "examples")))
+UPLOAD_DIR = Path(os.environ.get("TRACE_UPLOAD_DIR", str(Path(__file__).resolve().parents[1] / "runs_uploads")))
 
 # factory(incident, model, cause_id) -> LLM. cause_id is the truth cause when known.
 InvestigatorFactory = Callable[[Incident, str | None, str | None], LLM]
@@ -159,6 +160,38 @@ def create_app(investigator_factory: InvestigatorFactory = _default_factory) -> 
             tdir.mkdir(parents=True, exist_ok=True)
             (tdir / "faults.json").write_bytes(await truth.read())
         return {"episode": episode_id, "streams": names, "has_truth": truth is not None}
+
+    @app.post("/investigate_files")
+    async def investigate_files(files: list[UploadFile] = File(...),
+                                truth: UploadFile | None = File(None),
+                                model: str | None = None,
+                                judge_model: str | None = None) -> dict[str, Any]:
+        """Upload and investigate in one request, so it works on stateless hosts too."""
+        import tempfile
+
+        root = Path(tempfile.mkdtemp(prefix="trace_ep_"))
+        obs = root / "obs"
+        obs.mkdir()
+        for f in files:
+            name = Path(f.filename or "stream.jsonl").name
+            if not name.endswith((".jsonl", ".jsonl.gz", ".json")):
+                raise HTTPException(status_code=400, detail=f"unsupported file type: {name}")
+            (obs / name).write_bytes(await f.read())
+        if truth is not None:
+            (root / "truth").mkdir()
+            (root / "truth" / "faults.json").write_bytes(await truth.read())
+        if not (root / "truth" / "faults.json").exists():
+            return {"runs": [], "note": "no truth/faults.json uploaded; without truth, pass a model id and use /alert"}
+        store = load_episode(str(root))
+        pairs = incidents_from_truth(str(root))
+        if not pairs:
+            return {"runs": [], "note": "fault-free episode, nothing to investigate"}
+        judge = _judge(judge_model)
+        runs = [
+            _run(incident, store, investigator_factory(incident, model, t.cause_id), judge, root.name, t.cause_id)
+            for incident, t in pairs
+        ]
+        return {"runs": runs}
 
     @app.post("/alert")
     def alert(req: AlertRequest) -> dict[str, Any]:

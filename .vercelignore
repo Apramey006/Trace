@@ -1,0 +1,9 @@
+frontend
+.venv
+node_modules
+agent/runs
+agent/runs_uploads
+agent/tests
+data_generation/batches
+data_generation/.git
+*.png

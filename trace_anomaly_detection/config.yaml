@@ -1,0 +1,71 @@
+# Project config. Relative paths resolve against this file's directory.
+# Override with the TRACE_DATA_ROOT environment variable.
+DATA_ROOT: ../../batch_004
+
+window_s: 60
+stride_s: 15
+
+isolation_forest:
+  n_estimators: 300
+  max_samples: 256
+  contamination: auto
+  random_state: 0
+
+# What raises alerts: Isolation Forests only (all-IF). Rules, R2, the AGV IF
+# and the baselines below are computed for comparison only.
+alert_sources:
+  fleet: if        # deadlock
+  picker: if       # vacuum leak
+
+# All-IF tuning on validation (scripts/tune.py). Feature set names are in
+# src/trace_ad/feature_sets.py. Each candidate is scored with 5-fold
+# episode-grouped CV over the post-processing grid and false-alarm budgets.
+detector:
+  cv_folds: 5
+  candidates:
+    fleet: [b002_f1, f1_loop, loop_blocking, "loop_blocking|flow", all]
+    picker: [b002_p2, p2_history, "grasp|pressure", no_network]
+  post_grid:
+    smooth: [1, 2, 3]
+    k_of_n: [[1, 1], [2, 2], [2, 3], [3, 4]]
+    hold: [0, 4]
+  budgets: [0.1, 0.2, 0.3, 0.5]     # false alarms/h, all off-fault validation hours
+  # Fixed before tuning. The chosen config is the one that meets them with the
+  # lowest p90 latency; if none does, the closest is chosen and the report says so.
+  targets:
+    total_false_alarms_per_hour: 0.5
+    deadlock_p90_s: 45
+    leak_p90_s: 100
+    mild_leaks_min_frac: 0.94        # 30 of 32
+  agv:                               # comparison only, as in v2
+    features: all
+    max_false_alarms_per_hour: 1.0   # normal episodes, AGVs pooled
+
+# Rules: comparison baselines. R1 is retuned on batch_004 over seconds x size.
+rules:
+  r1_min_cycle_size: 3
+  r1_baseline_cycle_seconds: 30
+  r1_sweep: [5, 10, 20, 30, 40]
+  r1_size_sweep: [2, 3]
+  r2_min_attempts: 2
+  r2_max_success_rate: 0.5
+  r2_sweep: [0.0, 0.25, 0.34, 0.5, 0.67, 0.75]
+r1_max_false_alarms_per_hour: 1.0
+
+# Baselines reported next to the all-IF detector (validation and test).
+baselines:
+  v2:                                # R1 retuned + picker IF on v2 features
+    picker_features: v2
+    picker_max_false_alarms_per_hour: 0.2   # normal episodes, as v2 did
+  b002_recipe:                       # earlier all-IF recipe, refit + retuned here
+    fleet: {features: b002_f1, post: {smooth: 1, k: 1, n: 1, hold: 0}, budget: 0.1}
+    picker: {features: b002_p2, post: {smooth: 1, k: 1, n: 1, hold: 4}, budget: 0.3}
+
+shortcut_auc: 0.99
+
+dirs:
+  features: features
+  labels: labels
+  models: models
+  reports: reports
+  alerts: alerts

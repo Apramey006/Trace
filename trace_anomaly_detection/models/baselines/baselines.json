@@ -1,0 +1,29 @@
+{
+  "v2": {
+    "picker_threshold": 0.716440838233445
+  },
+  "b002_recipe": {
+    "fleet": {
+      "features": "b002_f1",
+      "post": {
+        "smooth": 1,
+        "k": 1,
+        "n": 1,
+        "hold": 0
+      },
+      "budget": 0.1,
+      "threshold": 0.6921274499651123
+    },
+    "picker": {
+      "features": "b002_p2",
+      "post": {
+        "smooth": 1,
+        "k": 1,
+        "n": 1,
+        "hold": 4
+      },
+      "budget": 0.3,
+      "threshold": 0.740307921620074
+    }
+  }
+}

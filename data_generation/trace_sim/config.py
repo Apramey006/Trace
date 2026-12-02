@@ -24,10 +24,13 @@ class Config(BaseModel):
     stall_threshold_s: float = Field(default=10, gt=0)
     # Legacy fixtures can explicitly disable the realistic operating profile.
     realistic_operation: bool = True
+    batch4_confounders: bool = False
     faults: list[FaultSpec] = Field(default_factory=list)
 
     @model_validator(mode='after')
     def check_faults(self):
+        if self.batch4_confounders and (not self.realistic_operation or self.duration_s < 600 or self.task_timeout_s < 180):
+            raise ValueError('batch4_confounders requires realistic operation, >=600 s duration and >=180 s task timeout')
         if self.base_time.utcoffset() is None:
             raise ValueError('base_time must include a timezone')
         # MVP supports one fault of each type; concurrent distinct types are allowed.

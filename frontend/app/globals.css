@@ -23,23 +23,6 @@
   --critical: #d03b3b;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --page: #190d0a;
-    --surface: #2a1712;
-    --ink: #f0e9e6;
-    --ink-2: #d4c4bc;
-    --muted: #a2958e;
-    --grid: #41291f;
-    --baseline: #553a2f;
-    --border: rgba(255, 255, 255, 0.1);
-    --accent: #d97f5c;
-    --accent-fill: #cc6a47;
-    --good-text: #0ca30c;
-  }
-}
-
 body {
   background: var(--page);
   color: var(--ink);

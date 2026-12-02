@@ -61,6 +61,18 @@ export function StatTile({ value, label, note }: { value: string; label: string;
   );
 }
 
+/* Solid terracotta signal-weight chip, as in the mockup's evidence screen. */
+export function WeightChip({ weight }: { weight: string }) {
+  return (
+    <span
+      className="inline-flex items-center rounded px-2 py-0.5 text-[11px] font-semibold capitalize"
+      style={{ background: "var(--accent)", color: "#ffffff" }}
+    >
+      {weight}
+    </span>
+  );
+}
+
 export function SectionTitle({ children }: { children: ReactNode }) {
   return (
     <h2 className="mb-3 mt-10 text-sm font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { dataset, fmtTime, getMode, getRun, modeName, signalWeight, TrajectoryRecord } from "@/lib/data";
-import { ConfidenceBadge, EventIdChips, Pill, ScoreBar, SectionTitle } from "@/components/ui";
+import { Timeline } from "@/components/timeline";
+import { ConfidenceBadge, EventIdChips, Pill, SectionTitle, WeightChip } from "@/components/ui";
 
 export const dynamicParams = false;
 
@@ -56,13 +57,20 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
   if (!run) notFound();
   const { incident, report, trajectory } = run;
   const maxScore = Math.max(3, ...report.ranking.map((r) => r.score));
-  const topMode = report.ranking[0] ? getMode(report.ranking[0].id) : undefined;
+  const top = report.ranking[0];
+  const topMode = top ? getMode(top.id) : undefined;
+  let evidenceNo = 0;
 
   return (
     <div>
-      <Link href="/" className="text-sm" style={{ color: "var(--accent)" }}>
-        {"←"} All incidents
-      </Link>
+      <div className="flex items-baseline justify-between gap-3">
+        <Link href="/" className="text-sm" style={{ color: "var(--accent)" }}>
+          {"←"} All incidents
+        </Link>
+        <span className="text-[11px] font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--muted)" }}>
+          Root cause analysis {"·"} Investigate
+        </span>
+      </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <h1 className="mono text-xl font-semibold">{incident.incident_id}</h1>
@@ -79,51 +87,90 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
         {incident.detector_hits.length > 0 && <span>detector: {incident.detector_hits.join(", ")}</span>}
       </div>
 
-      {report.findings.operator_summary && (
-        <div className="card mt-6 px-5 py-4" style={{ borderLeft: "3px solid var(--accent-fill)" }}>
-          <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
-            Operator summary
+      {top && (
+        <div className="card mt-6 px-6 py-5" style={{ borderLeft: "3px solid var(--accent-fill)" }}>
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="min-w-0 flex-1">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--muted)" }}>
+                Top root cause {"·"} {incident.incident_id}
+              </div>
+              <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                <h2 className="text-2xl font-semibold tracking-tight">{modeName(top.id)}</h2>
+                {top.id === run.truth_cause && <Pill tone="good">{"✓"} matches ground truth</Pill>}
+              </div>
+              {report.findings.operator_summary && (
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed" style={{ color: "var(--ink-2)" }}>
+                  {report.findings.operator_summary}
+                </p>
+              )}
+              {topMode && (
+                <p className="mt-2 max-w-2xl text-xs leading-relaxed" style={{ color: "var(--muted)" }}>
+                  {topMode.description}
+                </p>
+              )}
+            </div>
+            <div className="text-right">
+              <div className="text-4xl font-semibold tabular-nums" style={{ color: "var(--accent)" }}>
+                {top.score.toFixed(1)}
+              </div>
+              <div className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.15em]" style={{ color: "var(--muted)" }}>
+                evidence score
+              </div>
+              <div className="mt-2">
+                <ConfidenceBadge label={top.label} />
+              </div>
+            </div>
           </div>
-          <p className="mt-1 text-sm leading-relaxed">{report.findings.operator_summary}</p>
         </div>
       )}
 
-      <SectionTitle>Ranked causes</SectionTitle>
-      <div className="card divide-y px-5" style={{ borderColor: "var(--border)" }}>
+      <SectionTitle>Ranked root causes</SectionTitle>
+      <div className="card px-6 py-2">
         {report.ranking.map((r, i) => (
-          <div key={r.id} className="flex items-center gap-4 py-3" style={{ borderColor: "var(--grid)" }}>
-            <span className="w-5 text-sm" style={{ color: "var(--muted)" }}>
+          <div
+            key={r.id}
+            className="grid items-center gap-4 py-3"
+            style={{
+              gridTemplateColumns: "1.25rem minmax(11rem, 16rem) 1fr 3.5rem",
+              borderTop: i > 0 ? "1px solid var(--grid)" : "none",
+            }}
+          >
+            <span className="text-xs tabular-nums" style={{ color: "var(--muted)" }}>
               {i + 1}
             </span>
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm font-semibold">{modeName(r.id)}</span>
-                <code className="mono text-xs" style={{ color: "var(--muted)" }}>
-                  {r.id}
-                </code>
-                {r.id === run.truth_cause && <Pill tone="good">{"✓"} matches ground truth</Pill>}
-              </div>
-              <div className="mt-2 max-w-sm">
-                <ScoreBar score={r.score} max={maxScore} />
-              </div>
+            <div className="min-w-0">
+              <div className="truncate text-sm font-semibold">{modeName(r.id)}</div>
+              <code className="mono text-[11px]" style={{ color: "var(--muted)" }}>
+                {r.id}
+              </code>
+            </div>
+            <div className="h-1.5 rounded-full" style={{ background: "var(--grid)" }}>
+              <div
+                className="h-1.5 rounded-full"
+                style={{
+                  width: `${(r.score / maxScore) * 100}%`,
+                  background: "var(--accent-fill)",
+                  minWidth: r.score > 0 ? 6 : 0,
+                }}
+              />
             </div>
             <div className="text-right">
-              <div className="text-sm font-semibold tabular-nums">{r.score.toFixed(1)}</div>
-              <ConfidenceBadge label={r.label} />
+              <span className="text-sm font-semibold tabular-nums">{r.score.toFixed(1)}</span>
+              <div className="text-[10px] uppercase tracking-wider" style={{ color: "var(--muted)" }}>
+                {r.label}
+              </div>
             </div>
           </div>
         ))}
       </div>
-      {topMode && (
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed" style={{ color: "var(--ink-2)" }}>
-          {topMode.description}
-        </p>
-      )}
+
+      <SectionTitle>Shared event timeline</SectionTitle>
+      <Timeline events={run.timeline} windowStart={incident.window_start} windowEnd={incident.window_end} />
 
       <SectionTitle>Evidence</SectionTitle>
       <div className="flex flex-col gap-4">
         {report.findings.hypotheses.map((h) => (
-          <div key={h.id} className="card px-5 py-4">
+          <div key={h.id} className="card px-6 py-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-semibold">{modeName(h.id)}</span>
               <Pill tone={h.status === "supported" ? "good" : h.status === "refuted" ? "critical" : "default"}>
@@ -135,54 +182,73 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
                 {h.explanation}
               </p>
             )}
-            {h.evidence.map((e, j) => (
-              <div
-                key={j}
-                className="mt-3 rounded-lg px-4 py-3"
-                style={{ background: "var(--page)", border: "1px solid var(--border)" }}
-              >
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span
-                    className="font-semibold"
-                    style={{ color: e.direction === "supports" ? "var(--good-text)" : "var(--critical)" }}
-                  >
-                    {e.direction === "supports" ? "+ supports" : "− refutes"}
+            {h.evidence.map((e, j) => {
+              evidenceNo += 1;
+              const weight = signalWeight(h.id, e.signal_id);
+              return (
+                <div
+                  key={j}
+                  className="mt-3 flex gap-4 rounded-lg px-4 py-3"
+                  style={{
+                    background: "var(--page)",
+                    border: "1px solid var(--border)",
+                    borderLeft: `3px solid ${e.direction === "supports" ? "var(--accent-fill)" : "var(--critical)"}`,
+                  }}
+                >
+                  <span className="mono pt-0.5 text-xs tabular-nums" style={{ color: "var(--muted)" }}>
+                    {String(evidenceNo).padStart(2, "0")}
                   </span>
-                  <code className="mono" style={{ color: "var(--muted)" }}>
-                    {e.signal_id}
-                  </code>
-                  {signalWeight(h.id, e.signal_id) && <Pill>{signalWeight(h.id, e.signal_id)} signal</Pill>}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="text-sm font-medium">{e.claim}</p>
+                      {weight && <WeightChip weight={weight} />}
+                    </div>
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
+                      <span
+                        className="font-semibold"
+                        style={{ color: e.direction === "supports" ? "var(--good-text)" : "var(--critical)" }}
+                      >
+                        {e.direction === "supports" ? "+ supports" : "− refutes"}
+                      </span>
+                      <code className="mono" style={{ color: "var(--muted)" }}>
+                        {e.signal_id}
+                      </code>
+                    </div>
+                    <div className="mt-2">
+                      <EventIdChips ids={e.event_ids} />
+                    </div>
+                  </div>
                 </div>
-                <p className="mt-1.5 text-sm">{e.claim}</p>
-                <div className="mt-2">
-                  <EventIdChips ids={e.event_ids} />
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         ))}
       </div>
 
       {report.findings.recommended_actions.length > 0 && (
         <>
-          <SectionTitle>Recommended actions</SectionTitle>
-          <div className="flex flex-col gap-3">
-            {report.findings.recommended_actions.map((a) => (
-              <div key={a.playbook_id} className="card px-5 py-3">
-                <code className="mono text-sm font-semibold" style={{ color: "var(--accent)" }}>
-                  {a.playbook_id}
-                </code>
-                <p className="mt-1 text-sm" style={{ color: "var(--ink-2)" }}>
-                  {a.why}
-                </p>
-              </div>
-            ))}
-          </div>
+          <SectionTitle>Next best action</SectionTitle>
+          {report.findings.recommended_actions.map((a) => (
+            <div key={a.playbook_id} className="card mb-3 flex flex-wrap items-center justify-between gap-4 px-6 py-4">
+              <p className="min-w-0 flex-1 text-sm" style={{ color: "var(--ink-2)" }}>
+                {a.why}
+              </p>
+              <span
+                className="mono inline-flex items-center rounded-lg px-4 py-2 text-sm font-semibold"
+                style={{ background: "var(--accent)", color: "#ffffff" }}
+              >
+                {a.playbook_id}
+              </span>
+            </div>
+          ))}
+          <p className="text-xs" style={{ color: "var(--muted)" }}>
+            Actions come from library playbooks, so the agent cannot invent a procedure.
+          </p>
         </>
       )}
 
       <SectionTitle>Verification</SectionTitle>
-      <div className="card px-5 py-4">
+      <div className="card px-6 py-4">
         {report.verifier_log.length === 0 ? (
           <p className="text-sm" style={{ color: "var(--good-text)" }}>
             {"✓"} Every cited event ID was checked against the store: nothing stripped.
@@ -203,7 +269,7 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
       {report.judge && (
         <>
           <SectionTitle>Judge review</SectionTitle>
-          <div className="card px-5 py-4">
+          <div className="card px-6 py-4">
             <div className="flex flex-wrap gap-2">
               {Object.entries(report.judge.verdicts).map(([mode, v]) => (
                 <Pill key={mode} tone={v === "well_supported" ? "good" : v === "unsupported" ? "critical" : "default"}>
@@ -221,7 +287,7 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
       )}
 
       <SectionTitle>Investigation trace</SectionTitle>
-      <div className="card px-5 py-2">
+      <div className="card px-6 py-2">
         {trajectory.map((rec, i) => (
           <details key={i} className="py-2" style={{ borderBottom: i < trajectory.length - 1 ? "1px solid var(--grid)" : "none" }}>
             <summary className="flex items-baseline gap-3 text-sm">

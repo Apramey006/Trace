@@ -47,12 +47,17 @@ export default function Dashboard() {
                 </div>
                 {top && <ConfidenceBadge label={top.label} />}
               </div>
-              <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm" style={{ color: "var(--ink-2)" }}>
-                <span>
-                  Root cause: <strong style={{ color: "var(--ink)" }}>{top ? modeName(top.id) : "none"}</strong>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-sm" style={{ color: "var(--ink-2)" }}>
+                <span className="flex flex-wrap gap-x-6 gap-y-1">
+                  <span>
+                    Root cause: <strong style={{ color: "var(--ink)" }}>{top ? modeName(top.id) : "none"}</strong>
+                  </span>
+                  <span>entity {r.incident.primary_entity}</span>
+                  <span>{fmtWindow(r.incident.window_start, r.incident.window_end)}</span>
                 </span>
-                <span>entity {r.incident.primary_entity}</span>
-                <span>{fmtWindow(r.incident.window_start, r.incident.window_end)}</span>
+                <span className="text-sm font-semibold" style={{ color: "var(--accent)" }}>
+                  View root cause {"→"}
+                </span>
               </div>
             </Link>
           );

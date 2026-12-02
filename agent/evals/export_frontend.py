@@ -107,6 +107,32 @@ def _scripted_vacuum(incident: Incident) -> ScriptedLLM:
 SCRIPTS = {"fleet_deadlock": _scripted_deadlock, "vacuum_leak": _scripted_vacuum}
 
 
+def _timeline(store, incident, report, per_source: int = 60) -> list[dict]:
+    """Compact per-source sample of window events for the frontend timeline.
+
+    Cited event ids are always included; the rest of each source's events are
+    sampled evenly so the lane shape survives without shipping every record.
+    """
+    cited = {eid for h in report.findings.hypotheses for e in h.evidence for eid in e.event_ids}
+    window = [e for e in store._events if incident.window_start <= e.ts <= incident.window_end]
+    out = []
+    by_source: dict[str, list] = {}
+    for e in sorted(window, key=lambda e: e.ts):
+        by_source.setdefault(e.source, []).append(e)
+    for source, events in by_source.items():
+        keep = [e for e in events if e.event_id in cited]
+        rest = [e for e in events if e.event_id not in cited]
+        budget = max(per_source - len(keep), 0)
+        if rest and budget:
+            stride = max(len(rest) // budget, 1)
+            keep += rest[::stride][:budget]
+        for e in sorted(keep, key=lambda e: e.ts):
+            out.append({"event_id": e.event_id, "ts": e.ts.isoformat(), "source": source,
+                        "entity_id": e.entity_id, "event_type": e.event_type,
+                        "cited": e.event_id in cited})
+    return out
+
+
 def _library_catalog() -> list[dict]:
     return [
         {
@@ -156,6 +182,7 @@ def main() -> None:
                 "truth_cause": truth.cause_id,
                 "report": report.model_dump(mode="json"),
                 "trajectory": traj.records,
+                "timeline": _timeline(store, incident, report),
             })
 
     out = Path(args.out)

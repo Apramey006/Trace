@@ -52,12 +52,22 @@ export interface TrajectoryRecord {
   [key: string]: unknown;
 }
 
+export interface TimelineEvent {
+  event_id: string;
+  ts: string;
+  source: string;
+  entity_id: string;
+  event_type: string;
+  cited: boolean;
+}
+
 export interface Run {
   episode: string;
   incident: Incident;
   truth_cause: string;
   report: Report;
   trajectory: TrajectoryRecord[];
+  timeline: TimelineEvent[];
 }
 
 export interface Signal {

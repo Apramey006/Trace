@@ -28,6 +28,7 @@ class Simulation:
                                for kind in ('motion','vision','sensor','network')]
         # Append independent streams so existing network/vision draws stay unchanged.
         keys += [f'benign:{r.id}' for r in self.robots.values()]
+        if config.batch4_confounders: keys += ['transient_cycles']
         self.leak_profiles={}; self.attempt_variation={}; self.benign_leak={}
         self.rng={k:np.random.default_rng(s) for k,s in zip(keys,np.random.SeedSequence(config.seed).spawn(len(keys)))}
         self.writer=Writer(output,config); self.res=Reservations(self)
@@ -104,14 +105,15 @@ class Simulation:
             # edge. Only ordinary transport routes, not injected cycle routes.
             if self.config.realistic_operation and len(task.route)>2 and robot.node.startswith('home_'):
                 benign_rng=self.rng['benign:'+robot.id]; draw=benign_rng.random()
-                if draw < .036:
-                    timeout=draw < .006
+                harder=self.config.batch4_confounders
+                if draw < (.085 if harder else .036):
+                    timeout=draw < (.012 if harder else .006)
                     if timeout:
                         # A subset of jobs have a shorter ordinary service deadline.
-                        task.timeout_s=min(self.config.task_timeout_s,float(benign_rng.uniform(45.,75.)))
+                        task.timeout_s=min(self.config.task_timeout_s,float(benign_rng.uniform(65.,115.) if harder else benign_rng.uniform(45.,75.)))
                         delay=task.timeout_s+5.
                     else:
-                        delay=float(benign_rng.uniform(32.,65.))
+                        delay=float(benign_rng.uniform(32.,105.) if harder else benign_rng.uniform(32.,65.))
                     begin=self.env.now; robot.status='WAITING'; robot.waiting_since=begin
                     try:
                         yield self.env.timeout(delay)
@@ -138,7 +140,7 @@ class Simulation:
             self.finish(robot,'COMPLETED')
         except simpy.Interrupt as interrupt:
             self.res.release_except_node(robot)
-            self.finish(robot,'FAILED',str(interrupt.cause))
+            self.finish(robot,'CANCELLED' if interrupt.cause=='route_replanned' else 'FAILED',str(interrupt.cause))
 
     def picker_worker(self, robot):
         vision_rng=self.rng['vision:'+robot.id]
@@ -147,14 +149,18 @@ class Simulation:
         # Mean spacing ~190 tasks gives ~1.6% failed attempts in clusters;
         # independent one-off imperfect seals add ~0.6%.
         until_difficult=int(benign_rng.integers(1,176)) if self.config.realistic_operation else 0
+        harder=self.config.batch4_confounders
+        if harder: until_difficult=int(benign_rng.integers(1,81))
         while True:
             task=yield self.queues[robot.id].get()
-            self.start(robot,task); success=False
+            self.start(robot,task); success=False; burst_length=0; burst_entry=None
             difficult=False
             if self.config.realistic_operation:
                 until_difficult-=1
                 difficult=until_difficult==0
-                if difficult: until_difficult=int(benign_rng.integers(150,231))
+                if difficult:
+                    until_difficult=int(benign_rng.integers(55,96) if harder else benign_rng.integers(150,231))
+                    if harder: burst_length=int(benign_rng.integers(2,4))
             for attempt in range(1,4):
                 started=self.env.now; robot.attempt_id=f'{task.id}_attempt_{attempt}'
                 object_id=f'object_{task.id}'; robot.status='DETECT'
@@ -169,7 +175,7 @@ class Simulation:
                 robot.status='SEAL'; robot.pump=True; seal_deadline=self.env.now+2.
                 benign_start=self.env.now
                 if self.config.realistic_operation:
-                    imperfect=difficult or benign_rng.random()<.006
+                    imperfect=(attempt<=burst_length or benign_rng.random()<.02) if harder else (difficult or benign_rng.random()<.006)
                     self.attempt_variation[robot.id]=float(benign_rng.uniform(-.32,.32))
                     self.benign_leak[robot.id]=float(benign_rng.uniform(1.2,2.5)) if imperfect else 0.
                 else: imperfect=False
@@ -189,8 +195,19 @@ class Simulation:
                           attempt_number=attempt,outcome=outcome,duration_s=self.env.now-started,
                           vision_confidence=confidence)
                 if imperfect:
-                    self.confounders.append(dict(type='imperfect_seal',t0=benign_start,
-                        duration=self.env.now-benign_start,target=robot.id))
+                    if harder and attempt<=burst_length:
+                        if burst_entry is None:
+                            burst_entry=dict(type='imperfect_seal',t0=benign_start,duration=0.,target=robot.id,
+                                attempt_count=0,attempt_ids=[],outcomes=[])
+                            self.confounders.append(burst_entry)
+                        burst_entry['duration']=self.env.now-burst_entry['t0']
+                        burst_entry['attempt_ids'].append(robot.attempt_id)
+                        burst_entry['outcomes'].append(outcome)
+                        burst_entry['attempt_count']+=1
+                    else:
+                        entry=dict(type='imperfect_seal',t0=benign_start,duration=self.env.now-benign_start,target=robot.id)
+                        if harder: entry.update(attempt_count=1,attempt_ids=[robot.attempt_id],outcomes=[outcome])
+                        self.confounders.append(entry)
                 self.benign_leak.pop(robot.id,None); self.attempt_variation.pop(robot.id,None)
                 robot.pump=False; robot.load=0; robot.attempt_id=None
                 if outcome=='success': success=True; break
@@ -264,6 +281,54 @@ class Simulation:
             if cycles: self.cycles.append(dict(time_s=self.env.now,cycles=cycles))
             yield self.env.timeout(1.)
 
+    def transient_cycles(self):
+        """Ordinary short reservation leases expire and replan cyclic requests.
+
+        Reserve a randomly chosen set of idle-at-home AGVs for the traffic
+        scenario. The same acquire/blocked_by code as a persistent deadlock
+        generates observations. The expiry is automatic, not an operator action.
+        """
+        from .realism import transient_cycle_schedule
+        rng=self.rng['transient_cycles']
+        for scheduled, hold, size in transient_cycle_schedule(self.config, rng):
+            if scheduled>self.env.now: yield self.env.timeout(scheduled-self.env.now)
+            # Do not borrow AGVs already reserved by the persistent fault process.
+            available=[r.id for r in self.agvs if r.id not in self.paused]
+            if len(available)<size: continue
+            targets=list(rng.choice(available,size=size,replace=False))
+            targets=[str(t) for t in targets]
+            self.paused.update(targets)
+            try:
+                deadline=min(self.env.now+150,self.config.duration_s-hold-30)
+                while any(self.robots[t].task or self.queues[t].items or
+                          not self.robots[t].node.startswith('home_') for t in targets):
+                    if self.env.now>=deadline: break
+                    yield self.env.timeout(.1)
+                else:
+                    # At home, every target owns its origin and requests the next
+                    # occupied node through the ordinary reservation machinery.
+                    for i,t in enumerate(targets):
+                        self.new_task(self.robots[t],[self.robots[t].node,self.robots[targets[(i+1)%size]].node])
+                    begin_wait=self.env.now
+                    while sorted(targets) not in self.res.cycles():
+                        if self.env.now-begin_wait>2: raise RuntimeError('Transient reservation cycle did not form')
+                        yield self.env.timeout(.01)
+                    begin=self.env.now
+                    yield self.env.timeout(hold)
+                    for t in targets:
+                        r=self.robots[t]
+                        if not (r.process and r.process.is_alive and r.status=='WAITING'):
+                            raise RuntimeError('Transient cycle broke before lease expiry')
+                        r.process.interrupt('route_replanned')
+                    # Drain the interrupts before declaring the automatic recovery.
+                    yield self.env.timeout(0)
+                    if sorted(targets) in self.res.cycles():
+                        raise RuntimeError('Transient reservation cycle failed to clear')
+                    self.confounders.append(dict(type='transient_cycle',t0=begin,
+                        duration=self.env.now-begin,target=targets[0],agvs=sorted(targets)))
+            finally:
+                self.paused.difference_update(targets)
+
     def fault(self, spec):
         yield self.env.timeout(spec.start_s)
         entry=dict(kind=spec.kind,requested_start_s=spec.start_s,duration_s=spec.duration_s,
@@ -311,6 +376,7 @@ class Simulation:
             for robot in self.pickers: self.new_task(robot)
             self.env.process(self.scheduler()); self.env.process(self.sampler())
             for spec in self.config.faults: self.env.process(self.fault(spec))
+            if self.config.batch4_confounders: self.env.process(self.transient_cycles())
             self.env.run(until=self.config.duration_s)
             root=self.writer.root
             states={t.id:dict(status=t.status,created=t.created,started=t.started,finished=t.finished) for t in self.tasks.values()}
@@ -323,6 +389,7 @@ class Simulation:
                          failed=sum(t.status=='FAILED' for t in self.tasks.values()),
                          censored=sum(t.status in ('RUNNING','QUEUED') for t in self.tasks.values()),
                          unassigned_jobs=len(self.pending_jobs),cycle_samples=len(self.cycles),records=self.writer.counts)
+            if self.config.batch4_confounders: summary.pop('cycle_samples',None)
             canonical=self.config.model_dump_json(indent=2)
             (root/'config.json').write_text(canonical+'\n')
             versions={name:importlib.metadata.version(name) for name in ('simpy','networkx','numpy','pydantic','PyYAML')}

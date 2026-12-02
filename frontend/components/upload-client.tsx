@@ -76,30 +76,34 @@ export function UploadClient({ knownIds, modeNames }: { knownIds: string[]; mode
   }
 
   return (
-    <div>
-      <div className="card px-6 py-5">
-        <h2 className="font-semibold">Bring your logs together</h2>
-        <p className="mt-1 text-sm" style={{ color: "var(--ink-2)" }}>
-          Add JSONL stream exports from one or more source systems. Include <code className="mono">faults.json</code>{" "}
-          to score against ground truth, or a model id to investigate blind.
+    <>
+      <section className="panel upload-panel">
+        <div className="section-heading">
+          <h2>Bring your logs together</h2>
+          <span className="badge">JSONL</span>
+        </div>
+        <p className="muted">
+          Add stream exports from one or more source systems. Include faults.json to score against ground truth, or a
+          model id to investigate blind.
         </p>
         <div
-          className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-xl px-6 py-10 text-center"
-          style={{ border: "2px dashed var(--baseline)", background: "var(--page)" }}
-          onClick={() => inputRef.current?.click()}
+          className="dropzone"
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => {
             e.preventDefault();
             setFiles((f) => [...f, ...Array.from(e.dataTransfer.files)]);
           }}
         >
-          <div className="text-2xl" aria-hidden>
-            {"↑"}
+          <div className="upload-icon">
+            <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M12 16V3m-5 5 5-5 5 5" />
+              <path d="M4 14v6h16v-6" />
+            </svg>
           </div>
-          <div className="mt-1 text-sm font-medium">Drop log files here</div>
-          <div className="mt-0.5 text-xs" style={{ color: "var(--muted)" }}>
-            .jsonl streams from your warehouse systems, or click to browse
-          </div>
+          <h3>Drop log files here</h3>
+          <p>JSONL streams from your warehouse systems</p>
+          <button onClick={() => inputRef.current?.click()}>Browse Files</button>
+          <small>Files go to your local TRACE backend only.</small>
           <input
             ref={inputRef}
             type="file"
@@ -109,112 +113,114 @@ export function UploadClient({ knownIds, modeNames }: { knownIds: string[]; mode
           />
         </div>
         {files.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-1.5">
+          <div className="files-panel" style={{ border: 0, marginTop: 6, padding: "6px 0 0" }}>
             {files.map((f, i) => (
-              <span
-                key={i}
-                className="mono inline-flex items-center gap-2 rounded px-2 py-0.5 text-xs"
-                style={{ background: "var(--page)", border: "1px solid var(--border)", color: "var(--ink-2)" }}
-              >
-                {f.name}
-                <button
-                  className="font-semibold"
-                  style={{ color: "var(--muted)" }}
-                  onClick={() => setFiles(files.filter((_, j) => j !== i))}
-                  aria-label={`remove ${f.name}`}
-                >
+              <div className="file-row" key={i}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+                  <path d="M14 2H5v20h14V7zM14 2v6h5M8 13h8M8 17h6" />
+                </svg>
+                <div className="file-name">
+                  <b>{f.name}</b>
+                </div>
+                <span className="badge">Ready</span>
+                <button className="remove" aria-label={`Remove ${f.name}`} onClick={() => setFiles(files.filter((_, j) => j !== i))}>
                   {"×"}
                 </button>
-              </span>
+              </div>
             ))}
           </div>
         )}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <input
-            value={model}
-            onChange={(e) => setModel(e.target.value)}
-            placeholder="LiteLLM model id (optional, e.g. bedrock/us.anthropic.claude-sonnet-5-5)"
-            className="mono min-w-0 flex-1 rounded-lg px-3 py-2 text-xs"
-            style={{ background: "var(--page)", border: "1px solid var(--border)", color: "var(--ink)" }}
-          />
-          <button
-            onClick={() => run(analyzeUpload, "upload")}
-            disabled={busy !== null || files.length === 0}
-            className="rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-50"
-            style={{ background: "var(--accent)", color: "#ffffff" }}
-          >
-            {busy === "upload" ? "Analyzing…" : "Analyze logs →"}
-          </button>
+        <div className="sample-row">
+          <div>
+            <b>Just exploring?</b>
+            <p>Investigate a complete sample episode.</p>
+          </div>
+          <span className="actions">
+            {["deadlock", "vacuum_leak", "combined"].map((ep) => (
+              <button key={ep} onClick={() => run(() => investigate(ep), ep)} disabled={busy !== null}>
+                {busy === ep ? "Running…" : ep}
+              </button>
+            ))}
+          </span>
         </div>
-      </div>
-
-      <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
-        <span style={{ color: "var(--ink-2)" }}>Just exploring? Investigate a sample episode:</span>
-        {["deadlock", "vacuum_leak", "combined"].map((ep) => (
-          <button
-            key={ep}
-            onClick={() => run(() => investigate(ep), ep)}
-            disabled={busy !== null}
-            className="mono rounded-lg px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
-            style={{ border: "1px solid var(--border)", background: "var(--surface)", color: "var(--accent)" }}
-          >
-            {busy === ep ? "running…" : ep}
-          </button>
-        ))}
+      </section>
+      <div className="analyze-row">
+        <input
+          value={model}
+          onChange={(e) => setModel(e.target.value)}
+          placeholder="LiteLLM model id (optional, e.g. bedrock/us.anthropic.claude-sonnet-5-5)"
+          className="mono"
+          style={{ flex: 1, minWidth: 0, border: "1px solid var(--border)", borderRadius: 4, padding: "9px 12px", fontSize: 10, background: "var(--surface)" }}
+        />
+        <button className="primary" disabled={busy !== null || files.length === 0} onClick={() => run(analyzeUpload, "upload")}>
+          {busy === "upload" ? "Analyzing…" : "Analyze Logs →"}
+        </button>
       </div>
 
       {error && (
-        <div className="card mt-6 px-5 py-4" style={{ borderLeft: "3px solid var(--critical)" }}>
-          <p className="text-sm" style={{ color: "var(--critical)" }}>
-            {error}
-          </p>
+        <div className="info-box wide" style={{ marginTop: 20 }}>
+          <div>
+            <b>Could not run the investigation</b>
+            <p>{error}</p>
+          </div>
         </div>
       )}
 
       {runs && runs.length > 0 && (
-        <div className="mt-8">
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
-            Results
-          </h2>
-          <div className="flex flex-col gap-4">
-            {runs.map((r) => {
-              const top = r.report.ranking[0];
-              return (
-                <div key={r.incident.incident_id} className="card px-6 py-4" style={{ borderLeft: "3px solid var(--accent-fill)" }}>
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="mono text-sm font-semibold">{r.incident.incident_id}</span>
-                    {top && (
-                      <span className="text-sm">
-                        <strong>{modeNames[top.id] ?? top.id}</strong>{" "}
-                        <span style={{ color: "var(--accent)" }} className="font-semibold tabular-nums">
-                          {top.score.toFixed(1)}
-                        </span>{" "}
-                        <span style={{ color: "var(--muted)" }}>{top.label}</span>
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--ink-2)" }}>
-                    {r.report.findings.operator_summary}
-                  </p>
-                  <div className="mt-2 flex flex-wrap items-center gap-x-4 text-xs" style={{ color: "var(--muted)" }}>
-                    {r.truth_cause && (
-                      <span style={{ color: top?.id === r.truth_cause ? "var(--good-text)" : "var(--critical)" }}>
-                        {top?.id === r.truth_cause ? "✓ matches ground truth" : `truth: ${r.truth_cause}`}
-                      </span>
-                    )}
-                    <span>{r.report.verifier_log.length} claims stripped by verifier</span>
-                    {knownIds.includes(r.incident.incident_id) && (
-                      <Link href={`/incident/${r.incident.incident_id}`} style={{ color: "var(--accent)" }} className="font-semibold">
-                        Full report {"→"}
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
+        <section className="panel" style={{ marginTop: 22 }}>
+          <div className="section-heading padded">
+            <h2>
+              Results <span className="count">{runs.length}</span>
+            </h2>
           </div>
-        </div>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Incident</th>
+                  <th>Likely cause</th>
+                  <th>Score</th>
+                  <th>Verifier</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {runs.map((r) => {
+                  const top = r.report.ranking[0];
+                  return (
+                    <tr key={r.incident.incident_id}>
+                      <td>
+                        <b>{r.incident.incident_id}</b>
+                        <small>
+                          {r.incident.symptom.replace(/_/g, " ")} {"·"} {r.incident.primary_entity}
+                        </small>
+                      </td>
+                      <td>
+                        {top ? (modeNames[top.id] ?? top.id) : "none"}
+                        {r.truth_cause && (
+                          <small>{top?.id === r.truth_cause ? "✓ matches ground truth" : `truth: ${r.truth_cause}`}</small>
+                        )}
+                      </td>
+                      <td>
+                        <b>{top?.score.toFixed(1)}</b>
+                        <small>{top?.label}</small>
+                      </td>
+                      <td>{r.report.verifier_log.length} stripped</td>
+                      <td>
+                        {knownIds.includes(r.incident.incident_id) && (
+                          <Link className="text-button" href={`/incident/${r.incident.incident_id}`}>
+                            Full report {"↗"}
+                          </Link>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
       )}
-    </div>
+    </>
   );
 }

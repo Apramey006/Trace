@@ -1,0 +1,181 @@
+"""FastAPI backend: accept episode logs, run the pipeline, serve frontend-shaped runs.
+
+Start it from agent/ with:
+
+    uvicorn trace_agent.api:app --reload --port 8000
+
+Endpoints:
+  GET  /health            liveness
+  GET  /episodes          example episodes available on this machine
+  POST /investigate       {"episode": name-or-path, "model"?, "judge_model"?, "margin"?}
+                          runs the full pipeline on every truth incident
+  POST /upload            multipart JSONL stream files (plus optional faults.json truth);
+                          returns an episode id usable with /investigate
+  POST /alert             {"episode": ..., "alert": {...}, "model"?}
+                          opens one incident from a detection alert and investigates it
+
+Without a model id the server uses the scripted demo investigator, which only knows
+the committed example faults; pass a LiteLLM model id (for example
+bedrock/us.anthropic.claude-sonnet-5-5) for real investigations.
+"""
+
+from __future__ import annotations
+
+import json
+import uuid
+from pathlib import Path
+from typing import Any, Callable
+
+from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+
+from evals.export_frontend import SCRIPTS, _timeline
+from evals.run_eval import NO_USER_ANSWER
+
+from .episode import episode_base_ts, incident_from_alert, incidents_from_truth, load_episode
+from .llm import LLM
+from .pipeline import PausedRun, resume_incident, run_incident
+from .schema import Incident
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+EXAMPLES_DIR = REPO_ROOT / "data_generation" / "examples"
+UPLOAD_DIR = Path(__file__).resolve().parents[1] / "runs_uploads"
+
+# factory(incident, model, cause_id) -> LLM. cause_id is the truth cause when known.
+InvestigatorFactory = Callable[[Incident, str | None, str | None], LLM]
+
+
+def _default_factory(incident: Incident, model: str | None, cause_id: str | None) -> LLM:
+    if model:
+        from .llm import LiteLLMClient
+
+        return LiteLLMClient(model)
+    if cause_id in SCRIPTS:
+        return SCRIPTS[cause_id](incident)
+    raise HTTPException(
+        status_code=400,
+        detail="No scripted investigator covers this incident; pass a LiteLLM model id in 'model'.",
+    )
+
+
+def _resolve_episode(episode: str) -> Path:
+    for candidate in (Path(episode), EXAMPLES_DIR / episode, UPLOAD_DIR / episode):
+        if (candidate / "obs").is_dir():
+            return candidate
+    raise HTTPException(status_code=404, detail=f"episode not found: {episode}")
+
+
+class InvestigateRequest(BaseModel):
+    episode: str
+    model: str | None = None
+    judge_model: str | None = None
+    margin: float = 60.0
+
+
+class AlertRequest(BaseModel):
+    episode: str
+    alert: dict[str, Any]
+    model: str | None = None
+    judge_model: str | None = None
+
+
+def create_app(investigator_factory: InvestigatorFactory = _default_factory) -> FastAPI:
+    app = FastAPI(title="TRACE RCA backend")
+    app.add_middleware(
+        CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"]
+    )
+
+    def _judge(judge_model: str | None) -> LLM | None:
+        if not judge_model:
+            return None
+        from .llm import LiteLLMClient
+
+        return LiteLLMClient(judge_model)
+
+    def _run(incident: Incident, store, investigator: LLM, judge: LLM | None,
+             episode_name: str, truth_cause: str | None) -> dict[str, Any]:
+        outcome = run_incident(incident, store, investigator, judge=judge, save_dir=None)
+        if isinstance(outcome, PausedRun):
+            outcome = resume_incident(outcome.checkpoint_path, NO_USER_ANSWER, store,
+                                      investigator, judge=judge, save_dir=None)
+        report, traj = outcome
+        return {
+            "episode": episode_name,
+            "incident": incident.model_dump(mode="json"),
+            "truth_cause": truth_cause,
+            "report": report.model_dump(mode="json"),
+            "trajectory": traj.records,
+            "timeline": _timeline(store, incident, report),
+        }
+
+    @app.get("/health")
+    def health() -> dict[str, bool]:
+        return {"ok": True}
+
+    @app.get("/episodes")
+    def episodes() -> list[dict[str, Any]]:
+        out = []
+        for base in (EXAMPLES_DIR, UPLOAD_DIR):
+            if not base.is_dir():
+                continue
+            for p in sorted(base.iterdir()):
+                if (p / "obs").is_dir():
+                    truth = p / "truth" / "faults.json"
+                    faults = json.loads(truth.read_text()) if truth.exists() else []
+                    out.append({"name": p.name, "uploaded": base == UPLOAD_DIR,
+                                "faults": [f.get("kind") for f in faults]})
+        return out
+
+    @app.post("/investigate")
+    def investigate(req: InvestigateRequest) -> dict[str, Any]:
+        path = _resolve_episode(req.episode)
+        store = load_episode(str(path))
+        pairs = incidents_from_truth(str(path), margin_s=req.margin)
+        if not pairs:
+            return {"runs": [], "note": "fault-free episode, nothing to investigate"}
+        judge = _judge(req.judge_model)
+        runs = []
+        for incident, truth in pairs:
+            investigator = investigator_factory(incident, req.model, truth.cause_id)
+            runs.append(_run(incident, store, investigator, judge, path.name, truth.cause_id))
+        return {"runs": runs}
+
+    @app.post("/upload")
+    async def upload(files: list[UploadFile] = File(...),
+                     truth: UploadFile | None = File(None)) -> dict[str, Any]:
+        episode_id = f"upload_{uuid.uuid4().hex[:8]}"
+        obs = UPLOAD_DIR / episode_id / "obs"
+        obs.mkdir(parents=True, exist_ok=True)
+        names = []
+        for f in files:
+            name = Path(f.filename or "stream.jsonl").name  # strip any client path
+            if not name.endswith((".jsonl", ".jsonl.gz", ".json")):
+                raise HTTPException(status_code=400, detail=f"unsupported file type: {name}")
+            (obs / name).write_bytes(await f.read())
+            names.append(name)
+        if truth is not None:
+            tdir = UPLOAD_DIR / episode_id / "truth"
+            tdir.mkdir(parents=True, exist_ok=True)
+            (tdir / "faults.json").write_bytes(await truth.read())
+        return {"episode": episode_id, "streams": names, "has_truth": truth is not None}
+
+    @app.post("/alert")
+    def alert(req: AlertRequest) -> dict[str, Any]:
+        path = _resolve_episode(req.episode)
+        store = load_episode(str(path))
+        base = episode_base_ts(str(path))
+        incident = incident_from_alert(req.alert, base, episode_id=path.name)
+        investigator = investigator_factory(incident, req.model, None)
+        return _run(incident, store, investigator, _judge(req.judge_model), path.name, None)
+
+    return app
+
+
+app = create_app()
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(app, host="127.0.0.1", port=8000)

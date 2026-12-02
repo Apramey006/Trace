@@ -10,6 +10,7 @@ dependencies = [
 
 [project.optional-dependencies]
 llm = ["litellm>=1.40"]
+api = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9", "httpx>=0.27"]
 dev = ["pytest>=8.0"]
 
 [build-system]

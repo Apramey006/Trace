@@ -23,6 +23,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </span>
             </Link>
             <nav className="flex items-center gap-4 text-sm">
+              <Link href="/upload" style={{ color: "var(--ink-2)" }}>
+                Upload logs
+              </Link>
               <Link href="/library" style={{ color: "var(--ink-2)" }}>
                 Failure-mode library
               </Link>

@@ -75,6 +75,8 @@ Integration with the team's simulator (`../data_generation/`): `trace_agent/epis
 
 Frontend (`../frontend/`): a Next.js report viewer fed by `python -m evals.export_frontend`, which runs the real pipeline (ScriptedLLM offline, or `--model` for live) and writes `frontend/data/reports.json`. Rerun the export and redeploy after live results land; the JSON format is the same either way.
 
+Backend (`trace_agent/api.py`, extra `[api]`): FastAPI service started with `uvicorn trace_agent.api:app --port 8000` from `agent/`. `/investigate` runs the pipeline on an episode, `/upload` accepts JSONL stream files, `/alert` opens an incident from a detection alert. Without a model id it uses the scripted demo investigator (sample faults only); pass a LiteLLM model id for real runs. The frontend's Upload page talks to it (`NEXT_PUBLIC_TRACE_API`, default localhost:8000).
+
 Next, in order:
 
 1. Run live on the example episodes: `python -m evals.run_episode --episodes ../data_generation/examples/deadlock ../data_generation/examples/vacuum_leak ../data_generation/examples/combined --model <id> --judge-model <id>`. Then the internal benchmark: `python -m evals.run_eval --model <id> --set train` vs `python -m evals.baseline --model <id> --set train`.

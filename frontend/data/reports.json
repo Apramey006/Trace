@@ -1,0 +1,2522 @@
+{
+  "generated_at": "2026-12-02T20:55:40.324226+00:00",
+  "investigator": "scripted-demo",
+  "judge": null,
+  "runs": [
+    {
+      "episode": "deadlock",
+      "incident": {
+        "incident_id": "deadlock-deadlock-0",
+        "symptom": "agv_stopped",
+        "primary_entity": "agv_0",
+        "zone": null,
+        "window_start": "2026-01-01T00:00:00Z",
+        "window_end": "2026-01-01T00:02:51.600000Z",
+        "detector_hits": [
+          "truth_deadlock"
+        ]
+      },
+      "truth_cause": "fleet_deadlock",
+      "report": {
+        "incident_id": "deadlock-deadlock-0",
+        "ranking": [
+          {
+            "id": "fleet_deadlock",
+            "score": 3.0,
+            "label": "Moderate"
+          },
+          {
+            "id": "congestion_blocked_aisle",
+            "score": 0.0,
+            "label": "Weak"
+          }
+        ],
+        "findings": {
+          "incident_id": "deadlock-deadlock-0",
+          "hypotheses": [
+            {
+              "id": "fleet_deadlock",
+              "status": "supported",
+              "evidence": [
+                {
+                  "signal_id": "wait_cycle",
+                  "event_ids": [
+                    "RobotState:1157",
+                    "RobotState:1160",
+                    "RobotState:1163"
+                  ],
+                  "claim": "AGVs agv_0, agv_1, agv_2 each wait on the next in a closed cycle",
+                  "direction": "supports",
+                  "claimed_order": null
+                }
+              ],
+              "explanation": "The wait graph during the stall contains a closed cycle, so no AGV in it can move until one is rerouted.",
+              "missing_data": []
+            },
+            {
+              "id": "congestion_blocked_aisle",
+              "status": "untested",
+              "evidence": [],
+              "explanation": "Not tested this round; the wait cycle already explains the stall.",
+              "missing_data": []
+            }
+          ],
+          "novel": false,
+          "recommended_actions": [
+            {
+              "playbook_id": "one_way_lane",
+              "params": {},
+              "why": "A one-way lane through the contested intersection breaks the circular wait."
+            }
+          ],
+          "unverified_actions": [],
+          "operator_summary": "AGVs agv_0, agv_1, agv_2 are deadlocked: each is waiting on the next in a closed cycle, so none can move and their deliveries are stalled. Rerouting any one of them clears it.",
+          "clarifying_question": null,
+          "data_gaps": []
+        },
+        "judge": null,
+        "verifier_log": [],
+        "close_call": false
+      },
+      "trajectory": [
+        {
+          "run_id": "993c2b12dc9d",
+          "incident_id": "deadlock-deadlock-0",
+          "t": "2026-12-02T20:55:40.227354+00:00",
+          "kind": "run_start",
+          "investigator": "scripted",
+          "judge": null
+        },
+        {
+          "run_id": "993c2b12dc9d",
+          "incident_id": "deadlock-deadlock-0",
+          "t": "2026-12-02T20:55:40.228516+00:00",
+          "kind": "briefing",
+          "text": "## Incident\n- id: deadlock-deadlock-0\n- symptom: agv_stopped\n- primary entity: agv_0\n- zone: None\n- window: 2026-01-01T00:00:00+00:00 to 2026-01-01T00:02:51.600000+00:00\n- detector hits: truth_deadlock\n\n## Timeline digest (40 notable of 2000 events; routine telemetry omitted)\n- RobotState:14 00:00:00 agv_fleet/agv_0 agv_state state=idle, node=home_0, wait_s=0.0\n- RobotState:16 00:00:00 agv_fleet/agv_1 agv_state state=idle, node=home_1, wait_s=0.0\n- RobotState:18 00:00:00 agv_fleet/agv_2 agv_state state=idle, node=home_2, wait_s=0.0\n- RobotState:20 00:00:00 agv_fleet/agv_3 agv_state state=idle, node=home_3, wait_s=0.0\n- RobotState:22 00:00:00 agv_fleet/agv_4 agv_state state=idle, node=home_4, wait_s=0.0\n- RobotState:78 00:00:01 agv_fleet/agv_0 agv_state state=moving, node=home_0, wait_s=0.0, task_id=task_000000\n- RobotState:80 00:00:01 agv_fleet/agv_1 agv_state state=moving, node=home_1, wait_s=0.0, task_id=task_000001\n- RobotState:82 00:00:01 agv_fleet/agv_2 agv_state state=moving, node=home_2, wait_s=0.0, task_id=task_000002\n- RobotState:84 00:00:01 agv_fleet/agv_3 agv_state state=moving, node=home_3, wait_s=0.0, task_id=task_000003\n- RobotState:86 00:00:01 agv_fleet/agv_4 agv_state state=moving, node=home_4, wait_s=0.0, task_id=task_000004\n- RobotState:143 00:00:03 agv_fleet/agv_1 agv_state state=waiting, node=junction_1, wait_s=0.5, task_id=task_000001, waiting_on=agv_0\n- RobotState:146 00:00:03 agv_fleet/agv_2 agv_state state=waiting, node=junction_2, wait_s=0.5, task_id=task_000002, waiting_on=agv_0\n- RobotState:149 00:00:03 agv_fleet/agv_3 agv_state state=waiting, node=junction_3, wait_s=0.4127280410370999, task_id=task_000003, waiting_on=agv_0\n- RobotState:152 00:00:03 agv_fleet/agv_4 agv_state state=waiting, node=junction_4, wait_s=0.38899513008905773, task_id=task_000004, waiting_on=agv_0\n- FleetRoutePlan:145 00:00:03 agv_fleet/agv_1 route_blocking blocked_by=agv_0, resource_id=workzone_permit, route_id=route_task_000001, segments=[], task_id=task_000001\n- FleetRoutePlan:148 00:00:03 agv_fleet/agv_2 route_blocking blocked_by=agv_0, resource_id=workzone_permit, route_id=route_task_000002, segments=[], task_id=task_000002\n- FleetRoutePlan:151 00:00:03 agv_fleet/agv_3 route_blocking blocked_by=agv_0, resource_id=workzone_permit, route_id=route_task_000003, segments=[], task_id=task_000003\n- FleetRoutePlan:154 00:00:03 agv_fleet/agv_4 route_blocking blocked_by=agv_0, resource_id=workzone_permit, route_id=route_task_000004, segments=[], task_id=task_000004\n- GraspAttempt:160 00:00:03.300000 picker/picker_0 pick_attempt attempt_id=task_000005_attempt_1, duration_s=3.3000000000000007, outcome=success, task_id=task_000005, vision_confidence=0.9357234402232226, retry_index=0, sku=object_task_000005\n- WarehouseTaskEvent:198 00:00:05 wms/agv_1 task_delayed age_s=5.0, reason=resource_wait, task_id=task_000001, task_type=transport\n- WarehouseTaskEvent:201 00:00:05 wms/agv_2 task_delayed age_s=5.0, reason=resource_wait, task_id=task_000002, task_type=transport\n- WarehouseTaskEvent:204 00:00:05 wms/agv_3 task_delayed age_s=5.0, reason=resource_wait, task_id=task_000003, task_type=transport\n- WarehouseTaskEvent:207 00:00:05 wms/agv_4 task_delayed age_s=5.0, reason=resource_wait, task_id=task_000004, task_type=transport\n- RobotState:234 00:00:06 agv_fleet/agv_1 agv_state state=moving, node=junction_1, wait_s=0.0, task_id=task_000001\n- RobotState:236 00:00:06 agv_fleet/agv_2 agv_state state=waiting, node=junction_2, wait_s=3.5, task_id=task_000002, waiting_on=agv_1\n- RobotState:239 00:00:06 agv_fleet/agv_3 agv_state state=waiting, node=junction_3, wait_s=3.4127280410371, task_id=task_000003, waiting_on=agv_1\n- RobotState:242 00:00:06 agv_fleet/agv_4 agv_state state=waiting, node=junction_4, wait_s=3.3889951300890577, task_id=task_000004, waiting_on=agv_1\n- FleetRoutePlan:238 00:00:06 agv_fleet/agv_2 route_blocking blocked_by=agv_1, resource_id=workzone_permit, route_id=route_task_000002, segments=[], task_id=task_000002\n- FleetRoutePlan:241 00:00:06 agv_fleet/agv_3 route_blocking blocked_by=agv_1, resource_id=workzone_permit, route_id=route_task_000003, segments=[], task_id=task_000003\n- FleetRoutePlan:244 00:00:06 agv_fleet/agv_4 route_blocking blocked_by=agv_1, resource_id=workzone_permit, route_id=route_task_000004, segments=[], task_id=task_000004\n- GraspAttempt:253 00:00:06.600000 picker/picker_0 pick_attempt attempt_id=task_000006_attempt_1, duration_s=3.2999999999999936, outcome=success, task_id=task_000006, vision_confidence=0.9651878615756391, retry_index=0, sku=object_task_000006\n- RobotState:291 00:00:08 agv_fleet/agv_2 agv_state state=moving, node=junction_2, wait_s=0.0, task_id=task_000002\n- RobotState:293 00:00:08 agv_fleet/agv_3 agv_state state=waiting, node=junction_3, wait_s=5.4127280410371, task_id=task_000003, waiting_on=agv_2\n- RobotState:296 00:00:08 agv_fleet/agv_4 agv_state state=waiting, node=junction_4, wait_s=5.388995130089057, task_id=task_000004, waiting_on=agv_2\n- FleetRoutePlan:295 00:00:08 agv_fleet/agv_3 route_blocking blocked_by=agv_2, resource_id=workzone_permit, route_id=route_task_000003, segments=[], task_id=task_000003\n- FleetRoutePlan:298 00:00:08 agv_fleet/agv_4 route_blocking blocked_by=agv_2, resource_id=workzone_permit, route_id=route_task_000004, segments=[], task_id=task_000004\n- WarehouseTaskEvent:323 00:00:10 wms/agv_3 task_delayed age_s=10.0, reason=resource_wait, task_id=task_000003, task_type=transport\n- WarehouseTaskEvent:326 00:00:10 wms/agv_4 task_delayed age_s=10.0, reason=resource_wait, task_id=task_000004, task_type=transport\n- RobotState:351 00:00:11 agv_fleet/agv_0 agv_state state=idle, node=home_0, wait_s=0.0\n- RobotState:357 00:00:11 agv_fleet/agv_3 agv_state state=moving, node=junction_3, wait_s=0.0, task_id=task_000003\n\n## Candidate hypotheses\n### congestion_blocked_aisle: Congestion from a blocked aisle\nA physical obstruction (pallet, forklift, person) triggers safety stops and AGVs queue behind it in a chain, without a true deadlock cycle.\n- support `safety_stop_obstacle` (strong): Safety-scanner stop with an obstacle reason at the head of the queue [test: get_events]\n- support `wait_chain_no_cycle` (moderate): A long wait chain behind one AGV with no cycle in the wait graph [test: get_wait_graph]\n- support `camera_obstruction` (moderate): A camera event confirms an obstruction at that location [test: get_events]\n- refute `wait_cycle_present` (strong): The wait graph has a cycle, which points to a deadlock instead [test: get_wait_graph]\n- refute `no_safety_stops` (strong): No safety-scanner stops in the window [test: get_events]\n- playbooks: clear_aisle_sop, keep_clear_zone_marking, reroute_around_block\n- required sources: agv_fleet\n### firmware_mismatch: Firmware or config mismatch\nA recent firmware, map or config change left one machine incompatible with the rest, so it errors where the others run clean.\n- support `recent_firmware_change` (strong): A firmware, map or config change on the affected machine in the hours before the incident [test: what_changed_before]\n- support `errors_started_after_change` (strong): The machine's first error follows the change, not the other way round [test: check_order]\n- support `single_entity_errors` (moderate): Errors confined to the changed machine while peers run clean [test: get_events]\n- refute `no_recent_change` (strong): No change events in the lookback before the incident [test: what_changed_before]\n- refute `fleet_wide_errors` (moderate): Several machines error the same way, pointing to a shared cause [test: get_events]\n- playbooks: firmware_rollback, staged_rollout_policy, vendor_compat_check\n- required sources: agv_fleet\n### fleet_deadlock: Fleet deadlock or gridlock\nAGVs block each other in a cycle so none can move, stalling deliveries downstream.\n- support `wait_cycle` (strong): Cycle in the AGV wait graph during the window [test: get_wait_graph]\n- support `high_zone_density` (moderate): AGV count or WIP in the zone above its baseline [test: compare_to_baseline]\n- support `stale_reservation` (moderate): Reservation held by an AGV with a network drop [test: run_library_test]\n- support `deadlock_recovery_logged` (moderate): Fleet manager logged a deadlock recovery action [test: get_events]\n- refute `no_wait_cycle` (strong): No cycle in the wait graph at the stop time [test: get_wait_graph]\n- refute `single_agv_fault` (strong): Only one AGV stopped and it logged a hardware fault [test: get_events]\n- playbooks: one_way_lane, wip_cap_per_zone, throttle_task_release, stagger_charging\n- required sources: agv_fleet\n### network_dead_zone: Network dead zone\nAn AGV loses wireless connectivity at a fixed location, stops, and starves downstream stations.\n- support `loss_precedes_stop` (strong): Connectivity loss happens shortly before the AGV stops [test: check_order]\n- support `location_bound_recurrence` (strong): Drops recur in the same zone across different robots [test: find_similar_incidents]\n- support `self_recovery` (moderate): Service resumes when connectivity returns without intervention [test: get_events]\n- refute `no_network_drop` (strong): No disconnect or heartbeat gap for the affected AGVs in the window [test: get_events]\n- playbooks: rf_survey, access_point_fix, temporary_reroute, vendor_reconnect_tuning\n- required sources: network, agv_fleet\n\n## Site context\n- agv_0: kind=agv\n- agv_1: kind=agv\n- agv_2: kind=agv\n- agv_3: kind=agv\n- agv_4: kind=agv\n- picker_0: kind=picker\n\n## Data coverage\n- present: agv_fleet, camera, network, picker, wms\n- missing: palletizer\n- firmware versions: missing"
+        },
+        {
+          "run_id": "993c2b12dc9d",
+          "incident_id": "deadlock-deadlock-0",
+          "t": "2026-12-02T20:55:40.229977+00:00",
+          "kind": "model_turn",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "c1",
+              "name": "get_wait_graph",
+              "arguments": {
+                "at": "2026-01-01T00:01:25.800000+00:00"
+              }
+            }
+          ],
+          "usage": {}
+        },
+        {
+          "run_id": "993c2b12dc9d",
+          "incident_id": "deadlock-deadlock-0",
+          "t": "2026-12-02T20:55:40.230477+00:00",
+          "kind": "tool_result",
+          "tool": "get_wait_graph",
+          "args": {
+            "at": "2026-01-01T00:01:25.800000+00:00"
+          },
+          "result": {
+            "tool": "get_wait_graph",
+            "ok": true,
+            "data": {
+              "at": "2026-01-01T00:01:25.800000+00:00",
+              "edges": [
+                {
+                  "agv": "agv_0",
+                  "waiting_on": "agv_1",
+                  "event_id": "RobotState:1157"
+                },
+                {
+                  "agv": "agv_1",
+                  "waiting_on": "agv_2",
+                  "event_id": "RobotState:1160"
+                },
+                {
+                  "agv": "agv_2",
+                  "waiting_on": "agv_0",
+                  "event_id": "RobotState:1163"
+                }
+              ],
+              "cycles": [
+                [
+                  "agv_0",
+                  "agv_1",
+                  "agv_2"
+                ]
+              ],
+              "longest_chain": 3
+            },
+            "event_ids": [
+              "RobotState:1157",
+              "RobotState:1160",
+              "RobotState:1163"
+            ],
+            "error": null
+          }
+        },
+        {
+          "run_id": "993c2b12dc9d",
+          "incident_id": "deadlock-deadlock-0",
+          "t": "2026-12-02T20:55:40.230602+00:00",
+          "kind": "model_turn",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "c2",
+              "name": "submit_findings",
+              "arguments": {
+                "hypotheses": [
+                  {
+                    "id": "fleet_deadlock",
+                    "status": "supported",
+                    "evidence": [
+                      {
+                        "signal_id": "wait_cycle",
+                        "event_ids": [
+                          "RobotState:1157",
+                          "RobotState:1160",
+                          "RobotState:1163"
+                        ],
+                        "claim": "AGVs agv_0, agv_1, agv_2 each wait on the next in a closed cycle",
+                        "direction": "supports"
+                      }
+                    ],
+                    "explanation": "The wait graph during the stall contains a closed cycle, so no AGV in it can move until one is rerouted."
+                  },
+                  {
+                    "id": "congestion_blocked_aisle",
+                    "status": "untested",
+                    "evidence": [],
+                    "explanation": "Not tested this round; the wait cycle already explains the stall."
+                  }
+                ],
+                "recommended_actions": [
+                  {
+                    "playbook_id": "one_way_lane",
+                    "why": "A one-way lane through the contested intersection breaks the circular wait."
+                  }
+                ],
+                "operator_summary": "AGVs agv_0, agv_1, agv_2 are deadlocked: each is waiting on the next in a closed cycle, so none can move and their deliveries are stalled. Rerouting any one of them clears it."
+              }
+            }
+          ],
+          "usage": {}
+        },
+        {
+          "run_id": "993c2b12dc9d",
+          "incident_id": "deadlock-deadlock-0",
+          "t": "2026-12-02T20:55:40.230634+00:00",
+          "kind": "findings_submitted",
+          "findings": {
+            "incident_id": "deadlock-deadlock-0",
+            "hypotheses": [
+              {
+                "id": "fleet_deadlock",
+                "status": "supported",
+                "evidence": [
+                  {
+                    "signal_id": "wait_cycle",
+                    "event_ids": [
+                      "RobotState:1157",
+                      "RobotState:1160",
+                      "RobotState:1163"
+                    ],
+                    "claim": "AGVs agv_0, agv_1, agv_2 each wait on the next in a closed cycle",
+                    "direction": "supports",
+                    "claimed_order": null
+                  }
+                ],
+                "explanation": "The wait graph during the stall contains a closed cycle, so no AGV in it can move until one is rerouted.",
+                "missing_data": []
+              },
+              {
+                "id": "congestion_blocked_aisle",
+                "status": "untested",
+                "evidence": [],
+                "explanation": "Not tested this round; the wait cycle already explains the stall.",
+                "missing_data": []
+              }
+            ],
+            "novel": false,
+            "recommended_actions": [
+              {
+                "playbook_id": "one_way_lane",
+                "params": {},
+                "why": "A one-way lane through the contested intersection breaks the circular wait."
+              }
+            ],
+            "unverified_actions": [],
+            "operator_summary": "AGVs agv_0, agv_1, agv_2 are deadlocked: each is waiting on the next in a closed cycle, so none can move and their deliveries are stalled. Rerouting any one of them clears it.",
+            "clarifying_question": null,
+            "data_gaps": []
+          },
+          "tool_calls_used": 1
+        },
+        {
+          "run_id": "993c2b12dc9d",
+          "incident_id": "deadlock-deadlock-0",
+          "t": "2026-12-02T20:55:40.230675+00:00",
+          "kind": "verified",
+          "findings": {
+            "incident_id": "deadlock-deadlock-0",
+            "hypotheses": [
+              {
+                "id": "fleet_deadlock",
+                "status": "supported",
+                "evidence": [
+                  {
+                    "signal_id": "wait_cycle",
+                    "event_ids": [
+                      "RobotState:1157",
+                      "RobotState:1160",
+                      "RobotState:1163"
+                    ],
+                    "claim": "AGVs agv_0, agv_1, agv_2 each wait on the next in a closed cycle",
+                    "direction": "supports",
+                    "claimed_order": null
+                  }
+                ],
+                "explanation": "The wait graph during the stall contains a closed cycle, so no AGV in it can move until one is rerouted.",
+                "missing_data": []
+              },
+              {
+                "id": "congestion_blocked_aisle",
+                "status": "untested",
+                "evidence": [],
+                "explanation": "Not tested this round; the wait cycle already explains the stall.",
+                "missing_data": []
+              }
+            ],
+            "novel": false,
+            "recommended_actions": [
+              {
+                "playbook_id": "one_way_lane",
+                "params": {},
+                "why": "A one-way lane through the contested intersection breaks the circular wait."
+              }
+            ],
+            "unverified_actions": [],
+            "operator_summary": "AGVs agv_0, agv_1, agv_2 are deadlocked: each is waiting on the next in a closed cycle, so none can move and their deliveries are stalled. Rerouting any one of them clears it.",
+            "clarifying_question": null,
+            "data_gaps": []
+          },
+          "verifier_log": []
+        },
+        {
+          "run_id": "993c2b12dc9d",
+          "incident_id": "deadlock-deadlock-0",
+          "t": "2026-12-02T20:55:40.230677+00:00",
+          "kind": "judge",
+          "verdict": null
+        },
+        {
+          "run_id": "993c2b12dc9d",
+          "incident_id": "deadlock-deadlock-0",
+          "t": "2026-12-02T20:55:40.230703+00:00",
+          "kind": "report",
+          "report": {
+            "incident_id": "deadlock-deadlock-0",
+            "ranking": [
+              {
+                "id": "fleet_deadlock",
+                "score": 3.0,
+                "label": "Moderate"
+              },
+              {
+                "id": "congestion_blocked_aisle",
+                "score": 0.0,
+                "label": "Weak"
+              }
+            ],
+            "findings": {
+              "incident_id": "deadlock-deadlock-0",
+              "hypotheses": [
+                {
+                  "id": "fleet_deadlock",
+                  "status": "supported",
+                  "evidence": [
+                    {
+                      "signal_id": "wait_cycle",
+                      "event_ids": [
+                        "RobotState:1157",
+                        "RobotState:1160",
+                        "RobotState:1163"
+                      ],
+                      "claim": "AGVs agv_0, agv_1, agv_2 each wait on the next in a closed cycle",
+                      "direction": "supports",
+                      "claimed_order": null
+                    }
+                  ],
+                  "explanation": "The wait graph during the stall contains a closed cycle, so no AGV in it can move until one is rerouted.",
+                  "missing_data": []
+                },
+                {
+                  "id": "congestion_blocked_aisle",
+                  "status": "untested",
+                  "evidence": [],
+                  "explanation": "Not tested this round; the wait cycle already explains the stall.",
+                  "missing_data": []
+                }
+              ],
+              "novel": false,
+              "recommended_actions": [
+                {
+                  "playbook_id": "one_way_lane",
+                  "params": {},
+                  "why": "A one-way lane through the contested intersection breaks the circular wait."
+                }
+              ],
+              "unverified_actions": [],
+              "operator_summary": "AGVs agv_0, agv_1, agv_2 are deadlocked: each is waiting on the next in a closed cycle, so none can move and their deliveries are stalled. Rerouting any one of them clears it.",
+              "clarifying_question": null,
+              "data_gaps": []
+            },
+            "judge": null,
+            "verifier_log": [],
+            "close_call": false
+          }
+        }
+      ]
+    },
+    {
+      "episode": "vacuum_leak",
+      "incident": {
+        "incident_id": "vacuum_leak-vacuum_leak-0",
+        "symptom": "pick_failures",
+        "primary_entity": "picker_0",
+        "zone": null,
+        "window_start": "2026-01-01T00:00:00Z",
+        "window_end": "2026-01-01T00:03:00Z",
+        "detector_hits": [
+          "truth_vacuum_leak"
+        ]
+      },
+      "truth_cause": "vacuum_leak",
+      "report": {
+        "incident_id": "vacuum_leak-vacuum_leak-0",
+        "ranking": [
+          {
+            "id": "vacuum_leak",
+            "score": 5.0,
+            "label": "Strong"
+          },
+          {
+            "id": "gripper_wear",
+            "score": 0.0,
+            "label": "Weak"
+          }
+        ],
+        "findings": {
+          "incident_id": "vacuum_leak-vacuum_leak-0",
+          "hypotheses": [
+            {
+              "id": "vacuum_leak",
+              "status": "supported",
+              "evidence": [
+                {
+                  "signal_id": "pressure_stays_above_seal_threshold",
+                  "event_ids": [
+                    "GraspAttempt:1444",
+                    "GripperSensorSample:1425",
+                    "GraspAttempt:1563",
+                    "GripperSensorSample:1541",
+                    "GraspAttempt:1677",
+                    "GripperSensorSample:1656",
+                    "GraspAttempt:1808",
+                    "GripperSensorSample:1794",
+                    "GraspAttempt:1921",
+                    "GripperSensorSample:1890",
+                    "GraspAttempt:2021",
+                    "GripperSensorSample:2003",
+                    "GraspAttempt:2145",
+                    "GripperSensorSample:2099",
+                    "GraspAttempt:2234",
+                    "GripperSensorSample:2215",
+                    "GraspAttempt:2356",
+                    "GripperSensorSample:2336",
+                    "GraspAttempt:2463",
+                    "GripperSensorSample:2447",
+                    "GraspAttempt:2578",
+                    "GripperSensorSample:2538",
+                    "GraspAttempt:2689",
+                    "GripperSensorSample:2648",
+                    "GraspAttempt:2811",
+                    "GripperSensorSample:2779",
+                    "GraspAttempt:2897",
+                    "GripperSensorSample:2877",
+                    "GraspAttempt:2992",
+                    "GripperSensorSample:2965",
+                    "GraspAttempt:3110",
+                    "GripperSensorSample:3058",
+                    "GraspAttempt:3222",
+                    "GripperSensorSample:3218"
+                  ],
+                  "claim": "Gripper pressure never crossed the 45 kPa absolute seal threshold on the failed grasps",
+                  "direction": "supports",
+                  "claimed_order": null
+                },
+                {
+                  "signal_id": "seal_failures_normal_vision",
+                  "event_ids": [
+                    "GraspAttempt:1444",
+                    "GraspAttempt:1563",
+                    "GraspAttempt:1677",
+                    "GraspAttempt:1808",
+                    "GraspAttempt:1921",
+                    "GraspAttempt:2021",
+                    "GraspAttempt:2145",
+                    "GraspAttempt:2234"
+                  ],
+                  "claim": "Vision confidence stayed normal on the failed attempts, ruling out perception",
+                  "direction": "supports",
+                  "claimed_order": null
+                }
+              ],
+              "explanation": "Seals fail because pressure cannot reach the threshold while perception is healthy, which points at the vacuum line or cups rather than the object or camera.",
+              "missing_data": []
+            },
+            {
+              "id": "gripper_wear",
+              "status": "untested",
+              "evidence": [],
+              "explanation": "Onset is too fast for gradual wear; not tested this round.",
+              "missing_data": []
+            }
+          ],
+          "novel": false,
+          "recommended_actions": [
+            {
+              "playbook_id": "vacuum_line_inspection",
+              "params": {},
+              "why": "Pressure that never reaches seal threshold with normal vision points at a line or cup leak."
+            }
+          ],
+          "unverified_actions": [],
+          "operator_summary": "The picker's grasps are failing to seal because gripper pressure never reaches the 45 kPa threshold, while the camera sees the items normally. That points to a vacuum line or suction cup leak. Inspect the line before swapping cups.",
+          "clarifying_question": null,
+          "data_gaps": []
+        },
+        "judge": null,
+        "verifier_log": [],
+        "close_call": false
+      },
+      "trajectory": [
+        {
+          "run_id": "bafc54fa01fc",
+          "incident_id": "vacuum_leak-vacuum_leak-0",
+          "t": "2026-12-02T20:55:40.266526+00:00",
+          "kind": "run_start",
+          "investigator": "scripted",
+          "judge": null
+        },
+        {
+          "run_id": "bafc54fa01fc",
+          "incident_id": "vacuum_leak-vacuum_leak-0",
+          "t": "2026-12-02T20:55:40.267503+00:00",
+          "kind": "briefing",
+          "text": "## Incident\n- id: vacuum_leak-vacuum_leak-0\n- symptom: pick_failures\n- primary entity: picker_0\n- zone: None\n- window: 2026-01-01T00:00:00+00:00 to 2026-01-01T00:03:00+00:00\n- detector hits: truth_vacuum_leak\n\n## Timeline digest (40 notable of 2000 events; routine telemetry omitted)\n- RobotState:14 00:00:00 agv_fleet/agv_0 agv_state state=idle, node=home_0, wait_s=0.0\n- RobotState:16 00:00:00 agv_fleet/agv_1 agv_state state=idle, node=home_1, wait_s=0.0\n- RobotState:18 00:00:00 agv_fleet/agv_2 agv_state state=idle, node=home_2, wait_s=0.0\n- RobotState:20 00:00:00 agv_fleet/agv_3 agv_state state=idle, node=home_3, wait_s=0.0\n- RobotState:22 00:00:00 agv_fleet/agv_4 agv_state state=idle, node=home_4, wait_s=0.0\n- RobotState:78 00:00:01 agv_fleet/agv_0 agv_state state=moving, node=home_0, wait_s=0.0, task_id=task_000000\n- RobotState:80 00:00:01 agv_fleet/agv_1 agv_state state=moving, node=home_1, wait_s=0.0, task_id=task_000001\n- RobotState:82 00:00:01 agv_fleet/agv_2 agv_state state=moving, node=home_2, wait_s=0.0, task_id=task_000002\n- RobotState:84 00:00:01 agv_fleet/agv_3 agv_state state=moving, node=home_3, wait_s=0.0, task_id=task_000003\n- RobotState:86 00:00:01 agv_fleet/agv_4 agv_state state=moving, node=home_4, wait_s=0.0, task_id=task_000004\n- RobotState:143 00:00:03 agv_fleet/agv_1 agv_state state=waiting, node=junction_1, wait_s=0.5, task_id=task_000001, waiting_on=agv_0\n- RobotState:146 00:00:03 agv_fleet/agv_2 agv_state state=waiting, node=junction_2, wait_s=0.5, task_id=task_000002, waiting_on=agv_0\n- RobotState:149 00:00:03 agv_fleet/agv_3 agv_state state=waiting, node=junction_3, wait_s=0.4127280410370999, task_id=task_000003, waiting_on=agv_0\n- RobotState:152 00:00:03 agv_fleet/agv_4 agv_state state=waiting, node=junction_4, wait_s=0.38899513008905773, task_id=task_000004, waiting_on=agv_0\n- FleetRoutePlan:145 00:00:03 agv_fleet/agv_1 route_blocking blocked_by=agv_0, resource_id=workzone_permit, route_id=route_task_000001, segments=[], task_id=task_000001\n- FleetRoutePlan:148 00:00:03 agv_fleet/agv_2 route_blocking blocked_by=agv_0, resource_id=workzone_permit, route_id=route_task_000002, segments=[], task_id=task_000002\n- FleetRoutePlan:151 00:00:03 agv_fleet/agv_3 route_blocking blocked_by=agv_0, resource_id=workzone_permit, route_id=route_task_000003, segments=[], task_id=task_000003\n- FleetRoutePlan:154 00:00:03 agv_fleet/agv_4 route_blocking blocked_by=agv_0, resource_id=workzone_permit, route_id=route_task_000004, segments=[], task_id=task_000004\n- GraspAttempt:160 00:00:03.300000 picker/picker_0 pick_attempt attempt_id=task_000005_attempt_1, duration_s=3.3000000000000007, outcome=success, task_id=task_000005, vision_confidence=0.9357234402232226, retry_index=0, sku=object_task_000005\n- WarehouseTaskEvent:198 00:00:05 wms/agv_1 task_delayed age_s=5.0, reason=resource_wait, task_id=task_000001, task_type=transport\n- WarehouseTaskEvent:201 00:00:05 wms/agv_2 task_delayed age_s=5.0, reason=resource_wait, task_id=task_000002, task_type=transport\n- WarehouseTaskEvent:204 00:00:05 wms/agv_3 task_delayed age_s=5.0, reason=resource_wait, task_id=task_000003, task_type=transport\n- WarehouseTaskEvent:207 00:00:05 wms/agv_4 task_delayed age_s=5.0, reason=resource_wait, task_id=task_000004, task_type=transport\n- RobotState:234 00:00:06 agv_fleet/agv_1 agv_state state=moving, node=junction_1, wait_s=0.0, task_id=task_000001\n- RobotState:236 00:00:06 agv_fleet/agv_2 agv_state state=waiting, node=junction_2, wait_s=3.5, task_id=task_000002, waiting_on=agv_1\n- RobotState:239 00:00:06 agv_fleet/agv_3 agv_state state=waiting, node=junction_3, wait_s=3.4127280410371, task_id=task_000003, waiting_on=agv_1\n- RobotState:242 00:00:06 agv_fleet/agv_4 agv_state state=waiting, node=junction_4, wait_s=3.3889951300890577, task_id=task_000004, waiting_on=agv_1\n- FleetRoutePlan:238 00:00:06 agv_fleet/agv_2 route_blocking blocked_by=agv_1, resource_id=workzone_permit, route_id=route_task_000002, segments=[], task_id=task_000002\n- FleetRoutePlan:241 00:00:06 agv_fleet/agv_3 route_blocking blocked_by=agv_1, resource_id=workzone_permit, route_id=route_task_000003, segments=[], task_id=task_000003\n- FleetRoutePlan:244 00:00:06 agv_fleet/agv_4 route_blocking blocked_by=agv_1, resource_id=workzone_permit, route_id=route_task_000004, segments=[], task_id=task_000004\n- GraspAttempt:253 00:00:06.600000 picker/picker_0 pick_attempt attempt_id=task_000006_attempt_1, duration_s=3.2999999999999936, outcome=success, task_id=task_000006, vision_confidence=0.9651878615756391, retry_index=0, sku=object_task_000006\n- RobotState:306 00:00:08 agv_fleet/agv_2 agv_state state=moving, node=junction_2, wait_s=0.0, task_id=task_000002\n- RobotState:308 00:00:08 agv_fleet/agv_3 agv_state state=waiting, node=junction_3, wait_s=5.4127280410371, task_id=task_000003, waiting_on=agv_2\n- RobotState:311 00:00:08 agv_fleet/agv_4 agv_state state=waiting, node=junction_4, wait_s=5.388995130089057, task_id=task_000004, waiting_on=agv_2\n- FleetRoutePlan:310 00:00:08 agv_fleet/agv_3 route_blocking blocked_by=agv_2, resource_id=workzone_permit, route_id=route_task_000003, segments=[], task_id=task_000003\n- FleetRoutePlan:313 00:00:08 agv_fleet/agv_4 route_blocking blocked_by=agv_2, resource_id=workzone_permit, route_id=route_task_000004, segments=[], task_id=task_000004\n- WarehouseTaskEvent:356 00:00:10 wms/agv_3 task_delayed age_s=10.0, reason=resource_wait, task_id=task_000003, task_type=transport\n- WarehouseTaskEvent:359 00:00:10 wms/agv_4 task_delayed age_s=10.0, reason=resource_wait, task_id=task_000004, task_type=transport\n- GraspAttempt:362 00:00:10.050000 picker/picker_0 pick_attempt attempt_id=task_000007_attempt_1, duration_s=3.2999999999999954, outcome=success, task_id=task_000007, vision_confidence=0.9168629069267856, retry_index=0, sku=object_task_000007\n- RobotState:397 00:00:11 agv_fleet/agv_0 agv_state state=idle, node=home_0, wait_s=0.0\n\n## Candidate hypotheses\n### grasp_retry_loop: Grasp retry loop\nThe picker retries the identical failing grasp on an unchanged bin, because the sensor input does not change, until a timeout or manual routing.\n- support `same_pose_repeat` (strong): Three or more consecutive failed attempts with the same pose hash on one task [test: run_library_test]\n- support `single_task_concentration` (moderate): Failures concentrated in one task and bin while other tasks succeed [test: get_pick_attempts]\n- support `routed_to_manual` (weak): The task was routed to a human after repeated retries [test: get_events]\n- refute `pose_varied` (strong): Failed attempts use different pose hashes, so the grasp is being recomputed each time [test: get_pick_attempts]\n- refute `vacuum_declining` (moderate): Vacuum readings decline across attempts and SKUs, pointing to hardware wear instead [test: get_metric]\n- playbooks: perturb_bin_on_retry, reimage_after_n_failures, grasp_blacklist, route_to_manual_after_n\n- required sources: picker\n### gripper_wear: Gripper wear or vacuum degradation\nWorn suction cups or a clogged vacuum line lower seal quality over days, so failures rise across all SKUs.\n- support `vacuum_drift` (strong): Window vacuum pressure well below the prior-day baseline [test: run_library_test]\n- support `failures_across_skus` (moderate): Failed attempts spread across SKUs and poses rather than one item [test: get_pick_attempts]\n- support `seal_time_rising` (moderate): Seal time trending up within the window [test: get_metric]\n- refute `vacuum_normal` (strong): Vacuum pressure within the normal baseline band [test: compare_to_baseline]\n- playbooks: replace_suction_cups, vacuum_line_inspection, maintenance_interval_review\n- required sources: picker\n### problem_sku: Problem SKU\nOne item defeats the picker regardless of grasp, typically shiny, clear or deformable packaging that breaks perception, while other SKUs pick normally.\n- support `sku_concentration` (strong): At least 70 percent of failed attempts are on a single SKU [test: run_library_test]\n- support `pose_varied_failures` (moderate): Failures on that SKU use different pose hashes across tasks, so the item, not a stuck grasp, is the problem [test: get_pick_attempts]\n- refute `failures_across_skus` (strong): Failures spread evenly across SKUs [test: get_pick_attempts]\n- refute `vacuum_declining` (moderate): Vacuum readings decline over time, pointing to hardware wear instead [test: get_metric]\n- playbooks: route_sku_to_manual, packaging_change_request, grasp_params_per_sku\n- required sources: picker\n### vacuum_leak: Gripper vacuum leak\nA leak in the vacuum line or cup keeps gripper pressure above the seal threshold, so grasps fail to seal while perception stays normal. Faster onset than gradual wear.\n- support `pressure_stays_above_seal_threshold` (strong): Failed attempts whose gripper pressure never crossed the 45 kPa absolute seal threshold [test: run_library_test]\n- support `seal_failures_normal_vision` (moderate): Grasps fail to seal while vision confidence stays normal, ruling out perception [test: run_library_test]\n- support `retries_accumulate` (weak): Retry counts climb on the affected picker while other work proceeds [test: get_pick_attempts]\n- refute `pressure_reaches_target` (strong): Pressure reaches the seal threshold during failed attempts, so the vacuum itself is fine [test: get_metric]\n- refute `vision_confidence_low` (moderate): Low vision confidence on the failed attempts points to perception or the object instead [test: get_metric]\n- playbooks: vacuum_line_inspection, replace_suction_cups, pump_service_check\n- required sources: picker\n\n## Site context\n- agv_0: kind=agv\n- agv_1: kind=agv\n- agv_2: kind=agv\n- agv_3: kind=agv\n- agv_4: kind=agv\n- picker_0: kind=picker\n\n## Data coverage\n- present: agv_fleet, camera, network, picker, wms\n- missing: palletizer\n- firmware versions: missing"
+        },
+        {
+          "run_id": "bafc54fa01fc",
+          "incident_id": "vacuum_leak-vacuum_leak-0",
+          "t": "2026-12-02T20:55:40.267580+00:00",
+          "kind": "model_turn",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "c1",
+              "name": "run_library_test",
+              "arguments": {
+                "mode_id": "vacuum_leak",
+                "signal_id": "pressure_stays_above_seal_threshold"
+              }
+            }
+          ],
+          "usage": {}
+        },
+        {
+          "run_id": "bafc54fa01fc",
+          "incident_id": "vacuum_leak-vacuum_leak-0",
+          "t": "2026-12-02T20:55:40.269645+00:00",
+          "kind": "tool_result",
+          "tool": "run_library_test",
+          "args": {
+            "mode_id": "vacuum_leak",
+            "signal_id": "pressure_stays_above_seal_threshold"
+          },
+          "result": {
+            "tool": "run_library_test",
+            "ok": true,
+            "data": {
+              "mode": "vacuum_leak",
+              "signal": "pressure_stays_above_seal_threshold",
+              "result": "pass",
+              "detail": "17 of 17 failed attempts never reached the 45.0 kPa seal threshold"
+            },
+            "event_ids": [
+              "GraspAttempt:1444",
+              "GripperSensorSample:1425",
+              "GraspAttempt:1563",
+              "GripperSensorSample:1541",
+              "GraspAttempt:1677",
+              "GripperSensorSample:1656",
+              "GraspAttempt:1808",
+              "GripperSensorSample:1794",
+              "GraspAttempt:1921",
+              "GripperSensorSample:1890",
+              "GraspAttempt:2021",
+              "GripperSensorSample:2003",
+              "GraspAttempt:2145",
+              "GripperSensorSample:2099",
+              "GraspAttempt:2234",
+              "GripperSensorSample:2215",
+              "GraspAttempt:2356",
+              "GripperSensorSample:2336",
+              "GraspAttempt:2463",
+              "GripperSensorSample:2447",
+              "GraspAttempt:2578",
+              "GripperSensorSample:2538",
+              "GraspAttempt:2689",
+              "GripperSensorSample:2648",
+              "GraspAttempt:2811",
+              "GripperSensorSample:2779",
+              "GraspAttempt:2897",
+              "GripperSensorSample:2877",
+              "GraspAttempt:2992",
+              "GripperSensorSample:2965",
+              "GraspAttempt:3110",
+              "GripperSensorSample:3058",
+              "GraspAttempt:3222",
+              "GripperSensorSample:3218"
+            ],
+            "error": null
+          }
+        },
+        {
+          "run_id": "bafc54fa01fc",
+          "incident_id": "vacuum_leak-vacuum_leak-0",
+          "t": "2026-12-02T20:55:40.269657+00:00",
+          "kind": "model_turn",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "c2",
+              "name": "run_library_test",
+              "arguments": {
+                "mode_id": "vacuum_leak",
+                "signal_id": "seal_failures_normal_vision"
+              }
+            }
+          ],
+          "usage": {}
+        },
+        {
+          "run_id": "bafc54fa01fc",
+          "incident_id": "vacuum_leak-vacuum_leak-0",
+          "t": "2026-12-02T20:55:40.270711+00:00",
+          "kind": "tool_result",
+          "tool": "run_library_test",
+          "args": {
+            "mode_id": "vacuum_leak",
+            "signal_id": "seal_failures_normal_vision"
+          },
+          "result": {
+            "tool": "run_library_test",
+            "ok": true,
+            "data": {
+              "mode": "vacuum_leak",
+              "signal": "seal_failures_normal_vision",
+              "result": "pass",
+              "detail": "17 of 17 failed attempts had normal vision confidence"
+            },
+            "event_ids": [
+              "GraspAttempt:1444",
+              "GraspAttempt:1563",
+              "GraspAttempt:1677",
+              "GraspAttempt:1808",
+              "GraspAttempt:1921",
+              "GraspAttempt:2021",
+              "GraspAttempt:2145",
+              "GraspAttempt:2234"
+            ],
+            "error": null
+          }
+        },
+        {
+          "run_id": "bafc54fa01fc",
+          "incident_id": "vacuum_leak-vacuum_leak-0",
+          "t": "2026-12-02T20:55:40.270726+00:00",
+          "kind": "model_turn",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "c3",
+              "name": "submit_findings",
+              "arguments": {
+                "hypotheses": [
+                  {
+                    "id": "vacuum_leak",
+                    "status": "supported",
+                    "evidence": [
+                      {
+                        "signal_id": "pressure_stays_above_seal_threshold",
+                        "event_ids": [
+                          "GraspAttempt:1444",
+                          "GripperSensorSample:1425",
+                          "GraspAttempt:1563",
+                          "GripperSensorSample:1541",
+                          "GraspAttempt:1677",
+                          "GripperSensorSample:1656",
+                          "GraspAttempt:1808",
+                          "GripperSensorSample:1794",
+                          "GraspAttempt:1921",
+                          "GripperSensorSample:1890",
+                          "GraspAttempt:2021",
+                          "GripperSensorSample:2003",
+                          "GraspAttempt:2145",
+                          "GripperSensorSample:2099",
+                          "GraspAttempt:2234",
+                          "GripperSensorSample:2215",
+                          "GraspAttempt:2356",
+                          "GripperSensorSample:2336",
+                          "GraspAttempt:2463",
+                          "GripperSensorSample:2447",
+                          "GraspAttempt:2578",
+                          "GripperSensorSample:2538",
+                          "GraspAttempt:2689",
+                          "GripperSensorSample:2648",
+                          "GraspAttempt:2811",
+                          "GripperSensorSample:2779",
+                          "GraspAttempt:2897",
+                          "GripperSensorSample:2877",
+                          "GraspAttempt:2992",
+                          "GripperSensorSample:2965",
+                          "GraspAttempt:3110",
+                          "GripperSensorSample:3058",
+                          "GraspAttempt:3222",
+                          "GripperSensorSample:3218"
+                        ],
+                        "claim": "Gripper pressure never crossed the 45 kPa absolute seal threshold on the failed grasps",
+                        "direction": "supports"
+                      },
+                      {
+                        "signal_id": "seal_failures_normal_vision",
+                        "event_ids": [
+                          "GraspAttempt:1444",
+                          "GraspAttempt:1563",
+                          "GraspAttempt:1677",
+                          "GraspAttempt:1808",
+                          "GraspAttempt:1921",
+                          "GraspAttempt:2021",
+                          "GraspAttempt:2145",
+                          "GraspAttempt:2234"
+                        ],
+                        "claim": "Vision confidence stayed normal on the failed attempts, ruling out perception",
+                        "direction": "supports"
+                      }
+                    ],
+                    "explanation": "Seals fail because pressure cannot reach the threshold while perception is healthy, which points at the vacuum line or cups rather than the object or camera."
+                  },
+                  {
+                    "id": "gripper_wear",
+                    "status": "untested",
+                    "evidence": [],
+                    "explanation": "Onset is too fast for gradual wear; not tested this round."
+                  }
+                ],
+                "recommended_actions": [
+                  {
+                    "playbook_id": "vacuum_line_inspection",
+                    "why": "Pressure that never reaches seal threshold with normal vision points at a line or cup leak."
+                  }
+                ],
+                "operator_summary": "The picker's grasps are failing to seal because gripper pressure never reaches the 45 kPa threshold, while the camera sees the items normally. That points to a vacuum line or suction cup leak. Inspect the line before swapping cups."
+              }
+            }
+          ],
+          "usage": {}
+        },
+        {
+          "run_id": "bafc54fa01fc",
+          "incident_id": "vacuum_leak-vacuum_leak-0",
+          "t": "2026-12-02T20:55:40.270756+00:00",
+          "kind": "findings_submitted",
+          "findings": {
+            "incident_id": "vacuum_leak-vacuum_leak-0",
+            "hypotheses": [
+              {
+                "id": "vacuum_leak",
+                "status": "supported",
+                "evidence": [
+                  {
+                    "signal_id": "pressure_stays_above_seal_threshold",
+                    "event_ids": [
+                      "GraspAttempt:1444",
+                      "GripperSensorSample:1425",
+                      "GraspAttempt:1563",
+                      "GripperSensorSample:1541",
+                      "GraspAttempt:1677",
+                      "GripperSensorSample:1656",
+                      "GraspAttempt:1808",
+                      "GripperSensorSample:1794",
+                      "GraspAttempt:1921",
+                      "GripperSensorSample:1890",
+                      "GraspAttempt:2021",
+                      "GripperSensorSample:2003",
+                      "GraspAttempt:2145",
+                      "GripperSensorSample:2099",
+                      "GraspAttempt:2234",
+                      "GripperSensorSample:2215",
+                      "GraspAttempt:2356",
+                      "GripperSensorSample:2336",
+                      "GraspAttempt:2463",
+                      "GripperSensorSample:2447",
+                      "GraspAttempt:2578",
+                      "GripperSensorSample:2538",
+                      "GraspAttempt:2689",
+                      "GripperSensorSample:2648",
+                      "GraspAttempt:2811",
+                      "GripperSensorSample:2779",
+                      "GraspAttempt:2897",
+                      "GripperSensorSample:2877",
+                      "GraspAttempt:2992",
+                      "GripperSensorSample:2965",
+                      "GraspAttempt:3110",
+                      "GripperSensorSample:3058",
+                      "GraspAttempt:3222",
+                      "GripperSensorSample:3218"
+                    ],
+                    "claim": "Gripper pressure never crossed the 45 kPa absolute seal threshold on the failed grasps",
+                    "direction": "supports",
+                    "claimed_order": null
+                  },
+                  {
+                    "signal_id": "seal_failures_normal_vision",
+                    "event_ids": [
+                      "GraspAttempt:1444",
+                      "GraspAttempt:1563",
+                      "GraspAttempt:1677",
+                      "GraspAttempt:1808",
+                      "GraspAttempt:1921",
+                      "GraspAttempt:2021",
+                      "GraspAttempt:2145",
+                      "GraspAttempt:2234"
+                    ],
+                    "claim": "Vision confidence stayed normal on the failed attempts, ruling out perception",
+                    "direction": "supports",
+                    "claimed_order": null
+                  }
+                ],
+                "explanation": "Seals fail because pressure cannot reach the threshold while perception is healthy, which points at the vacuum line or cups rather than the object or camera.",
+                "missing_data": []
+              },
+              {
+                "id": "gripper_wear",
+                "status": "untested",
+                "evidence": [],
+                "explanation": "Onset is too fast for gradual wear; not tested this round.",
+                "missing_data": []
+              }
+            ],
+            "novel": false,
+            "recommended_actions": [
+              {
+                "playbook_id": "vacuum_line_inspection",
+                "params": {},
+                "why": "Pressure that never reaches seal threshold with normal vision points at a line or cup leak."
+              }
+            ],
+            "unverified_actions": [],
+            "operator_summary": "The picker's grasps are failing to seal because gripper pressure never reaches the 45 kPa threshold, while the camera sees the items normally. That points to a vacuum line or suction cup leak. Inspect the line before swapping cups.",
+            "clarifying_question": null,
+            "data_gaps": []
+          },
+          "tool_calls_used": 2
+        },
+        {
+          "run_id": "bafc54fa01fc",
+          "incident_id": "vacuum_leak-vacuum_leak-0",
+          "t": "2026-12-02T20:55:40.270799+00:00",
+          "kind": "verified",
+          "findings": {
+            "incident_id": "vacuum_leak-vacuum_leak-0",
+            "hypotheses": [
+              {
+                "id": "vacuum_leak",
+                "status": "supported",
+                "evidence": [
+                  {
+                    "signal_id": "pressure_stays_above_seal_threshold",
+                    "event_ids": [
+                      "GraspAttempt:1444",
+                      "GripperSensorSample:1425",
+                      "GraspAttempt:1563",
+                      "GripperSensorSample:1541",
+                      "GraspAttempt:1677",
+                      "GripperSensorSample:1656",
+                      "GraspAttempt:1808",
+                      "GripperSensorSample:1794",
+                      "GraspAttempt:1921",
+                      "GripperSensorSample:1890",
+                      "GraspAttempt:2021",
+                      "GripperSensorSample:2003",
+                      "GraspAttempt:2145",
+                      "GripperSensorSample:2099",
+                      "GraspAttempt:2234",
+                      "GripperSensorSample:2215",
+                      "GraspAttempt:2356",
+                      "GripperSensorSample:2336",
+                      "GraspAttempt:2463",
+                      "GripperSensorSample:2447",
+                      "GraspAttempt:2578",
+                      "GripperSensorSample:2538",
+                      "GraspAttempt:2689",
+                      "GripperSensorSample:2648",
+                      "GraspAttempt:2811",
+                      "GripperSensorSample:2779",
+                      "GraspAttempt:2897",
+                      "GripperSensorSample:2877",
+                      "GraspAttempt:2992",
+                      "GripperSensorSample:2965",
+                      "GraspAttempt:3110",
+                      "GripperSensorSample:3058",
+                      "GraspAttempt:3222",
+                      "GripperSensorSample:3218"
+                    ],
+                    "claim": "Gripper pressure never crossed the 45 kPa absolute seal threshold on the failed grasps",
+                    "direction": "supports",
+                    "claimed_order": null
+                  },
+                  {
+                    "signal_id": "seal_failures_normal_vision",
+                    "event_ids": [
+                      "GraspAttempt:1444",
+                      "GraspAttempt:1563",
+                      "GraspAttempt:1677",
+                      "GraspAttempt:1808",
+                      "GraspAttempt:1921",
+                      "GraspAttempt:2021",
+                      "GraspAttempt:2145",
+                      "GraspAttempt:2234"
+                    ],
+                    "claim": "Vision confidence stayed normal on the failed attempts, ruling out perception",
+                    "direction": "supports",
+                    "claimed_order": null
+                  }
+                ],
+                "explanation": "Seals fail because pressure cannot reach the threshold while perception is healthy, which points at the vacuum line or cups rather than the object or camera.",
+                "missing_data": []
+              },
+              {
+                "id": "gripper_wear",
+                "status": "untested",
+                "evidence": [],
+                "explanation": "Onset is too fast for gradual wear; not tested this round.",
+                "missing_data": []
+              }
+            ],
+            "novel": false,
+            "recommended_actions": [
+              {
+                "playbook_id": "vacuum_line_inspection",
+                "params": {},
+                "why": "Pressure that never reaches seal threshold with normal vision points at a line or cup leak."
+              }
+            ],
+            "unverified_actions": [],
+            "operator_summary": "The picker's grasps are failing to seal because gripper pressure never reaches the 45 kPa threshold, while the camera sees the items normally. That points to a vacuum line or suction cup leak. Inspect the line before swapping cups.",
+            "clarifying_question": null,
+            "data_gaps": []
+          },
+          "verifier_log": []
+        },
+        {
+          "run_id": "bafc54fa01fc",
+          "incident_id": "vacuum_leak-vacuum_leak-0",
+          "t": "2026-12-02T20:55:40.270801+00:00",
+          "kind": "judge",
+          "verdict": null
+        },
+        {
+          "run_id": "bafc54fa01fc",
+          "incident_id": "vacuum_leak-vacuum_leak-0",
+          "t": "2026-12-02T20:55:40.270822+00:00",
+          "kind": "report",
+          "report": {
+            "incident_id": "vacuum_leak-vacuum_leak-0",
+            "ranking": [
+              {
+                "id": "vacuum_leak",
+                "score": 5.0,
+                "label": "Strong"
+              },
+              {
+                "id": "gripper_wear",
+                "score": 0.0,
+                "label": "Weak"
+              }
+            ],
+            "findings": {
+              "incident_id": "vacuum_leak-vacuum_leak-0",
+              "hypotheses": [
+                {
+                  "id": "vacuum_leak",
+                  "status": "supported",
+                  "evidence": [
+                    {
+                      "signal_id": "pressure_stays_above_seal_threshold",
+                      "event_ids": [
+                        "GraspAttempt:1444",
+                        "GripperSensorSample:1425",
+                        "GraspAttempt:1563",
+                        "GripperSensorSample:1541",
+                        "GraspAttempt:1677",
+                        "GripperSensorSample:1656",
+                        "GraspAttempt:1808",
+                        "GripperSensorSample:1794",
+                        "GraspAttempt:1921",
+                        "GripperSensorSample:1890",
+                        "GraspAttempt:2021",
+                        "GripperSensorSample:2003",
+                        "GraspAttempt:2145",
+                        "GripperSensorSample:2099",
+                        "GraspAttempt:2234",
+                        "GripperSensorSample:2215",
+                        "GraspAttempt:2356",
+                        "GripperSensorSample:2336",
+                        "GraspAttempt:2463",
+                        "GripperSensorSample:2447",
+                        "GraspAttempt:2578",
+                        "GripperSensorSample:2538",
+                        "GraspAttempt:2689",
+                        "GripperSensorSample:2648",
+                        "GraspAttempt:2811",
+                        "GripperSensorSample:2779",
+                        "GraspAttempt:2897",
+                        "GripperSensorSample:2877",
+                        "GraspAttempt:2992",
+                        "GripperSensorSample:2965",
+                        "GraspAttempt:3110",
+                        "GripperSensorSample:3058",
+                        "GraspAttempt:3222",
+                        "GripperSensorSample:3218"
+                      ],
+                      "claim": "Gripper pressure never crossed the 45 kPa absolute seal threshold on the failed grasps",
+                      "direction": "supports",
+                      "claimed_order": null
+                    },
+                    {
+                      "signal_id": "seal_failures_normal_vision",
+                      "event_ids": [
+                        "GraspAttempt:1444",
+                        "GraspAttempt:1563",
+                        "GraspAttempt:1677",
+                        "GraspAttempt:1808",
+                        "GraspAttempt:1921",
+                        "GraspAttempt:2021",
+                        "GraspAttempt:2145",
+                        "GraspAttempt:2234"
+                      ],
+                      "claim": "Vision confidence stayed normal on the failed attempts, ruling out perception",
+                      "direction": "supports",
+                      "claimed_order": null
+                    }
+                  ],
+                  "explanation": "Seals fail because pressure cannot reach the threshold while perception is healthy, which points at the vacuum line or cups rather than the object or camera.",
+                  "missing_data": []
+                },
+                {
+                  "id": "gripper_wear",
+                  "status": "untested",
+                  "evidence": [],
+                  "explanation": "Onset is too fast for gradual wear; not tested this round.",
+                  "missing_data": []
+                }
+              ],
+              "novel": false,
+              "recommended_actions": [
+                {
+                  "playbook_id": "vacuum_line_inspection",
+                  "params": {},
+                  "why": "Pressure that never reaches seal threshold with normal vision points at a line or cup leak."
+                }
+              ],
+              "unverified_actions": [],
+              "operator_summary": "The picker's grasps are failing to seal because gripper pressure never reaches the 45 kPa threshold, while the camera sees the items normally. That points to a vacuum line or suction cup leak. Inspect the line before swapping cups.",
+              "clarifying_question": null,
+              "data_gaps": []
+            },
+            "judge": null,
+            "verifier_log": [],
+            "close_call": false
+          }
+        }
+      ]
+    },
+    {
+      "episode": "combined",
+      "incident": {
+        "incident_id": "combined-deadlock-0",
+        "symptom": "agv_stopped",
+        "primary_entity": "agv_0",
+        "zone": null,
+        "window_start": "2026-01-01T00:00:00Z",
+        "window_end": "2026-01-01T00:02:40Z",
+        "detector_hits": [
+          "truth_deadlock"
+        ]
+      },
+      "truth_cause": "fleet_deadlock",
+      "report": {
+        "incident_id": "combined-deadlock-0",
+        "ranking": [
+          {
+            "id": "fleet_deadlock",
+            "score": 3.0,
+            "label": "Moderate"
+          },
+          {
+            "id": "congestion_blocked_aisle",
+            "score": 0.0,
+            "label": "Weak"
+          }
+        ],
+        "findings": {
+          "incident_id": "combined-deadlock-0",
+          "hypotheses": [
+            {
+              "id": "fleet_deadlock",
+              "status": "supported",
+              "evidence": [
+                {
+                  "signal_id": "wait_cycle",
+                  "event_ids": [
+                    "RobotState:1017",
+                    "RobotState:1020",
+                    "RobotState:1023"
+                  ],
+                  "claim": "AGVs agv_0, agv_1, agv_2 each wait on the next in a closed cycle",
+                  "direction": "supports",
+                  "claimed_order": null
+                }
+              ],
+              "explanation": "The wait graph during the stall contains a closed cycle, so no AGV in it can move until one is rerouted.",
+              "missing_data": []
+            },
+            {
+              "id": "congestion_blocked_aisle",
+              "status": "untested",
+              "evidence": [],
+              "explanation": "Not tested this round; the wait cycle already explains the stall.",
+              "missing_data": []
+            }
+          ],
+          "novel": false,
+          "recommended_actions": [
+            {
+              "playbook_id": "one_way_lane",
+              "params": {},
+              "why": "A one-way lane through the contested intersection breaks the circular wait."
+            }
+          ],
+          "unverified_actions": [],
+          "operator_summary": "AGVs agv_0, agv_1, agv_2 are deadlocked: each is waiting on the next in a closed cycle, so none can move and their deliveries are stalled. Rerouting any one of them clears it.",
+          "clarifying_question": null,
+          "data_gaps": []
+        },
+        "judge": null,
+        "verifier_log": [],
+        "close_call": false
+      },
+      "trajectory": [
+        {
+          "run_id": "fb211a466c1b",
+          "incident_id": "combined-deadlock-0",
+          "t": "2026-12-02T20:55:40.308421+00:00",
+          "kind": "run_start",
+          "investigator": "scripted",
+          "judge": null
+        },
+        {
+          "run_id": "fb211a466c1b",
+          "incident_id": "combined-deadlock-0",
+          "t": "2026-12-02T20:55:40.309347+00:00",
+          "kind": "briefing",
+          "text": "## Incident\n- id: combined-deadlock-0\n- symptom: agv_stopped\n- primary entity: agv_0\n- zone: None\n- window: 2026-01-01T00:00:00+00:00 to 2026-01-01T00:02:40+00:00\n- detector hits: truth_deadlock\n\n## Timeline digest (40 notable of 2000 events; routine telemetry omitted)\n- RobotState:14 00:00:00 agv_fleet/agv_0 agv_state state=idle, node=home_0, wait_s=0.0\n- RobotState:16 00:00:00 agv_fleet/agv_1 agv_state state=idle, node=home_1, wait_s=0.0\n- RobotState:18 00:00:00 agv_fleet/agv_2 agv_state state=idle, node=home_2, wait_s=0.0\n- RobotState:20 00:00:00 agv_fleet/agv_3 agv_state state=idle, node=home_3, wait_s=0.0\n- RobotState:22 00:00:00 agv_fleet/agv_4 agv_state state=idle, node=home_4, wait_s=0.0\n- RobotState:78 00:00:01 agv_fleet/agv_0 agv_state state=moving, node=home_0, wait_s=0.0, task_id=task_000000\n- RobotState:80 00:00:01 agv_fleet/agv_1 agv_state state=moving, node=home_1, wait_s=0.0, task_id=task_000001\n- RobotState:82 00:00:01 agv_fleet/agv_2 agv_state state=moving, node=home_2, wait_s=0.0, task_id=task_000002\n- RobotState:84 00:00:01 agv_fleet/agv_3 agv_state state=moving, node=home_3, wait_s=0.0, task_id=task_000003\n- RobotState:86 00:00:01 agv_fleet/agv_4 agv_state state=moving, node=home_4, wait_s=0.0, task_id=task_000004\n- RobotState:143 00:00:03 agv_fleet/agv_1 agv_state state=waiting, node=junction_1, wait_s=0.5, task_id=task_000001, waiting_on=agv_0\n- RobotState:146 00:00:03 agv_fleet/agv_2 agv_state state=waiting, node=junction_2, wait_s=0.5, task_id=task_000002, waiting_on=agv_0\n- RobotState:149 00:00:03 agv_fleet/agv_3 agv_state state=waiting, node=junction_3, wait_s=0.4127280410370999, task_id=task_000003, waiting_on=agv_0\n- RobotState:152 00:00:03 agv_fleet/agv_4 agv_state state=waiting, node=junction_4, wait_s=0.38899513008905773, task_id=task_000004, waiting_on=agv_0\n- FleetRoutePlan:145 00:00:03 agv_fleet/agv_1 route_blocking blocked_by=agv_0, resource_id=workzone_permit, route_id=route_task_000001, segments=[], task_id=task_000001\n- FleetRoutePlan:148 00:00:03 agv_fleet/agv_2 route_blocking blocked_by=agv_0, resource_id=workzone_permit, route_id=route_task_000002, segments=[], task_id=task_000002\n- FleetRoutePlan:151 00:00:03 agv_fleet/agv_3 route_blocking blocked_by=agv_0, resource_id=workzone_permit, route_id=route_task_000003, segments=[], task_id=task_000003\n- FleetRoutePlan:154 00:00:03 agv_fleet/agv_4 route_blocking blocked_by=agv_0, resource_id=workzone_permit, route_id=route_task_000004, segments=[], task_id=task_000004\n- GraspAttempt:160 00:00:03.300000 picker/picker_0 pick_attempt attempt_id=task_000005_attempt_1, duration_s=3.3000000000000007, outcome=success, task_id=task_000005, vision_confidence=0.9357234402232226, retry_index=0, sku=object_task_000005\n- WarehouseTaskEvent:198 00:00:05 wms/agv_1 task_delayed age_s=5.0, reason=resource_wait, task_id=task_000001, task_type=transport\n- WarehouseTaskEvent:201 00:00:05 wms/agv_2 task_delayed age_s=5.0, reason=resource_wait, task_id=task_000002, task_type=transport\n- WarehouseTaskEvent:204 00:00:05 wms/agv_3 task_delayed age_s=5.0, reason=resource_wait, task_id=task_000003, task_type=transport\n- WarehouseTaskEvent:207 00:00:05 wms/agv_4 task_delayed age_s=5.0, reason=resource_wait, task_id=task_000004, task_type=transport\n- RobotState:234 00:00:06 agv_fleet/agv_1 agv_state state=moving, node=junction_1, wait_s=0.0, task_id=task_000001\n- RobotState:236 00:00:06 agv_fleet/agv_2 agv_state state=waiting, node=junction_2, wait_s=3.5, task_id=task_000002, waiting_on=agv_1\n- RobotState:239 00:00:06 agv_fleet/agv_3 agv_state state=waiting, node=junction_3, wait_s=3.4127280410371, task_id=task_000003, waiting_on=agv_1\n- RobotState:242 00:00:06 agv_fleet/agv_4 agv_state state=waiting, node=junction_4, wait_s=3.3889951300890577, task_id=task_000004, waiting_on=agv_1\n- FleetRoutePlan:238 00:00:06 agv_fleet/agv_2 route_blocking blocked_by=agv_1, resource_id=workzone_permit, route_id=route_task_000002, segments=[], task_id=task_000002\n- FleetRoutePlan:241 00:00:06 agv_fleet/agv_3 route_blocking blocked_by=agv_1, resource_id=workzone_permit, route_id=route_task_000003, segments=[], task_id=task_000003\n- FleetRoutePlan:244 00:00:06 agv_fleet/agv_4 route_blocking blocked_by=agv_1, resource_id=workzone_permit, route_id=route_task_000004, segments=[], task_id=task_000004\n- GraspAttempt:253 00:00:06.600000 picker/picker_0 pick_attempt attempt_id=task_000006_attempt_1, duration_s=3.2999999999999936, outcome=success, task_id=task_000006, vision_confidence=0.9651878615756391, retry_index=0, sku=object_task_000006\n- RobotState:306 00:00:08 agv_fleet/agv_2 agv_state state=moving, node=junction_2, wait_s=0.0, task_id=task_000002\n- RobotState:308 00:00:08 agv_fleet/agv_3 agv_state state=waiting, node=junction_3, wait_s=5.4127280410371, task_id=task_000003, waiting_on=agv_2\n- RobotState:311 00:00:08 agv_fleet/agv_4 agv_state state=waiting, node=junction_4, wait_s=5.388995130089057, task_id=task_000004, waiting_on=agv_2\n- FleetRoutePlan:310 00:00:08 agv_fleet/agv_3 route_blocking blocked_by=agv_2, resource_id=workzone_permit, route_id=route_task_000003, segments=[], task_id=task_000003\n- FleetRoutePlan:313 00:00:08 agv_fleet/agv_4 route_blocking blocked_by=agv_2, resource_id=workzone_permit, route_id=route_task_000004, segments=[], task_id=task_000004\n- WarehouseTaskEvent:356 00:00:10 wms/agv_3 task_delayed age_s=10.0, reason=resource_wait, task_id=task_000003, task_type=transport\n- WarehouseTaskEvent:359 00:00:10 wms/agv_4 task_delayed age_s=10.0, reason=resource_wait, task_id=task_000004, task_type=transport\n- GraspAttempt:362 00:00:10.050000 picker/picker_0 pick_attempt attempt_id=task_000007_attempt_1, duration_s=3.2999999999999954, outcome=success, task_id=task_000007, vision_confidence=0.9168629069267856, retry_index=0, sku=object_task_000007\n- RobotState:397 00:00:11 agv_fleet/agv_0 agv_state state=idle, node=home_0, wait_s=0.0\n\n## Candidate hypotheses\n### congestion_blocked_aisle: Congestion from a blocked aisle\nA physical obstruction (pallet, forklift, person) triggers safety stops and AGVs queue behind it in a chain, without a true deadlock cycle.\n- support `safety_stop_obstacle` (strong): Safety-scanner stop with an obstacle reason at the head of the queue [test: get_events]\n- support `wait_chain_no_cycle` (moderate): A long wait chain behind one AGV with no cycle in the wait graph [test: get_wait_graph]\n- support `camera_obstruction` (moderate): A camera event confirms an obstruction at that location [test: get_events]\n- refute `wait_cycle_present` (strong): The wait graph has a cycle, which points to a deadlock instead [test: get_wait_graph]\n- refute `no_safety_stops` (strong): No safety-scanner stops in the window [test: get_events]\n- playbooks: clear_aisle_sop, keep_clear_zone_marking, reroute_around_block\n- required sources: agv_fleet\n### firmware_mismatch: Firmware or config mismatch\nA recent firmware, map or config change left one machine incompatible with the rest, so it errors where the others run clean.\n- support `recent_firmware_change` (strong): A firmware, map or config change on the affected machine in the hours before the incident [test: what_changed_before]\n- support `errors_started_after_change` (strong): The machine's first error follows the change, not the other way round [test: check_order]\n- support `single_entity_errors` (moderate): Errors confined to the changed machine while peers run clean [test: get_events]\n- refute `no_recent_change` (strong): No change events in the lookback before the incident [test: what_changed_before]\n- refute `fleet_wide_errors` (moderate): Several machines error the same way, pointing to a shared cause [test: get_events]\n- playbooks: firmware_rollback, staged_rollout_policy, vendor_compat_check\n- required sources: agv_fleet\n### fleet_deadlock: Fleet deadlock or gridlock\nAGVs block each other in a cycle so none can move, stalling deliveries downstream.\n- support `wait_cycle` (strong): Cycle in the AGV wait graph during the window [test: get_wait_graph]\n- support `high_zone_density` (moderate): AGV count or WIP in the zone above its baseline [test: compare_to_baseline]\n- support `stale_reservation` (moderate): Reservation held by an AGV with a network drop [test: run_library_test]\n- support `deadlock_recovery_logged` (moderate): Fleet manager logged a deadlock recovery action [test: get_events]\n- refute `no_wait_cycle` (strong): No cycle in the wait graph at the stop time [test: get_wait_graph]\n- refute `single_agv_fault` (strong): Only one AGV stopped and it logged a hardware fault [test: get_events]\n- playbooks: one_way_lane, wip_cap_per_zone, throttle_task_release, stagger_charging\n- required sources: agv_fleet\n### network_dead_zone: Network dead zone\nAn AGV loses wireless connectivity at a fixed location, stops, and starves downstream stations.\n- support `loss_precedes_stop` (strong): Connectivity loss happens shortly before the AGV stops [test: check_order]\n- support `location_bound_recurrence` (strong): Drops recur in the same zone across different robots [test: find_similar_incidents]\n- support `self_recovery` (moderate): Service resumes when connectivity returns without intervention [test: get_events]\n- refute `no_network_drop` (strong): No disconnect or heartbeat gap for the affected AGVs in the window [test: get_events]\n- playbooks: rf_survey, access_point_fix, temporary_reroute, vendor_reconnect_tuning\n- required sources: network, agv_fleet\n\n## Site context\n- agv_0: kind=agv\n- agv_1: kind=agv\n- agv_2: kind=agv\n- agv_3: kind=agv\n- agv_4: kind=agv\n- picker_0: kind=picker\n\n## Data coverage\n- present: agv_fleet, camera, network, picker, wms\n- missing: palletizer\n- firmware versions: missing"
+        },
+        {
+          "run_id": "fb211a466c1b",
+          "incident_id": "combined-deadlock-0",
+          "t": "2026-12-02T20:55:40.309412+00:00",
+          "kind": "model_turn",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "c1",
+              "name": "get_wait_graph",
+              "arguments": {
+                "at": "2026-01-01T00:01:20+00:00"
+              }
+            }
+          ],
+          "usage": {}
+        },
+        {
+          "run_id": "fb211a466c1b",
+          "incident_id": "combined-deadlock-0",
+          "t": "2026-12-02T20:55:40.309981+00:00",
+          "kind": "tool_result",
+          "tool": "get_wait_graph",
+          "args": {
+            "at": "2026-01-01T00:01:20+00:00"
+          },
+          "result": {
+            "tool": "get_wait_graph",
+            "ok": true,
+            "data": {
+              "at": "2026-01-01T00:01:20+00:00",
+              "edges": [
+                {
+                  "agv": "agv_0",
+                  "waiting_on": "agv_1",
+                  "event_id": "RobotState:1017"
+                },
+                {
+                  "agv": "agv_1",
+                  "waiting_on": "agv_2",
+                  "event_id": "RobotState:1020"
+                },
+                {
+                  "agv": "agv_2",
+                  "waiting_on": "agv_0",
+                  "event_id": "RobotState:1023"
+                }
+              ],
+              "cycles": [
+                [
+                  "agv_0",
+                  "agv_1",
+                  "agv_2"
+                ]
+              ],
+              "longest_chain": 3
+            },
+            "event_ids": [
+              "RobotState:1017",
+              "RobotState:1020",
+              "RobotState:1023"
+            ],
+            "error": null
+          }
+        },
+        {
+          "run_id": "fb211a466c1b",
+          "incident_id": "combined-deadlock-0",
+          "t": "2026-12-02T20:55:40.310003+00:00",
+          "kind": "model_turn",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "c2",
+              "name": "submit_findings",
+              "arguments": {
+                "hypotheses": [
+                  {
+                    "id": "fleet_deadlock",
+                    "status": "supported",
+                    "evidence": [
+                      {
+                        "signal_id": "wait_cycle",
+                        "event_ids": [
+                          "RobotState:1017",
+                          "RobotState:1020",
+                          "RobotState:1023"
+                        ],
+                        "claim": "AGVs agv_0, agv_1, agv_2 each wait on the next in a closed cycle",
+                        "direction": "supports"
+                      }
+                    ],
+                    "explanation": "The wait graph during the stall contains a closed cycle, so no AGV in it can move until one is rerouted."
+                  },
+                  {
+                    "id": "congestion_blocked_aisle",
+                    "status": "untested",
+                    "evidence": [],
+                    "explanation": "Not tested this round; the wait cycle already explains the stall."
+                  }
+                ],
+                "recommended_actions": [
+                  {
+                    "playbook_id": "one_way_lane",
+                    "why": "A one-way lane through the contested intersection breaks the circular wait."
+                  }
+                ],
+                "operator_summary": "AGVs agv_0, agv_1, agv_2 are deadlocked: each is waiting on the next in a closed cycle, so none can move and their deliveries are stalled. Rerouting any one of them clears it."
+              }
+            }
+          ],
+          "usage": {}
+        },
+        {
+          "run_id": "fb211a466c1b",
+          "incident_id": "combined-deadlock-0",
+          "t": "2026-12-02T20:55:40.310028+00:00",
+          "kind": "findings_submitted",
+          "findings": {
+            "incident_id": "combined-deadlock-0",
+            "hypotheses": [
+              {
+                "id": "fleet_deadlock",
+                "status": "supported",
+                "evidence": [
+                  {
+                    "signal_id": "wait_cycle",
+                    "event_ids": [
+                      "RobotState:1017",
+                      "RobotState:1020",
+                      "RobotState:1023"
+                    ],
+                    "claim": "AGVs agv_0, agv_1, agv_2 each wait on the next in a closed cycle",
+                    "direction": "supports",
+                    "claimed_order": null
+                  }
+                ],
+                "explanation": "The wait graph during the stall contains a closed cycle, so no AGV in it can move until one is rerouted.",
+                "missing_data": []
+              },
+              {
+                "id": "congestion_blocked_aisle",
+                "status": "untested",
+                "evidence": [],
+                "explanation": "Not tested this round; the wait cycle already explains the stall.",
+                "missing_data": []
+              }
+            ],
+            "novel": false,
+            "recommended_actions": [
+              {
+                "playbook_id": "one_way_lane",
+                "params": {},
+                "why": "A one-way lane through the contested intersection breaks the circular wait."
+              }
+            ],
+            "unverified_actions": [],
+            "operator_summary": "AGVs agv_0, agv_1, agv_2 are deadlocked: each is waiting on the next in a closed cycle, so none can move and their deliveries are stalled. Rerouting any one of them clears it.",
+            "clarifying_question": null,
+            "data_gaps": []
+          },
+          "tool_calls_used": 1
+        },
+        {
+          "run_id": "fb211a466c1b",
+          "incident_id": "combined-deadlock-0",
+          "t": "2026-12-02T20:55:40.310056+00:00",
+          "kind": "verified",
+          "findings": {
+            "incident_id": "combined-deadlock-0",
+            "hypotheses": [
+              {
+                "id": "fleet_deadlock",
+                "status": "supported",
+                "evidence": [
+                  {
+                    "signal_id": "wait_cycle",
+                    "event_ids": [
+                      "RobotState:1017",
+                      "RobotState:1020",
+                      "RobotState:1023"
+                    ],
+                    "claim": "AGVs agv_0, agv_1, agv_2 each wait on the next in a closed cycle",
+                    "direction": "supports",
+                    "claimed_order": null
+                  }
+                ],
+                "explanation": "The wait graph during the stall contains a closed cycle, so no AGV in it can move until one is rerouted.",
+                "missing_data": []
+              },
+              {
+                "id": "congestion_blocked_aisle",
+                "status": "untested",
+                "evidence": [],
+                "explanation": "Not tested this round; the wait cycle already explains the stall.",
+                "missing_data": []
+              }
+            ],
+            "novel": false,
+            "recommended_actions": [
+              {
+                "playbook_id": "one_way_lane",
+                "params": {},
+                "why": "A one-way lane through the contested intersection breaks the circular wait."
+              }
+            ],
+            "unverified_actions": [],
+            "operator_summary": "AGVs agv_0, agv_1, agv_2 are deadlocked: each is waiting on the next in a closed cycle, so none can move and their deliveries are stalled. Rerouting any one of them clears it.",
+            "clarifying_question": null,
+            "data_gaps": []
+          },
+          "verifier_log": []
+        },
+        {
+          "run_id": "fb211a466c1b",
+          "incident_id": "combined-deadlock-0",
+          "t": "2026-12-02T20:55:40.310057+00:00",
+          "kind": "judge",
+          "verdict": null
+        },
+        {
+          "run_id": "fb211a466c1b",
+          "incident_id": "combined-deadlock-0",
+          "t": "2026-12-02T20:55:40.310075+00:00",
+          "kind": "report",
+          "report": {
+            "incident_id": "combined-deadlock-0",
+            "ranking": [
+              {
+                "id": "fleet_deadlock",
+                "score": 3.0,
+                "label": "Moderate"
+              },
+              {
+                "id": "congestion_blocked_aisle",
+                "score": 0.0,
+                "label": "Weak"
+              }
+            ],
+            "findings": {
+              "incident_id": "combined-deadlock-0",
+              "hypotheses": [
+                {
+                  "id": "fleet_deadlock",
+                  "status": "supported",
+                  "evidence": [
+                    {
+                      "signal_id": "wait_cycle",
+                      "event_ids": [
+                        "RobotState:1017",
+                        "RobotState:1020",
+                        "RobotState:1023"
+                      ],
+                      "claim": "AGVs agv_0, agv_1, agv_2 each wait on the next in a closed cycle",
+                      "direction": "supports",
+                      "claimed_order": null
+                    }
+                  ],
+                  "explanation": "The wait graph during the stall contains a closed cycle, so no AGV in it can move until one is rerouted.",
+                  "missing_data": []
+                },
+                {
+                  "id": "congestion_blocked_aisle",
+                  "status": "untested",
+                  "evidence": [],
+                  "explanation": "Not tested this round; the wait cycle already explains the stall.",
+                  "missing_data": []
+                }
+              ],
+              "novel": false,
+              "recommended_actions": [
+                {
+                  "playbook_id": "one_way_lane",
+                  "params": {},
+                  "why": "A one-way lane through the contested intersection breaks the circular wait."
+                }
+              ],
+              "unverified_actions": [],
+              "operator_summary": "AGVs agv_0, agv_1, agv_2 are deadlocked: each is waiting on the next in a closed cycle, so none can move and their deliveries are stalled. Rerouting any one of them clears it.",
+              "clarifying_question": null,
+              "data_gaps": []
+            },
+            "judge": null,
+            "verifier_log": [],
+            "close_call": false
+          }
+        }
+      ]
+    },
+    {
+      "episode": "combined",
+      "incident": {
+        "incident_id": "combined-vacuum_leak-1",
+        "symptom": "pick_failures",
+        "primary_entity": "picker_0",
+        "zone": null,
+        "window_start": "2026-01-01T00:00:00Z",
+        "window_end": "2026-01-01T00:03:00Z",
+        "detector_hits": [
+          "truth_vacuum_leak"
+        ]
+      },
+      "truth_cause": "vacuum_leak",
+      "report": {
+        "incident_id": "combined-vacuum_leak-1",
+        "ranking": [
+          {
+            "id": "vacuum_leak",
+            "score": 5.0,
+            "label": "Strong"
+          },
+          {
+            "id": "gripper_wear",
+            "score": 0.0,
+            "label": "Weak"
+          }
+        ],
+        "findings": {
+          "incident_id": "combined-vacuum_leak-1",
+          "hypotheses": [
+            {
+              "id": "vacuum_leak",
+              "status": "supported",
+              "evidence": [
+                {
+                  "signal_id": "pressure_stays_above_seal_threshold",
+                  "event_ids": [
+                    "GraspAttempt:1453",
+                    "GripperSensorSample:1419",
+                    "GraspAttempt:1535",
+                    "GripperSensorSample:1528",
+                    "GraspAttempt:1634",
+                    "GripperSensorSample:1610",
+                    "GraspAttempt:1752",
+                    "GripperSensorSample:1738",
+                    "GraspAttempt:1834",
+                    "GripperSensorSample:1810",
+                    "GraspAttempt:1944",
+                    "GripperSensorSample:1912",
+                    "GraspAttempt:2050",
+                    "GripperSensorSample:2015",
+                    "GraspAttempt:2132",
+                    "GripperSensorSample:2113",
+                    "GraspAttempt:2250",
+                    "GripperSensorSample:2211",
+                    "GraspAttempt:2351",
+                    "GripperSensorSample:2332",
+                    "GraspAttempt:2441",
+                    "GripperSensorSample:2407",
+                    "GraspAttempt:2578",
+                    "GripperSensorSample:2522",
+                    "GraspAttempt:2706",
+                    "GripperSensorSample:2675",
+                    "GraspAttempt:2810",
+                    "GripperSensorSample:2781",
+                    "GraspAttempt:2923",
+                    "GripperSensorSample:2904",
+                    "GraspAttempt:3073",
+                    "GripperSensorSample:3004",
+                    "GraspAttempt:3173",
+                    "GripperSensorSample:3172"
+                  ],
+                  "claim": "Gripper pressure never crossed the 45 kPa absolute seal threshold on the failed grasps",
+                  "direction": "supports",
+                  "claimed_order": null
+                },
+                {
+                  "signal_id": "seal_failures_normal_vision",
+                  "event_ids": [
+                    "GraspAttempt:1453",
+                    "GraspAttempt:1535",
+                    "GraspAttempt:1634",
+                    "GraspAttempt:1752",
+                    "GraspAttempt:1834",
+                    "GraspAttempt:1944",
+                    "GraspAttempt:2050",
+                    "GraspAttempt:2132"
+                  ],
+                  "claim": "Vision confidence stayed normal on the failed attempts, ruling out perception",
+                  "direction": "supports",
+                  "claimed_order": null
+                }
+              ],
+              "explanation": "Seals fail because pressure cannot reach the threshold while perception is healthy, which points at the vacuum line or cups rather than the object or camera.",
+              "missing_data": []
+            },
+            {
+              "id": "gripper_wear",
+              "status": "untested",
+              "evidence": [],
+              "explanation": "Onset is too fast for gradual wear; not tested this round.",
+              "missing_data": []
+            }
+          ],
+          "novel": false,
+          "recommended_actions": [
+            {
+              "playbook_id": "vacuum_line_inspection",
+              "params": {},
+              "why": "Pressure that never reaches seal threshold with normal vision points at a line or cup leak."
+            }
+          ],
+          "unverified_actions": [],
+          "operator_summary": "The picker's grasps are failing to seal because gripper pressure never reaches the 45 kPa threshold, while the camera sees the items normally. That points to a vacuum line or suction cup leak. Inspect the line before swapping cups.",
+          "clarifying_question": null,
+          "data_gaps": []
+        },
+        "judge": null,
+        "verifier_log": [],
+        "close_call": false
+      },
+      "trajectory": [
+        {
+          "run_id": "c72e80ba74af",
+          "incident_id": "combined-vacuum_leak-1",
+          "t": "2026-12-02T20:55:40.319683+00:00",
+          "kind": "run_start",
+          "investigator": "scripted",
+          "judge": null
+        },
+        {
+          "run_id": "c72e80ba74af",
+          "incident_id": "combined-vacuum_leak-1",
+          "t": "2026-12-02T20:55:40.320580+00:00",
+          "kind": "briefing",
+          "text": "## Incident\n- id: combined-vacuum_leak-1\n- symptom: pick_failures\n- primary entity: picker_0\n- zone: None\n- window: 2026-01-01T00:00:00+00:00 to 2026-01-01T00:03:00+00:00\n- detector hits: truth_vacuum_leak\n\n## Timeline digest (40 notable of 2000 events; routine telemetry omitted)\n- RobotState:14 00:00:00 agv_fleet/agv_0 agv_state state=idle, node=home_0, wait_s=0.0\n- RobotState:16 00:00:00 agv_fleet/agv_1 agv_state state=idle, node=home_1, wait_s=0.0\n- RobotState:18 00:00:00 agv_fleet/agv_2 agv_state state=idle, node=home_2, wait_s=0.0\n- RobotState:20 00:00:00 agv_fleet/agv_3 agv_state state=idle, node=home_3, wait_s=0.0\n- RobotState:22 00:00:00 agv_fleet/agv_4 agv_state state=idle, node=home_4, wait_s=0.0\n- RobotState:78 00:00:01 agv_fleet/agv_0 agv_state state=moving, node=home_0, wait_s=0.0, task_id=task_000000\n- RobotState:80 00:00:01 agv_fleet/agv_1 agv_state state=moving, node=home_1, wait_s=0.0, task_id=task_000001\n- RobotState:82 00:00:01 agv_fleet/agv_2 agv_state state=moving, node=home_2, wait_s=0.0, task_id=task_000002\n- RobotState:84 00:00:01 agv_fleet/agv_3 agv_state state=moving, node=home_3, wait_s=0.0, task_id=task_000003\n- RobotState:86 00:00:01 agv_fleet/agv_4 agv_state state=moving, node=home_4, wait_s=0.0, task_id=task_000004\n- RobotState:143 00:00:03 agv_fleet/agv_1 agv_state state=waiting, node=junction_1, wait_s=0.5, task_id=task_000001, waiting_on=agv_0\n- RobotState:146 00:00:03 agv_fleet/agv_2 agv_state state=waiting, node=junction_2, wait_s=0.5, task_id=task_000002, waiting_on=agv_0\n- RobotState:149 00:00:03 agv_fleet/agv_3 agv_state state=waiting, node=junction_3, wait_s=0.4127280410370999, task_id=task_000003, waiting_on=agv_0\n- RobotState:152 00:00:03 agv_fleet/agv_4 agv_state state=waiting, node=junction_4, wait_s=0.38899513008905773, task_id=task_000004, waiting_on=agv_0\n- FleetRoutePlan:145 00:00:03 agv_fleet/agv_1 route_blocking blocked_by=agv_0, resource_id=workzone_permit, route_id=route_task_000001, segments=[], task_id=task_000001\n- FleetRoutePlan:148 00:00:03 agv_fleet/agv_2 route_blocking blocked_by=agv_0, resource_id=workzone_permit, route_id=route_task_000002, segments=[], task_id=task_000002\n- FleetRoutePlan:151 00:00:03 agv_fleet/agv_3 route_blocking blocked_by=agv_0, resource_id=workzone_permit, route_id=route_task_000003, segments=[], task_id=task_000003\n- FleetRoutePlan:154 00:00:03 agv_fleet/agv_4 route_blocking blocked_by=agv_0, resource_id=workzone_permit, route_id=route_task_000004, segments=[], task_id=task_000004\n- GraspAttempt:160 00:00:03.300000 picker/picker_0 pick_attempt attempt_id=task_000005_attempt_1, duration_s=3.3000000000000007, outcome=success, task_id=task_000005, vision_confidence=0.9357234402232226, retry_index=0, sku=object_task_000005\n- WarehouseTaskEvent:198 00:00:05 wms/agv_1 task_delayed age_s=5.0, reason=resource_wait, task_id=task_000001, task_type=transport\n- WarehouseTaskEvent:201 00:00:05 wms/agv_2 task_delayed age_s=5.0, reason=resource_wait, task_id=task_000002, task_type=transport\n- WarehouseTaskEvent:204 00:00:05 wms/agv_3 task_delayed age_s=5.0, reason=resource_wait, task_id=task_000003, task_type=transport\n- WarehouseTaskEvent:207 00:00:05 wms/agv_4 task_delayed age_s=5.0, reason=resource_wait, task_id=task_000004, task_type=transport\n- RobotState:234 00:00:06 agv_fleet/agv_1 agv_state state=moving, node=junction_1, wait_s=0.0, task_id=task_000001\n- RobotState:236 00:00:06 agv_fleet/agv_2 agv_state state=waiting, node=junction_2, wait_s=3.5, task_id=task_000002, waiting_on=agv_1\n- RobotState:239 00:00:06 agv_fleet/agv_3 agv_state state=waiting, node=junction_3, wait_s=3.4127280410371, task_id=task_000003, waiting_on=agv_1\n- RobotState:242 00:00:06 agv_fleet/agv_4 agv_state state=waiting, node=junction_4, wait_s=3.3889951300890577, task_id=task_000004, waiting_on=agv_1\n- FleetRoutePlan:238 00:00:06 agv_fleet/agv_2 route_blocking blocked_by=agv_1, resource_id=workzone_permit, route_id=route_task_000002, segments=[], task_id=task_000002\n- FleetRoutePlan:241 00:00:06 agv_fleet/agv_3 route_blocking blocked_by=agv_1, resource_id=workzone_permit, route_id=route_task_000003, segments=[], task_id=task_000003\n- FleetRoutePlan:244 00:00:06 agv_fleet/agv_4 route_blocking blocked_by=agv_1, resource_id=workzone_permit, route_id=route_task_000004, segments=[], task_id=task_000004\n- GraspAttempt:253 00:00:06.600000 picker/picker_0 pick_attempt attempt_id=task_000006_attempt_1, duration_s=3.2999999999999936, outcome=success, task_id=task_000006, vision_confidence=0.9651878615756391, retry_index=0, sku=object_task_000006\n- RobotState:306 00:00:08 agv_fleet/agv_2 agv_state state=moving, node=junction_2, wait_s=0.0, task_id=task_000002\n- RobotState:308 00:00:08 agv_fleet/agv_3 agv_state state=waiting, node=junction_3, wait_s=5.4127280410371, task_id=task_000003, waiting_on=agv_2\n- RobotState:311 00:00:08 agv_fleet/agv_4 agv_state state=waiting, node=junction_4, wait_s=5.388995130089057, task_id=task_000004, waiting_on=agv_2\n- FleetRoutePlan:310 00:00:08 agv_fleet/agv_3 route_blocking blocked_by=agv_2, resource_id=workzone_permit, route_id=route_task_000003, segments=[], task_id=task_000003\n- FleetRoutePlan:313 00:00:08 agv_fleet/agv_4 route_blocking blocked_by=agv_2, resource_id=workzone_permit, route_id=route_task_000004, segments=[], task_id=task_000004\n- WarehouseTaskEvent:356 00:00:10 wms/agv_3 task_delayed age_s=10.0, reason=resource_wait, task_id=task_000003, task_type=transport\n- WarehouseTaskEvent:359 00:00:10 wms/agv_4 task_delayed age_s=10.0, reason=resource_wait, task_id=task_000004, task_type=transport\n- GraspAttempt:362 00:00:10.050000 picker/picker_0 pick_attempt attempt_id=task_000007_attempt_1, duration_s=3.2999999999999954, outcome=success, task_id=task_000007, vision_confidence=0.9168629069267856, retry_index=0, sku=object_task_000007\n- RobotState:397 00:00:11 agv_fleet/agv_0 agv_state state=idle, node=home_0, wait_s=0.0\n\n## Candidate hypotheses\n### grasp_retry_loop: Grasp retry loop\nThe picker retries the identical failing grasp on an unchanged bin, because the sensor input does not change, until a timeout or manual routing.\n- support `same_pose_repeat` (strong): Three or more consecutive failed attempts with the same pose hash on one task [test: run_library_test]\n- support `single_task_concentration` (moderate): Failures concentrated in one task and bin while other tasks succeed [test: get_pick_attempts]\n- support `routed_to_manual` (weak): The task was routed to a human after repeated retries [test: get_events]\n- refute `pose_varied` (strong): Failed attempts use different pose hashes, so the grasp is being recomputed each time [test: get_pick_attempts]\n- refute `vacuum_declining` (moderate): Vacuum readings decline across attempts and SKUs, pointing to hardware wear instead [test: get_metric]\n- playbooks: perturb_bin_on_retry, reimage_after_n_failures, grasp_blacklist, route_to_manual_after_n\n- required sources: picker\n### gripper_wear: Gripper wear or vacuum degradation\nWorn suction cups or a clogged vacuum line lower seal quality over days, so failures rise across all SKUs.\n- support `vacuum_drift` (strong): Window vacuum pressure well below the prior-day baseline [test: run_library_test]\n- support `failures_across_skus` (moderate): Failed attempts spread across SKUs and poses rather than one item [test: get_pick_attempts]\n- support `seal_time_rising` (moderate): Seal time trending up within the window [test: get_metric]\n- refute `vacuum_normal` (strong): Vacuum pressure within the normal baseline band [test: compare_to_baseline]\n- playbooks: replace_suction_cups, vacuum_line_inspection, maintenance_interval_review\n- required sources: picker\n### problem_sku: Problem SKU\nOne item defeats the picker regardless of grasp, typically shiny, clear or deformable packaging that breaks perception, while other SKUs pick normally.\n- support `sku_concentration` (strong): At least 70 percent of failed attempts are on a single SKU [test: run_library_test]\n- support `pose_varied_failures` (moderate): Failures on that SKU use different pose hashes across tasks, so the item, not a stuck grasp, is the problem [test: get_pick_attempts]\n- refute `failures_across_skus` (strong): Failures spread evenly across SKUs [test: get_pick_attempts]\n- refute `vacuum_declining` (moderate): Vacuum readings decline over time, pointing to hardware wear instead [test: get_metric]\n- playbooks: route_sku_to_manual, packaging_change_request, grasp_params_per_sku\n- required sources: picker\n### vacuum_leak: Gripper vacuum leak\nA leak in the vacuum line or cup keeps gripper pressure above the seal threshold, so grasps fail to seal while perception stays normal. Faster onset than gradual wear.\n- support `pressure_stays_above_seal_threshold` (strong): Failed attempts whose gripper pressure never crossed the 45 kPa absolute seal threshold [test: run_library_test]\n- support `seal_failures_normal_vision` (moderate): Grasps fail to seal while vision confidence stays normal, ruling out perception [test: run_library_test]\n- support `retries_accumulate` (weak): Retry counts climb on the affected picker while other work proceeds [test: get_pick_attempts]\n- refute `pressure_reaches_target` (strong): Pressure reaches the seal threshold during failed attempts, so the vacuum itself is fine [test: get_metric]\n- refute `vision_confidence_low` (moderate): Low vision confidence on the failed attempts points to perception or the object instead [test: get_metric]\n- playbooks: vacuum_line_inspection, replace_suction_cups, pump_service_check\n- required sources: picker\n\n## Site context\n- agv_0: kind=agv\n- agv_1: kind=agv\n- agv_2: kind=agv\n- agv_3: kind=agv\n- agv_4: kind=agv\n- picker_0: kind=picker\n\n## Data coverage\n- present: agv_fleet, camera, network, picker, wms\n- missing: palletizer\n- firmware versions: missing"
+        },
+        {
+          "run_id": "c72e80ba74af",
+          "incident_id": "combined-vacuum_leak-1",
+          "t": "2026-12-02T20:55:40.320622+00:00",
+          "kind": "model_turn",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "c1",
+              "name": "run_library_test",
+              "arguments": {
+                "mode_id": "vacuum_leak",
+                "signal_id": "pressure_stays_above_seal_threshold"
+              }
+            }
+          ],
+          "usage": {}
+        },
+        {
+          "run_id": "c72e80ba74af",
+          "incident_id": "combined-vacuum_leak-1",
+          "t": "2026-12-02T20:55:40.322805+00:00",
+          "kind": "tool_result",
+          "tool": "run_library_test",
+          "args": {
+            "mode_id": "vacuum_leak",
+            "signal_id": "pressure_stays_above_seal_threshold"
+          },
+          "result": {
+            "tool": "run_library_test",
+            "ok": true,
+            "data": {
+              "mode": "vacuum_leak",
+              "signal": "pressure_stays_above_seal_threshold",
+              "result": "pass",
+              "detail": "17 of 17 failed attempts never reached the 45.0 kPa seal threshold"
+            },
+            "event_ids": [
+              "GraspAttempt:1453",
+              "GripperSensorSample:1419",
+              "GraspAttempt:1535",
+              "GripperSensorSample:1528",
+              "GraspAttempt:1634",
+              "GripperSensorSample:1610",
+              "GraspAttempt:1752",
+              "GripperSensorSample:1738",
+              "GraspAttempt:1834",
+              "GripperSensorSample:1810",
+              "GraspAttempt:1944",
+              "GripperSensorSample:1912",
+              "GraspAttempt:2050",
+              "GripperSensorSample:2015",
+              "GraspAttempt:2132",
+              "GripperSensorSample:2113",
+              "GraspAttempt:2250",
+              "GripperSensorSample:2211",
+              "GraspAttempt:2351",
+              "GripperSensorSample:2332",
+              "GraspAttempt:2441",
+              "GripperSensorSample:2407",
+              "GraspAttempt:2578",
+              "GripperSensorSample:2522",
+              "GraspAttempt:2706",
+              "GripperSensorSample:2675",
+              "GraspAttempt:2810",
+              "GripperSensorSample:2781",
+              "GraspAttempt:2923",
+              "GripperSensorSample:2904",
+              "GraspAttempt:3073",
+              "GripperSensorSample:3004",
+              "GraspAttempt:3173",
+              "GripperSensorSample:3172"
+            ],
+            "error": null
+          }
+        },
+        {
+          "run_id": "c72e80ba74af",
+          "incident_id": "combined-vacuum_leak-1",
+          "t": "2026-12-02T20:55:40.322814+00:00",
+          "kind": "model_turn",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "c2",
+              "name": "run_library_test",
+              "arguments": {
+                "mode_id": "vacuum_leak",
+                "signal_id": "seal_failures_normal_vision"
+              }
+            }
+          ],
+          "usage": {}
+        },
+        {
+          "run_id": "c72e80ba74af",
+          "incident_id": "combined-vacuum_leak-1",
+          "t": "2026-12-02T20:55:40.323980+00:00",
+          "kind": "tool_result",
+          "tool": "run_library_test",
+          "args": {
+            "mode_id": "vacuum_leak",
+            "signal_id": "seal_failures_normal_vision"
+          },
+          "result": {
+            "tool": "run_library_test",
+            "ok": true,
+            "data": {
+              "mode": "vacuum_leak",
+              "signal": "seal_failures_normal_vision",
+              "result": "pass",
+              "detail": "17 of 17 failed attempts had normal vision confidence"
+            },
+            "event_ids": [
+              "GraspAttempt:1453",
+              "GraspAttempt:1535",
+              "GraspAttempt:1634",
+              "GraspAttempt:1752",
+              "GraspAttempt:1834",
+              "GraspAttempt:1944",
+              "GraspAttempt:2050",
+              "GraspAttempt:2132"
+            ],
+            "error": null
+          }
+        },
+        {
+          "run_id": "c72e80ba74af",
+          "incident_id": "combined-vacuum_leak-1",
+          "t": "2026-12-02T20:55:40.323994+00:00",
+          "kind": "model_turn",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "c3",
+              "name": "submit_findings",
+              "arguments": {
+                "hypotheses": [
+                  {
+                    "id": "vacuum_leak",
+                    "status": "supported",
+                    "evidence": [
+                      {
+                        "signal_id": "pressure_stays_above_seal_threshold",
+                        "event_ids": [
+                          "GraspAttempt:1453",
+                          "GripperSensorSample:1419",
+                          "GraspAttempt:1535",
+                          "GripperSensorSample:1528",
+                          "GraspAttempt:1634",
+                          "GripperSensorSample:1610",
+                          "GraspAttempt:1752",
+                          "GripperSensorSample:1738",
+                          "GraspAttempt:1834",
+                          "GripperSensorSample:1810",
+                          "GraspAttempt:1944",
+                          "GripperSensorSample:1912",
+                          "GraspAttempt:2050",
+                          "GripperSensorSample:2015",
+                          "GraspAttempt:2132",
+                          "GripperSensorSample:2113",
+                          "GraspAttempt:2250",
+                          "GripperSensorSample:2211",
+                          "GraspAttempt:2351",
+                          "GripperSensorSample:2332",
+                          "GraspAttempt:2441",
+                          "GripperSensorSample:2407",
+                          "GraspAttempt:2578",
+                          "GripperSensorSample:2522",
+                          "GraspAttempt:2706",
+                          "GripperSensorSample:2675",
+                          "GraspAttempt:2810",
+                          "GripperSensorSample:2781",
+                          "GraspAttempt:2923",
+                          "GripperSensorSample:2904",
+                          "GraspAttempt:3073",
+                          "GripperSensorSample:3004",
+                          "GraspAttempt:3173",
+                          "GripperSensorSample:3172"
+                        ],
+                        "claim": "Gripper pressure never crossed the 45 kPa absolute seal threshold on the failed grasps",
+                        "direction": "supports"
+                      },
+                      {
+                        "signal_id": "seal_failures_normal_vision",
+                        "event_ids": [
+                          "GraspAttempt:1453",
+                          "GraspAttempt:1535",
+                          "GraspAttempt:1634",
+                          "GraspAttempt:1752",
+                          "GraspAttempt:1834",
+                          "GraspAttempt:1944",
+                          "GraspAttempt:2050",
+                          "GraspAttempt:2132"
+                        ],
+                        "claim": "Vision confidence stayed normal on the failed attempts, ruling out perception",
+                        "direction": "supports"
+                      }
+                    ],
+                    "explanation": "Seals fail because pressure cannot reach the threshold while perception is healthy, which points at the vacuum line or cups rather than the object or camera."
+                  },
+                  {
+                    "id": "gripper_wear",
+                    "status": "untested",
+                    "evidence": [],
+                    "explanation": "Onset is too fast for gradual wear; not tested this round."
+                  }
+                ],
+                "recommended_actions": [
+                  {
+                    "playbook_id": "vacuum_line_inspection",
+                    "why": "Pressure that never reaches seal threshold with normal vision points at a line or cup leak."
+                  }
+                ],
+                "operator_summary": "The picker's grasps are failing to seal because gripper pressure never reaches the 45 kPa threshold, while the camera sees the items normally. That points to a vacuum line or suction cup leak. Inspect the line before swapping cups."
+              }
+            }
+          ],
+          "usage": {}
+        },
+        {
+          "run_id": "c72e80ba74af",
+          "incident_id": "combined-vacuum_leak-1",
+          "t": "2026-12-02T20:55:40.324016+00:00",
+          "kind": "findings_submitted",
+          "findings": {
+            "incident_id": "combined-vacuum_leak-1",
+            "hypotheses": [
+              {
+                "id": "vacuum_leak",
+                "status": "supported",
+                "evidence": [
+                  {
+                    "signal_id": "pressure_stays_above_seal_threshold",
+                    "event_ids": [
+                      "GraspAttempt:1453",
+                      "GripperSensorSample:1419",
+                      "GraspAttempt:1535",
+                      "GripperSensorSample:1528",
+                      "GraspAttempt:1634",
+                      "GripperSensorSample:1610",
+                      "GraspAttempt:1752",
+                      "GripperSensorSample:1738",
+                      "GraspAttempt:1834",
+                      "GripperSensorSample:1810",
+                      "GraspAttempt:1944",
+                      "GripperSensorSample:1912",
+                      "GraspAttempt:2050",
+                      "GripperSensorSample:2015",
+                      "GraspAttempt:2132",
+                      "GripperSensorSample:2113",
+                      "GraspAttempt:2250",
+                      "GripperSensorSample:2211",
+                      "GraspAttempt:2351",
+                      "GripperSensorSample:2332",
+                      "GraspAttempt:2441",
+                      "GripperSensorSample:2407",
+                      "GraspAttempt:2578",
+                      "GripperSensorSample:2522",
+                      "GraspAttempt:2706",
+                      "GripperSensorSample:2675",
+                      "GraspAttempt:2810",
+                      "GripperSensorSample:2781",
+                      "GraspAttempt:2923",
+                      "GripperSensorSample:2904",
+                      "GraspAttempt:3073",
+                      "GripperSensorSample:3004",
+                      "GraspAttempt:3173",
+                      "GripperSensorSample:3172"
+                    ],
+                    "claim": "Gripper pressure never crossed the 45 kPa absolute seal threshold on the failed grasps",
+                    "direction": "supports",
+                    "claimed_order": null
+                  },
+                  {
+                    "signal_id": "seal_failures_normal_vision",
+                    "event_ids": [
+                      "GraspAttempt:1453",
+                      "GraspAttempt:1535",
+                      "GraspAttempt:1634",
+                      "GraspAttempt:1752",
+                      "GraspAttempt:1834",
+                      "GraspAttempt:1944",
+                      "GraspAttempt:2050",
+                      "GraspAttempt:2132"
+                    ],
+                    "claim": "Vision confidence stayed normal on the failed attempts, ruling out perception",
+                    "direction": "supports",
+                    "claimed_order": null
+                  }
+                ],
+                "explanation": "Seals fail because pressure cannot reach the threshold while perception is healthy, which points at the vacuum line or cups rather than the object or camera.",
+                "missing_data": []
+              },
+              {
+                "id": "gripper_wear",
+                "status": "untested",
+                "evidence": [],
+                "explanation": "Onset is too fast for gradual wear; not tested this round.",
+                "missing_data": []
+              }
+            ],
+            "novel": false,
+            "recommended_actions": [
+              {
+                "playbook_id": "vacuum_line_inspection",
+                "params": {},
+                "why": "Pressure that never reaches seal threshold with normal vision points at a line or cup leak."
+              }
+            ],
+            "unverified_actions": [],
+            "operator_summary": "The picker's grasps are failing to seal because gripper pressure never reaches the 45 kPa threshold, while the camera sees the items normally. That points to a vacuum line or suction cup leak. Inspect the line before swapping cups.",
+            "clarifying_question": null,
+            "data_gaps": []
+          },
+          "tool_calls_used": 2
+        },
+        {
+          "run_id": "c72e80ba74af",
+          "incident_id": "combined-vacuum_leak-1",
+          "t": "2026-12-02T20:55:40.324052+00:00",
+          "kind": "verified",
+          "findings": {
+            "incident_id": "combined-vacuum_leak-1",
+            "hypotheses": [
+              {
+                "id": "vacuum_leak",
+                "status": "supported",
+                "evidence": [
+                  {
+                    "signal_id": "pressure_stays_above_seal_threshold",
+                    "event_ids": [
+                      "GraspAttempt:1453",
+                      "GripperSensorSample:1419",
+                      "GraspAttempt:1535",
+                      "GripperSensorSample:1528",
+                      "GraspAttempt:1634",
+                      "GripperSensorSample:1610",
+                      "GraspAttempt:1752",
+                      "GripperSensorSample:1738",
+                      "GraspAttempt:1834",
+                      "GripperSensorSample:1810",
+                      "GraspAttempt:1944",
+                      "GripperSensorSample:1912",
+                      "GraspAttempt:2050",
+                      "GripperSensorSample:2015",
+                      "GraspAttempt:2132",
+                      "GripperSensorSample:2113",
+                      "GraspAttempt:2250",
+                      "GripperSensorSample:2211",
+                      "GraspAttempt:2351",
+                      "GripperSensorSample:2332",
+                      "GraspAttempt:2441",
+                      "GripperSensorSample:2407",
+                      "GraspAttempt:2578",
+                      "GripperSensorSample:2522",
+                      "GraspAttempt:2706",
+                      "GripperSensorSample:2675",
+                      "GraspAttempt:2810",
+                      "GripperSensorSample:2781",
+                      "GraspAttempt:2923",
+                      "GripperSensorSample:2904",
+                      "GraspAttempt:3073",
+                      "GripperSensorSample:3004",
+                      "GraspAttempt:3173",
+                      "GripperSensorSample:3172"
+                    ],
+                    "claim": "Gripper pressure never crossed the 45 kPa absolute seal threshold on the failed grasps",
+                    "direction": "supports",
+                    "claimed_order": null
+                  },
+                  {
+                    "signal_id": "seal_failures_normal_vision",
+                    "event_ids": [
+                      "GraspAttempt:1453",
+                      "GraspAttempt:1535",
+                      "GraspAttempt:1634",
+                      "GraspAttempt:1752",
+                      "GraspAttempt:1834",
+                      "GraspAttempt:1944",
+                      "GraspAttempt:2050",
+                      "GraspAttempt:2132"
+                    ],
+                    "claim": "Vision confidence stayed normal on the failed attempts, ruling out perception",
+                    "direction": "supports",
+                    "claimed_order": null
+                  }
+                ],
+                "explanation": "Seals fail because pressure cannot reach the threshold while perception is healthy, which points at the vacuum line or cups rather than the object or camera.",
+                "missing_data": []
+              },
+              {
+                "id": "gripper_wear",
+                "status": "untested",
+                "evidence": [],
+                "explanation": "Onset is too fast for gradual wear; not tested this round.",
+                "missing_data": []
+              }
+            ],
+            "novel": false,
+            "recommended_actions": [
+              {
+                "playbook_id": "vacuum_line_inspection",
+                "params": {},
+                "why": "Pressure that never reaches seal threshold with normal vision points at a line or cup leak."
+              }
+            ],
+            "unverified_actions": [],
+            "operator_summary": "The picker's grasps are failing to seal because gripper pressure never reaches the 45 kPa threshold, while the camera sees the items normally. That points to a vacuum line or suction cup leak. Inspect the line before swapping cups.",
+            "clarifying_question": null,
+            "data_gaps": []
+          },
+          "verifier_log": []
+        },
+        {
+          "run_id": "c72e80ba74af",
+          "incident_id": "combined-vacuum_leak-1",
+          "t": "2026-12-02T20:55:40.324054+00:00",
+          "kind": "judge",
+          "verdict": null
+        },
+        {
+          "run_id": "c72e80ba74af",
+          "incident_id": "combined-vacuum_leak-1",
+          "t": "2026-12-02T20:55:40.324068+00:00",
+          "kind": "report",
+          "report": {
+            "incident_id": "combined-vacuum_leak-1",
+            "ranking": [
+              {
+                "id": "vacuum_leak",
+                "score": 5.0,
+                "label": "Strong"
+              },
+              {
+                "id": "gripper_wear",
+                "score": 0.0,
+                "label": "Weak"
+              }
+            ],
+            "findings": {
+              "incident_id": "combined-vacuum_leak-1",
+              "hypotheses": [
+                {
+                  "id": "vacuum_leak",
+                  "status": "supported",
+                  "evidence": [
+                    {
+                      "signal_id": "pressure_stays_above_seal_threshold",
+                      "event_ids": [
+                        "GraspAttempt:1453",
+                        "GripperSensorSample:1419",
+                        "GraspAttempt:1535",
+                        "GripperSensorSample:1528",
+                        "GraspAttempt:1634",
+                        "GripperSensorSample:1610",
+                        "GraspAttempt:1752",
+                        "GripperSensorSample:1738",
+                        "GraspAttempt:1834",
+                        "GripperSensorSample:1810",
+                        "GraspAttempt:1944",
+                        "GripperSensorSample:1912",
+                        "GraspAttempt:2050",
+                        "GripperSensorSample:2015",
+                        "GraspAttempt:2132",
+                        "GripperSensorSample:2113",
+                        "GraspAttempt:2250",
+                        "GripperSensorSample:2211",
+                        "GraspAttempt:2351",
+                        "GripperSensorSample:2332",
+                        "GraspAttempt:2441",
+                        "GripperSensorSample:2407",
+                        "GraspAttempt:2578",
+                        "GripperSensorSample:2522",
+                        "GraspAttempt:2706",
+                        "GripperSensorSample:2675",
+                        "GraspAttempt:2810",
+                        "GripperSensorSample:2781",
+                        "GraspAttempt:2923",
+                        "GripperSensorSample:2904",
+                        "GraspAttempt:3073",
+                        "GripperSensorSample:3004",
+                        "GraspAttempt:3173",
+                        "GripperSensorSample:3172"
+                      ],
+                      "claim": "Gripper pressure never crossed the 45 kPa absolute seal threshold on the failed grasps",
+                      "direction": "supports",
+                      "claimed_order": null
+                    },
+                    {
+                      "signal_id": "seal_failures_normal_vision",
+                      "event_ids": [
+                        "GraspAttempt:1453",
+                        "GraspAttempt:1535",
+                        "GraspAttempt:1634",
+                        "GraspAttempt:1752",
+                        "GraspAttempt:1834",
+                        "GraspAttempt:1944",
+                        "GraspAttempt:2050",
+                        "GraspAttempt:2132"
+                      ],
+                      "claim": "Vision confidence stayed normal on the failed attempts, ruling out perception",
+                      "direction": "supports",
+                      "claimed_order": null
+                    }
+                  ],
+                  "explanation": "Seals fail because pressure cannot reach the threshold while perception is healthy, which points at the vacuum line or cups rather than the object or camera.",
+                  "missing_data": []
+                },
+                {
+                  "id": "gripper_wear",
+                  "status": "untested",
+                  "evidence": [],
+                  "explanation": "Onset is too fast for gradual wear; not tested this round.",
+                  "missing_data": []
+                }
+              ],
+              "novel": false,
+              "recommended_actions": [
+                {
+                  "playbook_id": "vacuum_line_inspection",
+                  "params": {},
+                  "why": "Pressure that never reaches seal threshold with normal vision points at a line or cup leak."
+                }
+              ],
+              "unverified_actions": [],
+              "operator_summary": "The picker's grasps are failing to seal because gripper pressure never reaches the 45 kPa threshold, while the camera sees the items normally. That points to a vacuum line or suction cup leak. Inspect the line before swapping cups.",
+              "clarifying_question": null,
+              "data_gaps": []
+            },
+            "judge": null,
+            "verifier_log": [],
+            "close_call": false
+          }
+        }
+      ]
+    }
+  ],
+  "library": [
+    {
+      "id": "congestion_blocked_aisle",
+      "name": "Congestion from a blocked aisle",
+      "description": "A physical obstruction (pallet, forklift, person) triggers safety stops and AGVs queue behind it in a chain, without a true deadlock cycle.",
+      "applies_to": [
+        "agv"
+      ],
+      "symptoms": [
+        "agv_stopped",
+        "station_starved",
+        "throughput_drop"
+      ],
+      "playbooks": [
+        "clear_aisle_sop",
+        "keep_clear_zone_marking",
+        "reroute_around_block"
+      ],
+      "support": [
+        {
+          "id": "safety_stop_obstacle",
+          "desc": "Safety-scanner stop with an obstacle reason at the head of the queue",
+          "weight": "strong"
+        },
+        {
+          "id": "wait_chain_no_cycle",
+          "desc": "A long wait chain behind one AGV with no cycle in the wait graph",
+          "weight": "moderate"
+        },
+        {
+          "id": "camera_obstruction",
+          "desc": "A camera event confirms an obstruction at that location",
+          "weight": "moderate"
+        }
+      ],
+      "refute": [
+        {
+          "id": "wait_cycle_present",
+          "desc": "The wait graph has a cycle, which points to a deadlock instead",
+          "weight": "strong"
+        },
+        {
+          "id": "no_safety_stops",
+          "desc": "No safety-scanner stops in the window",
+          "weight": "strong"
+        }
+      ]
+    },
+    {
+      "id": "firmware_mismatch",
+      "name": "Firmware or config mismatch",
+      "description": "A recent firmware, map or config change left one machine incompatible with the rest, so it errors where the others run clean.",
+      "applies_to": [
+        "agv",
+        "picker",
+        "palletizer"
+      ],
+      "symptoms": [
+        "agv_stopped",
+        "station_starved",
+        "throughput_drop"
+      ],
+      "playbooks": [
+        "firmware_rollback",
+        "staged_rollout_policy",
+        "vendor_compat_check"
+      ],
+      "support": [
+        {
+          "id": "recent_firmware_change",
+          "desc": "A firmware, map or config change on the affected machine in the hours before the incident",
+          "weight": "strong"
+        },
+        {
+          "id": "errors_started_after_change",
+          "desc": "The machine's first error follows the change, not the other way round",
+          "weight": "strong"
+        },
+        {
+          "id": "single_entity_errors",
+          "desc": "Errors confined to the changed machine while peers run clean",
+          "weight": "moderate"
+        }
+      ],
+      "refute": [
+        {
+          "id": "no_recent_change",
+          "desc": "No change events in the lookback before the incident",
+          "weight": "strong"
+        },
+        {
+          "id": "fleet_wide_errors",
+          "desc": "Several machines error the same way, pointing to a shared cause",
+          "weight": "moderate"
+        }
+      ]
+    },
+    {
+      "id": "fleet_deadlock",
+      "name": "Fleet deadlock or gridlock",
+      "description": "AGVs block each other in a cycle so none can move, stalling deliveries downstream.",
+      "applies_to": [
+        "agv"
+      ],
+      "symptoms": [
+        "agv_stopped",
+        "station_starved",
+        "throughput_drop"
+      ],
+      "playbooks": [
+        "one_way_lane",
+        "wip_cap_per_zone",
+        "throttle_task_release",
+        "stagger_charging"
+      ],
+      "support": [
+        {
+          "id": "wait_cycle",
+          "desc": "Cycle in the AGV wait graph during the window",
+          "weight": "strong"
+        },
+        {
+          "id": "high_zone_density",
+          "desc": "AGV count or WIP in the zone above its baseline",
+          "weight": "moderate"
+        },
+        {
+          "id": "stale_reservation",
+          "desc": "Reservation held by an AGV with a network drop",
+          "weight": "moderate"
+        },
+        {
+          "id": "deadlock_recovery_logged",
+          "desc": "Fleet manager logged a deadlock recovery action",
+          "weight": "moderate"
+        }
+      ],
+      "refute": [
+        {
+          "id": "no_wait_cycle",
+          "desc": "No cycle in the wait graph at the stop time",
+          "weight": "strong"
+        },
+        {
+          "id": "single_agv_fault",
+          "desc": "Only one AGV stopped and it logged a hardware fault",
+          "weight": "strong"
+        }
+      ]
+    },
+    {
+      "id": "grasp_retry_loop",
+      "name": "Grasp retry loop",
+      "description": "The picker retries the identical failing grasp on an unchanged bin, because the sensor input does not change, until a timeout or manual routing.",
+      "applies_to": [
+        "picker"
+      ],
+      "symptoms": [
+        "pick_failures",
+        "station_starved",
+        "throughput_drop"
+      ],
+      "playbooks": [
+        "perturb_bin_on_retry",
+        "reimage_after_n_failures",
+        "grasp_blacklist",
+        "route_to_manual_after_n"
+      ],
+      "support": [
+        {
+          "id": "same_pose_repeat",
+          "desc": "Three or more consecutive failed attempts with the same pose hash on one task",
+          "weight": "strong"
+        },
+        {
+          "id": "single_task_concentration",
+          "desc": "Failures concentrated in one task and bin while other tasks succeed",
+          "weight": "moderate"
+        },
+        {
+          "id": "routed_to_manual",
+          "desc": "The task was routed to a human after repeated retries",
+          "weight": "weak"
+        }
+      ],
+      "refute": [
+        {
+          "id": "pose_varied",
+          "desc": "Failed attempts use different pose hashes, so the grasp is being recomputed each time",
+          "weight": "strong"
+        },
+        {
+          "id": "vacuum_declining",
+          "desc": "Vacuum readings decline across attempts and SKUs, pointing to hardware wear instead",
+          "weight": "moderate"
+        }
+      ]
+    },
+    {
+      "id": "gripper_wear",
+      "name": "Gripper wear or vacuum degradation",
+      "description": "Worn suction cups or a clogged vacuum line lower seal quality over days, so failures rise across all SKUs.",
+      "applies_to": [
+        "picker"
+      ],
+      "symptoms": [
+        "pick_failures",
+        "throughput_drop"
+      ],
+      "playbooks": [
+        "replace_suction_cups",
+        "vacuum_line_inspection",
+        "maintenance_interval_review"
+      ],
+      "support": [
+        {
+          "id": "vacuum_drift",
+          "desc": "Window vacuum pressure well below the prior-day baseline",
+          "weight": "strong"
+        },
+        {
+          "id": "failures_across_skus",
+          "desc": "Failed attempts spread across SKUs and poses rather than one item",
+          "weight": "moderate"
+        },
+        {
+          "id": "seal_time_rising",
+          "desc": "Seal time trending up within the window",
+          "weight": "moderate"
+        }
+      ],
+      "refute": [
+        {
+          "id": "vacuum_normal",
+          "desc": "Vacuum pressure within the normal baseline band",
+          "weight": "strong"
+        }
+      ]
+    },
+    {
+      "id": "network_dead_zone",
+      "name": "Network dead zone",
+      "description": "An AGV loses wireless connectivity at a fixed location, stops, and starves downstream stations.",
+      "applies_to": [
+        "agv"
+      ],
+      "symptoms": [
+        "agv_stopped",
+        "station_starved",
+        "throughput_drop"
+      ],
+      "playbooks": [
+        "rf_survey",
+        "access_point_fix",
+        "temporary_reroute",
+        "vendor_reconnect_tuning"
+      ],
+      "support": [
+        {
+          "id": "loss_precedes_stop",
+          "desc": "Connectivity loss happens shortly before the AGV stops",
+          "weight": "strong"
+        },
+        {
+          "id": "location_bound_recurrence",
+          "desc": "Drops recur in the same zone across different robots",
+          "weight": "strong"
+        },
+        {
+          "id": "self_recovery",
+          "desc": "Service resumes when connectivity returns without intervention",
+          "weight": "moderate"
+        }
+      ],
+      "refute": [
+        {
+          "id": "no_network_drop",
+          "desc": "No disconnect or heartbeat gap for the affected AGVs in the window",
+          "weight": "strong"
+        }
+      ]
+    },
+    {
+      "id": "problem_sku",
+      "name": "Problem SKU",
+      "description": "One item defeats the picker regardless of grasp, typically shiny, clear or deformable packaging that breaks perception, while other SKUs pick normally.",
+      "applies_to": [
+        "picker"
+      ],
+      "symptoms": [
+        "pick_failures",
+        "throughput_drop"
+      ],
+      "playbooks": [
+        "route_sku_to_manual",
+        "packaging_change_request",
+        "grasp_params_per_sku"
+      ],
+      "support": [
+        {
+          "id": "sku_concentration",
+          "desc": "At least 70 percent of failed attempts are on a single SKU",
+          "weight": "strong"
+        },
+        {
+          "id": "pose_varied_failures",
+          "desc": "Failures on that SKU use different pose hashes across tasks, so the item, not a stuck grasp, is the problem",
+          "weight": "moderate"
+        }
+      ],
+      "refute": [
+        {
+          "id": "failures_across_skus",
+          "desc": "Failures spread evenly across SKUs",
+          "weight": "strong"
+        },
+        {
+          "id": "vacuum_declining",
+          "desc": "Vacuum readings decline over time, pointing to hardware wear instead",
+          "weight": "moderate"
+        }
+      ]
+    },
+    {
+      "id": "upstream_starvation",
+      "name": "Upstream starvation",
+      "description": "The palletizer idles because material was not ready upstream at the picker.",
+      "applies_to": [
+        "palletizer"
+      ],
+      "symptoms": [
+        "station_starved",
+        "throughput_drop"
+      ],
+      "playbooks": [
+        "buffer_sizing",
+        "upstream_capacity_check"
+      ],
+      "support": [
+        {
+          "id": "load_not_ready",
+          "desc": "No load-ready event from the picker before the palletizer went idle",
+          "weight": "strong"
+        },
+        {
+          "id": "picker_queue_above_baseline",
+          "desc": "Picker queue depth well above the prior-day baseline in the window",
+          "weight": "moderate"
+        }
+      ],
+      "refute": [
+        {
+          "id": "load_ready_on_time",
+          "desc": "Picker marked the load ready before the delay began",
+          "weight": "strong"
+        }
+      ]
+    },
+    {
+      "id": "vacuum_leak",
+      "name": "Gripper vacuum leak",
+      "description": "A leak in the vacuum line or cup keeps gripper pressure above the seal threshold, so grasps fail to seal while perception stays normal. Faster onset than gradual wear.",
+      "applies_to": [
+        "picker"
+      ],
+      "symptoms": [
+        "pick_failures",
+        "throughput_drop"
+      ],
+      "playbooks": [
+        "vacuum_line_inspection",
+        "replace_suction_cups",
+        "pump_service_check"
+      ],
+      "support": [
+        {
+          "id": "pressure_stays_above_seal_threshold",
+          "desc": "Failed attempts whose gripper pressure never crossed the 45 kPa absolute seal threshold",
+          "weight": "strong"
+        },
+        {
+          "id": "seal_failures_normal_vision",
+          "desc": "Grasps fail to seal while vision confidence stays normal, ruling out perception",
+          "weight": "moderate"
+        },
+        {
+          "id": "retries_accumulate",
+          "desc": "Retry counts climb on the affected picker while other work proceeds",
+          "weight": "weak"
+        }
+      ],
+      "refute": [
+        {
+          "id": "pressure_reaches_target",
+          "desc": "Pressure reaches the seal threshold during failed attempts, so the vacuum itself is fine",
+          "weight": "strong"
+        },
+        {
+          "id": "vision_confidence_low",
+          "desc": "Low vision confidence on the failed attempts points to perception or the object instead",
+          "weight": "moderate"
+        }
+      ]
+    }
+  ]
+}

@@ -73,6 +73,8 @@ Done: schema, in-memory store, all 8 library entries, 9 of 10 tools (`get_events
 
 Integration with the team's simulator (`../data_generation/`): `trace_agent/episode.py` loads an episode's eight JSONL streams into the agent's store (event ids = stream + sequence), builds incidents from `truth/faults.json` (eval side only) or from a detection alert, and a ninth library entry `vacuum_leak` covers the simulator's second MVP fault. `python -m evals.run_episode --episodes ../data_generation/examples/deadlock --model <id>` runs the full pipeline on real episodes; offline tests cover the adapter end to end. Live runs go through Bedrock: investigator `bedrock/us.anthropic.claude-sonnet-5-5`, judge `bedrock/us.openai.gpt-6.2-sol`, with AWS credentials and `AWS_REGION_NAME` set.
 
+Frontend (`../frontend/`): a Next.js report viewer fed by `python -m evals.export_frontend`, which runs the real pipeline (ScriptedLLM offline, or `--model` for live) and writes `frontend/data/reports.json`. Rerun the export and redeploy after live results land; the JSON format is the same either way.
+
 Next, in order:
 
 1. Run live on the example episodes: `python -m evals.run_episode --episodes ../data_generation/examples/deadlock ../data_generation/examples/vacuum_leak ../data_generation/examples/combined --model <id> --judge-model <id>`. Then the internal benchmark: `python -m evals.run_eval --model <id> --set train` vs `python -m evals.baseline --model <id> --set train`.

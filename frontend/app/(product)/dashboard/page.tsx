@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { dataset, modeName } from "@/lib/data";
+import { dataset, displayId, modeName } from "@/lib/data";
 
 export const metadata = { title: "Root cause dashboard · TRACE" };
 
@@ -30,7 +30,7 @@ export default function Dashboard() {
       <div className="page-heading">
         <div>
           <div className="eyebrow">
-            Root cause analysis <span>/</span> 03 {"·"} Understand
+            Root cause analysis <span>/</span> Dashboard
           </div>
           <h1>Root cause dashboard</h1>
           <p>See what is slowing the line down, and where to investigate next.</p>
@@ -43,8 +43,8 @@ export default function Dashboard() {
       <div className="metrics">
         {[
           ["Incidents investigated", String(runs.length), "Across the sample warehouse episodes"],
-          ["Top cause matches ground truth", `${correct}/${runs.length}`, "Scored against truth/faults.json"],
-          ["Verified event citations", String(citations), `${strips} claims stripped by the verifier`],
+          ["Verified event citations", String(citations), "Every cited log record re-checked by code"],
+          ["Claims stripped by the verifier", String(strips), "Claims whose cited events fail re-checking are removed before scoring"],
         ].map(([label, value, sub]) => (
           <section className="panel metric" key={label}>
             <div>{label}</div>
@@ -63,26 +63,28 @@ export default function Dashboard() {
         </div>
         <div className="cause-columns">
           <span>Likely cause</span>
-          <span>Incident frequency</span>
+          <span>Best evidence score</span>
           <span>Incidents</span>
-          <span>Top score</span>
+          <span>Score</span>
         </div>
-        {byCause.map((c, n) => (
-          <div className="cause-row" key={c.id}>
-            <span>
-              <span className="rank-number">{n + 1}</span>
-              {modeName(c.id)}
-            </span>
-            <span className="bar-track">
-              <span style={{ width: `${(c.count / maxCount) * 100}%` }} />
-            </span>
-            <span>{c.count}</span>
-            <b>{c.best.toFixed(1)}</b>
-          </div>
-        ))}
+        {[...byCause]
+          .sort((a, b) => b.best - a.best)
+          .map((c, n) => (
+            <div className="cause-row" key={c.id}>
+              <span>
+                <span className="rank-number">{n + 1}</span>
+                {modeName(c.id)}
+              </span>
+              <span className="bar-track">
+                <span style={{ width: `${Math.min(100, (c.best / 6) * 100)}%` }} />
+              </span>
+              <span>{c.count}</span>
+              <b>{c.best.toFixed(1)}</b>
+            </div>
+          ))}
         <div className="panel-foot">
-          Scores are deterministic evidence scores computed by code from verified evidence. The model never assigns
-          probabilities or confidence numbers.
+          The evidence score sums the weights of verified evidence (strong 3, moderate 2, weak 1); 4+ reads Strong,
+          2+ Moderate. It is computed by code, never by the model.
         </div>
       </section>
 
@@ -91,9 +93,7 @@ export default function Dashboard() {
           <h2>
             Incidents <span className="count">{runs.length}</span>
           </h2>
-          <span className="muted">
-            Investigator: <span className="mono">{dataset.investigator}</span>
-          </span>
+          <span className="muted">Sample warehouse episodes</span>
         </div>
         <div className="table-wrap">
           <table>
@@ -103,7 +103,7 @@ export default function Dashboard() {
                 <th>Affected entity</th>
                 <th>Duration</th>
                 <th>Likely cause</th>
-                <th>Confidence</th>
+                <th>Evidence strength</th>
                 <th></th>
               </tr>
             </thead>
@@ -113,7 +113,7 @@ export default function Dashboard() {
                 return (
                   <tr key={r.incident.incident_id}>
                     <td>
-                      <b>{r.incident.incident_id}</b>
+                      <b>{displayId(r.incident.incident_id)}</b>
                       <small>
                         {new Date(r.incident.window_start).toISOString().slice(11, 19)} UTC {"·"} episode{" "}
                         {r.episode}
@@ -139,6 +139,17 @@ export default function Dashboard() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section className="panel" style={{ marginTop: 23, padding: "18px 23px" }}>
+        <div className="eyebrow">About this demo and how it was validated</div>
+        <p className="muted" style={{ marginTop: 8 }}>
+          The incidents above come from simulated warehouse episodes with known injected faults, so the results can be
+          checked: the diagnosed top cause matched the injected fault in {correct} of {runs.length} incidents. These
+          sample runs use a scripted investigator ({dataset.investigator}) so the demo is free and deterministic;
+          every tool call, verification and score is the real pipeline. Point a model id at an upload on the Upload
+          Logs page to run a live LLM investigation instead.
+        </p>
       </section>
     </>
   );

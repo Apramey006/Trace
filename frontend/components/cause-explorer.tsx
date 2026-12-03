@@ -35,10 +35,12 @@ export function CauseExplorer({
   causes,
   events,
   lanes,
+  windowLabels,
 }: {
   causes: ExplorerCause[];
   events: MiniEvent[];
   lanes: string[];
+  windowLabels?: [string, string];
 }) {
   const [causeIdx, setCauseIdx] = useState(0);
   const [evIdx, setEvIdx] = useState(0);
@@ -142,6 +144,12 @@ export function CauseExplorer({
                 />
               )}
             </div>
+            {windowLabels && (
+              <div style={{ display: "flex", justifyContent: "space-between", paddingLeft: 84, fontSize: 9, color: "var(--muted)" }}>
+                <span>{windowLabels[0]}</span>
+                <span>{windowLabels[1]}</span>
+              </div>
+            )}
             {ev && ev.eventIds.length > 0 ? (
               <div className="rc-chips">
                 {ev.eventIds.slice(0, 8).map((id) => (
@@ -150,6 +158,7 @@ export function CauseExplorer({
                   </span>
                 ))}
                 {ev.eventIds.length > 8 && <span>+{ev.eventIds.length - 8} more</span>}
+                <span style={{ background: "transparent", border: 0, color: "var(--muted)" }}>cited raw log records</span>
               </div>
             ) : (
               <p className="muted">No cited events for this row.</p>

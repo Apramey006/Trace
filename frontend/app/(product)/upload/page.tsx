@@ -10,7 +10,7 @@ export default function UploadPage() {
       <div className="page-heading">
         <div>
           <div className="eyebrow">
-            Root cause analysis <span>/</span> 01 {"·"} Ingest
+            Root cause analysis <span>/</span> Ingest
           </div>
           <h1>Upload logs</h1>
           <p>Start with your logs. Find the story behind a stoppage.</p>

@@ -12,8 +12,9 @@ export default function LibraryPage() {
           </div>
           <h1>Failure-mode library</h1>
           <p>
-            The agent only ranks causes from this library, and every piece of evidence must match a declared signal.
-            New failure modes are YAML entries, not prompt edits.
+            The agent only ranks causes from this library, and every piece of evidence must match one of a mode&apos;s
+            declared signals (a signal is a specific, checkable pattern in the logs). New failure modes are added as
+            library entries, never as prompt edits.
           </p>
         </div>
         <span className="page-tag">

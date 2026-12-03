@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { dataset, fmtTime, getMode, getRun, modeName, signalWeight, TrajectoryRecord } from "@/lib/data";
+import { dataset, displayDetector, displayId, fmtTime, getMode, getRun, modeName, prettyId, signalWeight, TrajectoryRecord } from "@/lib/data";
 import { CauseExplorer, ExplorerCause, MiniEvent } from "@/components/cause-explorer";
 
 export const dynamicParams = false;
@@ -109,11 +109,11 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
       <div className="page-heading">
         <div>
           <div className="eyebrow">
-            Root cause analysis <span>/</span> 03 {"·"} Understand
+            Root cause analysis <span>/</span> Incident report
           </div>
           <h1>Root cause analysis</h1>
           <p>
-            {incident.incident_id} {"·"} {incident.symptom.replace(/_/g, " ")} {"·"} entity{" "}
+            {displayId(incident.incident_id)} {"·"} {incident.symptom.replace(/_/g, " ")} {"·"} entity{" "}
             {incident.primary_entity} {"·"} {fmtTime(incident.window_start)} {"→"}{" "}
             {fmtTime(incident.window_end)}
           </p>
@@ -127,8 +127,8 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
         {top && (
           <section className="panel rc-top">
             <div className="eyebrow">
-              Top root cause {"·"} {incident.incident_id}
-              {incident.detector_hits.length > 0 && ` · detector: ${incident.detector_hits.join(", ")}`}
+              Top root cause {"·"} {displayId(incident.incident_id)}
+              {incident.detector_hits.length > 0 && ` · opened by: ${displayDetector(incident.detector_hits)}`}
             </div>
             <div className="rc-top-row">
               <div>
@@ -141,18 +141,23 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
               </div>
             </div>
             <div className="rc-note">
-              {top.id === run.truth_cause
-                ? "Matches the episode's injected ground truth. "
-                : run.truth_cause
-                  ? `Ground truth for this episode: ${modeName(run.truth_cause)}. `
-                  : ""}
-              Score computed by code from verifier-checked evidence; the model never assigns probabilities.
+              The evidence score sums the weights of verified evidence (strong 3, moderate 2, weak 1; 4+ reads
+              Strong). It is computed by code, never by the model.
               {report.close_call && " Close call: the runner-up is within the review margin."}
+              {top.id === run.truth_cause && " Demo validation: this diagnosis matches the fault injected into the sample episode."}
             </div>
           </section>
         )}
 
-        <CauseExplorer causes={causes} events={events} lanes={lanes} />
+        <CauseExplorer
+          causes={causes}
+          events={events}
+          lanes={lanes}
+          windowLabels={[
+            new Date(incident.window_start).toISOString().slice(11, 19) + " UTC",
+            new Date(incident.window_end).toISOString().slice(11, 19) + " UTC",
+          ]}
+        />
 
         {report.findings.recommended_actions.length > 0 && (
           <section className="panel rc-nba">
@@ -168,10 +173,10 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
             {report.findings.recommended_actions.map((a) => (
               <div className="rc-out" key={a.playbook_id}>
                 <div className="rc-out-head">
+                  <span>Prescription {"·"} {prettyId(a.playbook_id)}</span>
                   <span>
-                    Prescription {"·"} <span className="mono">{a.playbook_id}</span>
+                    library playbook <span className="mono">{a.playbook_id}</span>
                   </span>
-                  <span>library playbook</span>
                 </div>
                 <pre className="rc-text">{a.why}</pre>
               </div>
@@ -184,7 +189,9 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
             <div>
               <h2>Verification</h2>
               <p className="muted">
-                Deterministic code re-checks every cited event ID and signal against the raw streams before scoring.
+                Deterministic code re-checks every cited event ID and signal against the raw streams; claims whose
+                cited events fail re-checking are stripped before scoring, so the ranking rests only on checkable
+                evidence.
               </p>
             </div>
             <span className="badge">{report.verifier_log.length === 0 ? "0 claims stripped" : `${report.verifier_log.length} stripped`}</span>

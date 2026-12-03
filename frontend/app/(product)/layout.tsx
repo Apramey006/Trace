@@ -7,9 +7,9 @@ export default function ProductLayout({ children }: { children: React.ReactNode 
     <div className="app">
       <div className="main-shell">
         <header className="topbar">
-          <Link className="brand" href="/upload">
+          <Link className="brand" href="/dashboard">
             <BrandMark />
-            <span>Trace</span>
+            <span>TRACE</span>
           </Link>
           <div className="topbar-right">
             <Link className="text-button" href="/">

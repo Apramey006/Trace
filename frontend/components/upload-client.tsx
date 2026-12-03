@@ -68,7 +68,7 @@ export function UploadClient({ knownIds, modeNames }: { knownIds: string[]; mode
     }
     if (!hasTruth && !model) {
       throw new Error(
-        "Uploads without a truth/faults.json need a live model id, since the scripted demo investigator only knows the sample faults."
+        "This demo needs either the episode's faults.json (so the free demo investigator knows what to verify) or an AI model id for a live investigation. Add one of the two and retry."
       );
     }
     const qs = model ? `?model=${encodeURIComponent(model)}` : "";
@@ -87,8 +87,9 @@ export function UploadClient({ knownIds, modeNames }: { knownIds: string[]; mode
           <span className="badge">JSONL</span>
         </div>
         <p className="muted">
-          Add stream exports from one or more source systems. Include faults.json to score against ground truth, or a
-          model id to investigate blind.
+          Add JSONL stream exports from one or more source systems. On this demo, include the episode&apos;s
+          faults.json so the result can be checked against the known injected fault, or enter an AI model below to run
+          a live investigation with no answer key.
         </p>
         <div
           className="dropzone"
@@ -107,7 +108,7 @@ export function UploadClient({ knownIds, modeNames }: { knownIds: string[]; mode
           <h3>Drop log files here</h3>
           <p>JSONL streams from your warehouse systems</p>
           <button onClick={() => inputRef.current?.click()}>Browse Files</button>
-          <small>Files go to your local TRACE backend only.</small>
+          <small>Files are sent to the TRACE analysis backend at {API.replace(/^https?:\/\//, "")} and are only used for this investigation.</small>
           <input
             ref={inputRef}
             type="file"
@@ -152,7 +153,7 @@ export function UploadClient({ knownIds, modeNames }: { knownIds: string[]; mode
         <input
           value={model}
           onChange={(e) => setModel(e.target.value)}
-          placeholder="LiteLLM model id (optional, e.g. bedrock/us.anthropic.claude-sonnet-5-5)"
+          placeholder="AI model for the investigation (optional; demo investigator covers the sample faults)"
           className="mono"
           style={{ flex: 1, minWidth: 0, border: "1px solid var(--border)", borderRadius: 4, padding: "9px 12px", fontSize: 10, background: "var(--surface)" }}
         />

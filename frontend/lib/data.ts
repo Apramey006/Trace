@@ -114,6 +114,23 @@ export function signalWeight(modeId: string, signalId: string): string | undefin
   return [...(m?.support ?? []), ...(m?.refute ?? [])].find((s) => s.id === signalId)?.weight;
 }
 
+/* Neutral display id: the raw incident ids name the injected fault, which would
+   leak the diagnosis to the reader before the investigation. */
+export function displayId(incidentId: string): string {
+  const idx = dataset.runs.findIndex((r) => r.incident.incident_id === incidentId);
+  return idx >= 0 ? `INC-${String(idx + 1).padStart(3, "0")}` : incidentId;
+}
+
+export function displayDetector(hits: string[]): string {
+  const shown = hits.map((h) => (h.startsWith("truth_") ? "stoppage detector (demo)" : h.replace(/_/g, " ")));
+  return [...new Set(shown)].join(", ");
+}
+
+export function prettyId(id: string): string {
+  const s = id.replace(/_/g, " ");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 export function fmtTime(iso: string): string {
   return new Date(iso).toISOString().replace("T", " ").replace(/\.\d+Z$/, " UTC").replace("Z", " UTC");
 }

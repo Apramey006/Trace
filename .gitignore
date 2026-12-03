@@ -7,3 +7,5 @@ runs/
 agent/runs_uploads/
 .vercel
 .env*
+batch_004/
+.downloads/

@@ -80,7 +80,7 @@ Backend (`trace_agent/api.py`, extra `[api]`): FastAPI service started with `uvi
 Next, in order:
 
 1. Run live on the example episodes: `python -m evals.run_episode --episodes ../data_generation/examples/deadlock ../data_generation/examples/vacuum_leak ../data_generation/examples/combined --model <id> --judge-model <id>`. Then the internal benchmark: `python -m evals.run_eval --model <id> --set train` vs `python -m evals.baseline --model <id> --set train`.
-2. Done: `incident_from_alert` maps the real `trace_anomaly_detection` alert schema (evidence_window, entity_ids, implicated_robots, top_features; rule_hits is always empty in all-IF). Remaining: generate `batch_004` locally (`data_generation/BATCH_004.md`) and run the 107 validation alerts end to end, including false alarms where the agent should conclude no fault.
+2. Done: `incident_from_alert` maps the real `trace_anomaly_detection` alert schema, and `evals/run_alerts.py` ran all 107 validation alerts against `batch_004` (local, gitignored; tar shared on Drive). Offline result with the scripted investigator: 80/80 true-fault alerts correct, 0 verifier strips, 0 failures; the 27 false alarms need the live model to conclude no fault, so rerun with `--model` once Bedrock clears.
 3. Confirm the eight draft Pydantic contracts and `LabeledIncident` with the team (the data_generation README asks for this too); raise the likelihood-vs-scorer conflict noted in DECISIONS.md.
 4. Extend `evals/metrics.py`: citation precision, correct abstention, tokens and latency.
 5. `ask_camera` behind a vision model; judge-weight calibration; wire output into the report screen.

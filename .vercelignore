@@ -1,9 +1,10 @@
-frontend
 .venv
 node_modules
+frontend/.next
+frontend/out
 agent/runs
 agent/runs_uploads
-agent/tests
 data_generation/batches
-data_generation/.git
+batch_004
+.downloads
 *.png

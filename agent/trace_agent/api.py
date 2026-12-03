@@ -47,11 +47,22 @@ UPLOAD_DIR = Path(os.environ.get("TRACE_UPLOAD_DIR", str(Path(__file__).resolve(
 InvestigatorFactory = Callable[[Incident, str | None, str | None], LLM]
 
 
+def _check_model(model: str) -> str:
+    # TRACE_ALLOWED_MODELS caps which model ids a public deployment will pay to run.
+    allowed = {m.strip() for m in os.environ.get("TRACE_ALLOWED_MODELS", "").split(",") if m.strip()}
+    if allowed and model not in allowed:
+        raise HTTPException(
+            status_code=400,
+            detail=f"model not allowed on this server; allowed: {sorted(allowed)}",
+        )
+    return model
+
+
 def _default_factory(incident: Incident, model: str | None, cause_id: str | None) -> LLM:
     if model:
         from .llm import LiteLLMClient
 
-        return LiteLLMClient(model)
+        return LiteLLMClient(_check_model(model))
     if cause_id in SCRIPTS:
         return SCRIPTS[cause_id](incident)
     raise HTTPException(
@@ -92,7 +103,7 @@ def create_app(investigator_factory: InvestigatorFactory = _default_factory) -> 
             return None
         from .llm import LiteLLMClient
 
-        return LiteLLMClient(judge_model)
+        return LiteLLMClient(_check_model(judge_model))
 
     def _run(incident: Incident, store, investigator: LLM, judge: LLM | None,
              episode_name: str, truth_cause: str | None) -> dict[str, Any]:

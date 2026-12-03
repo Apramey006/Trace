@@ -108,3 +108,10 @@ def test_alert_with_injected_investigator():
     assert run["truth_cause"] is None
     assert run["report"]["ranking"][0]["id"] == "vacuum_leak"
     assert run["incident"]["detector_hits"] == ["seal_failure_rate"]
+
+
+def test_model_allowlist_blocks_unlisted_model(client, monkeypatch):
+    monkeypatch.setenv("TRACE_ALLOWED_MODELS", "openai/gpt-5-mini")
+    res = client.post("/investigate", json={"episode": "deadlock", "model": "openai/gpt-5-pro"})
+    assert res.status_code == 400
+    assert "not allowed" in res.json()["detail"]

@@ -98,6 +98,16 @@ def create_app(investigator_factory: InvestigatorFactory = _default_factory) -> 
         CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"]
     )
 
+    @app.exception_handler(Exception)
+    async def _unhandled_error(request, exc):  # noqa: ANN001
+        from fastapi.responses import JSONResponse
+
+        return JSONResponse(
+            status_code=500,
+            content={"detail": f"investigation failed: {type(exc).__name__}: {exc}"},
+            headers={"Access-Control-Allow-Origin": "*"},
+        )
+
     def _judge(judge_model: str | None) -> LLM | None:
         if not judge_model:
             return None

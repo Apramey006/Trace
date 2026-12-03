@@ -145,10 +145,11 @@ export default function Dashboard() {
         <div className="eyebrow">About this demo and how it was validated</div>
         <p className="muted" style={{ marginTop: 8 }}>
           The incidents above come from simulated warehouse episodes with known injected faults, so the results can be
-          checked: the diagnosed top cause matched the injected fault in {correct} of {runs.length} incidents. These
-          sample runs use a scripted investigator ({dataset.investigator}) so the demo is free and deterministic;
-          every tool call, verification and score is the real pipeline. Point a model id at an upload on the Upload
-          Logs page to run a live LLM investigation instead.
+          checked: the diagnosed top cause matched the injected fault in {correct} of {runs.length} incidents.
+          {dataset.investigator === "scripted-demo"
+            ? " These sample runs use a scripted investigator so the demo is free and deterministic; every tool call, verification and score is the real pipeline."
+            : ` These sample reports are real recorded investigations by a live AI model (${dataset.investigator}); every tool call, verification and score comes from the actual pipeline run.`}{" "}
+          Run your own investigation on the Upload Logs page.
         </p>
       </section>
     </>

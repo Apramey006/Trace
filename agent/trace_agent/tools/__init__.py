@@ -78,14 +78,20 @@ TOOLS: dict[str, tuple[ToolFn, dict[str, Any]]] = {
         get_wait_graph,
         {
             "name": "get_wait_graph",
-            "description": "Which AGVs are waiting on which at a time, any cycles (deadlock), and the longest wait chain.",
+            "description": (
+                "AGV wait graph. Default: scans the whole time range and reports every wait cycle "
+                "(deadlock) that formed at any point, with first/last seen times, plus the longest "
+                "wait chain. A cycle can form and resolve inside the window, so prefer the scan over "
+                "snapshots. Pass 'at' for a single-instant snapshot instead."
+            ),
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "at": {"type": "string", "description": "ISO timestamp"},
-                    "lookback_s": {"type": "number", "default": 300, "description": "how far back to look for the latest state per AGV"},
+                    "start": {"type": "string", "description": "ISO timestamp; defaults to incident window start"},
+                    "end": {"type": "string", "description": "ISO timestamp; defaults to incident window end"},
+                    "at": {"type": "string", "description": "ISO timestamp for a snapshot of who waits on whom at that instant"},
+                    "lookback_s": {"type": "number", "default": 300, "description": "snapshot mode: how far back to look for the latest state per AGV"},
                 },
-                "required": ["at"],
             },
         },
     ),

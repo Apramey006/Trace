@@ -56,6 +56,22 @@ def test_wait_graph_finds_the_real_deadlock_cycle():
     assert res.ok and any(set(c) == set(fault["targets"]) for c in res.data["cycles"])
 
 
+def test_wait_graph_scan_finds_cycle_that_resolves_inside_window():
+    ctx, incident, truth = _ctx("deadlock")
+    fault = json.loads((EXAMPLES / "deadlock" / "truth" / "faults.json").read_text())[0]
+    # The window-scan default must find the cycle with no timestamp argument at all,
+    # the call an investigator that does not know when the cycle formed would make.
+    res = run_tool("get_wait_graph", ctx, {})
+    assert res.ok
+    match = [c for c in res.data["cycles"] if set(c["agvs"]) == set(fault["targets"])]
+    assert match, res.data
+    assert match[0]["first_seen"] <= match[0]["last_seen"]
+    assert set(match[0]["event_ids"]) <= set(res.event_ids)
+    # A snapshot at the window end misses it: the fleet recovered before then.
+    snap = run_tool("get_wait_graph", ctx, {"at": incident.window_end.isoformat()})
+    assert snap.ok and snap.data["cycles"] == []
+
+
 def test_vacuum_leak_canned_tests_on_real_episodes():
     ctx, _, truth = _ctx("vacuum_leak")
     assert truth.cause_id == "vacuum_leak"

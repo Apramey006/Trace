@@ -124,20 +124,17 @@ def get_pick_attempts(
     )
 
 
-def get_wait_graph(ctx: ToolContext, at: str, lookback_s: float = 300) -> ToolResult:
-    t = datetime.fromisoformat(at)
-    states = ctx.store.query_events(start=t - timedelta(seconds=lookback_s), end=t, event_types=["agv_state"], limit=MAX_EVENTS)
-    latest: dict[str, Event] = {}
-    for e in states:
-        latest[e.entity_id] = e  # events are time-ordered
-    edges = {
+def _wait_edges(latest: dict[str, Event]) -> dict[str, str]:
+    return {
         agv: e.payload.get("waiting_on")
         for agv, e in latest.items()
         if e.payload.get("state") == "waiting" and e.payload.get("waiting_on")
     }
 
+
+def _find_cycles(edges: dict[str, str]) -> list[list[str]]:
     cycles: list[list[str]] = []
-    seen: set[str] = set()
+    seen: set[frozenset[str]] = set()
     for startnode in edges:
         path, node = [], startnode
         while node in edges and node not in path:
@@ -149,22 +146,86 @@ def get_wait_graph(ctx: ToolContext, at: str, lookback_s: float = 300) -> ToolRe
             if key not in seen:
                 seen.add(key)
                 cycles.append(cycle)
+    return cycles
 
-    def chain_len(n: str) -> int:
-        visited, k = set(), 0
-        while n in edges and n not in visited:
-            visited.add(n)
-            n, k = edges[n], k + 1
-        return k
 
+def _chain_len(edges: dict[str, str], n: str) -> int:
+    visited, k = set(), 0
+    while n in edges and n not in visited:
+        visited.add(n)
+        n, k = edges[n], k + 1
+    return k
+
+
+def get_wait_graph(
+    ctx: ToolContext,
+    at: str | None = None,
+    start: str | None = None,
+    end: str | None = None,
+    lookback_s: float = 300,
+) -> ToolResult:
+    if at:
+        return _wait_graph_snapshot(ctx, at, lookback_s)
+
+    # Scan mode (default): replay agv_state over the range so a cycle that forms
+    # and resolves inside the window is still found.
+    lo = _ts(start, ctx.incident.window_start)
+    hi = _ts(end, ctx.incident.window_end)
+    states = ctx.store.query_events(start=lo, end=hi, event_types=["agv_state"], limit=10_000)
+    latest: dict[str, Event] = {}
+    found: dict[frozenset[str], dict] = {}
+    max_chain, max_chain_at = 0, None
+    waiting_ids: list[str] = []
+    for e in states:
+        latest[e.entity_id] = e  # events are time-ordered
+        edges = _wait_edges(latest)
+        if e.entity_id in edges:
+            waiting_ids.append(e.event_id)
+        for cycle in _find_cycles(edges):
+            key = frozenset(cycle)
+            if key not in found:
+                found[key] = {
+                    "agvs": sorted(cycle),
+                    "first_seen": e.ts.isoformat(),
+                    "last_seen": e.ts.isoformat(),
+                    "event_ids": [latest[a].event_id for a in cycle],
+                }
+            else:
+                found[key]["last_seen"] = e.ts.isoformat()
+        longest = max((_chain_len(edges, a) for a in edges), default=0)
+        if longest > max_chain:
+            max_chain, max_chain_at = longest, e.ts.isoformat()
+
+    cycles = sorted(found.values(), key=lambda c: c["first_seen"])
+    cycle_ids = [eid for c in cycles for eid in c["event_ids"]]
+    return ToolResult(
+        tool="get_wait_graph",
+        data={
+            "start": lo.isoformat(),
+            "end": hi.isoformat(),
+            "events_scanned": len(states),
+            "cycles": cycles,
+            "longest_chain": {"length": max_chain, "at": max_chain_at},
+        },
+        event_ids=cycle_ids if cycle_ids else waiting_ids[-20:],
+    )
+
+
+def _wait_graph_snapshot(ctx: ToolContext, at: str, lookback_s: float) -> ToolResult:
+    t = datetime.fromisoformat(at)
+    states = ctx.store.query_events(start=t - timedelta(seconds=lookback_s), end=t, event_types=["agv_state"], limit=MAX_EVENTS)
+    latest: dict[str, Event] = {}
+    for e in states:
+        latest[e.entity_id] = e  # events are time-ordered
+    edges = _wait_edges(latest)
     used = [latest[a].event_id for a in edges]
     return ToolResult(
         tool="get_wait_graph",
         data={
             "at": t.isoformat(),
             "edges": [{"agv": a, "waiting_on": b, "event_id": latest[a].event_id} for a, b in edges.items()],
-            "cycles": cycles,
-            "longest_chain": max((chain_len(a) for a in edges), default=0),
+            "cycles": _find_cycles(edges),
+            "longest_chain": max((_chain_len(edges, a) for a in edges), default=0),
         },
         event_ids=used,
     )

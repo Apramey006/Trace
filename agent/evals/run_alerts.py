@@ -59,6 +59,7 @@ def main() -> None:
     stores: dict[str, object] = {}
     bases: dict[str, object] = {}
     n = correct = strips = skipped_false = failed = 0
+    fa_n = fa_correct = 0
     for alert in alerts:
         ep = alert["episode_id"]
         ep_dir = batch / "data" / ep
@@ -90,15 +91,27 @@ def main() -> None:
             print(f"{alert['alert_id']}: failed ({exc})")
             continue
         top = report.ranking[0].id if report.ranking else None
-        n += 1
-        correct += top == truth
+        top_score = report.ranking[0].score if report.ranking else None
         strips += len(report.verifier_log)
-        print(f"{alert['alert_id']}: truth={truth} top={top} "
-              f"{'OK' if top == truth else 'MISS'} strips={len(report.verifier_log)}")
+        if truth is None:
+            # A false alarm is handled correctly when the agent abstains: no cause
+            # reaches Moderate strength, or it concludes a detector false positive.
+            ok = top is None or top.startswith("novel_") or (top_score is not None and top_score < 2)
+            fa_n += 1
+            fa_correct += ok
+            print(f"{alert['alert_id']}: false alarm, top={top} ({top_score}) "
+                  f"{'OK abstained' if ok else 'MISS claimed a fault'} strips={len(report.verifier_log)}")
+        else:
+            n += 1
+            correct += top == truth
+            print(f"{alert['alert_id']}: truth={truth} top={top} "
+                  f"{'OK' if top == truth else 'MISS'} strips={len(report.verifier_log)}")
 
     print(json.dumps({
-        "alerts": len(alerts), "investigated": n, "top1_correct": correct,
+        "alerts": len(alerts), "true_alerts_investigated": n, "top1_correct": correct,
         "top1_rate": round(correct / n, 3) if n else None,
+        "false_alarms_investigated": fa_n, "correct_abstentions": fa_correct,
+        "abstention_rate": round(fa_correct / fa_n, 3) if fa_n else None,
         "verifier_strips": strips, "false_alarms_skipped_no_model": skipped_false,
         "failed": failed,
     }, indent=2))

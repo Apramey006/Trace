@@ -22,7 +22,7 @@ support:
     weight: moderate
 refute:
   - id: no_wait_cycle
-    desc: No cycle in the wait graph at the stop time
+    desc: No cycle in the wait graph at any point in the window
     test: get_wait_graph
     weight: strong
   - id: single_agv_fault

@@ -9,7 +9,7 @@ import os
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "agent"))
 os.environ.setdefault("TRACE_UPLOAD_DIR", "/tmp/trace_uploads")
 os.environ.setdefault("TRACE_EXAMPLES_DIR", str(ROOT / "data_generation" / "examples"))

@@ -58,6 +58,7 @@ export function UploadClient({ knownIds, modeNames }: { knownIds: string[]; mode
     const form = new FormData();
     let hasTruth = false;
     for (const f of files) {
+      if (f.size === 0) continue; // empty streams add nothing and can break hosted multipart relays
       if (f.name === "faults.json") {
         form.append("truth", f);
         hasTruth = true;

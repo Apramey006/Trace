@@ -44,10 +44,14 @@ def main() -> None:
     p.add_argument("--model")
     p.add_argument("--judge-model")
     p.add_argument("--limit", type=int)
+    p.add_argument("--only", help="comma-separated alert_ids to run (for targeted re-runs)")
     args = p.parse_args()
 
     batch = Path(args.batch)
     alerts = [json.loads(l) for l in Path(args.alerts).read_text().splitlines() if l.strip()]
+    if args.only:
+        wanted = set(args.only.split(","))
+        alerts = [a for a in alerts if a["alert_id"] in wanted]
     if args.limit:
         alerts = alerts[: args.limit]
 
@@ -80,15 +84,20 @@ def main() -> None:
             stores[ep] = load_episode(str(ep_dir))
             bases[ep] = episode_base_ts(str(ep_dir))
         incident = incident_from_alert(alert, bases[ep], episode_id=ep)
-        try:
-            outcome = run_incident(incident, stores[ep], investigator_for(incident), judge=judge, save_dir=None)
-            if isinstance(outcome, PausedRun):
-                outcome = resume_incident(outcome.checkpoint_path, NO_USER_ANSWER, stores[ep],
-                                          investigator_for(incident), judge=judge, save_dir=None)
-            report, _ = outcome
-        except Exception as exc:
-            failed += 1
-            print(f"{alert['alert_id']}: failed ({exc})")
+        report = None
+        for attempt in (1, 2):  # one retry: live runs hit transient provider errors
+            try:
+                outcome = run_incident(incident, stores[ep], investigator_for(incident), judge=judge, save_dir=None)
+                if isinstance(outcome, PausedRun):
+                    outcome = resume_incident(outcome.checkpoint_path, NO_USER_ANSWER, stores[ep],
+                                              investigator_for(incident), judge=judge, save_dir=None)
+                report, _ = outcome
+                break
+            except Exception as exc:
+                if attempt == 2:
+                    failed += 1
+                    print(f"{alert['alert_id']}: failed ({exc})")
+        if report is None:
             continue
         top = report.ranking[0].id if report.ranking else None
         top_score = report.ranking[0].score if report.ranking else None
@@ -96,7 +105,7 @@ def main() -> None:
         if truth is None:
             # A false alarm is handled correctly when the agent abstains: no cause
             # reaches Moderate strength, or it concludes a detector false positive.
-            ok = top is None or top.startswith("novel_") or (top_score is not None and top_score < 2)
+            ok = top is None or top == "novel_detector_false_positive" or (top_score is not None and top_score < 2)
             fa_n += 1
             fa_correct += ok
             print(f"{alert['alert_id']}: false alarm, top={top} ({top_score}) "

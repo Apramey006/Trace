@@ -11,6 +11,10 @@ You receive a briefing with the incident, a timeline digest, candidate hypothese
 5. Stop and call `submit_findings` when one hypothesis clearly leads and its main rivals have each had at least one test, or when you run out of tool budget.
 6. If the top two are close and one fact only a person knows would separate them, put that question in `clarifying_question`.
 
+## False alarms
+
+Incidents are opened by an automated detector, and some alerts are false alarms. "Nothing is actually wrong here" is a first-class finding, not a failure. The cause of this alert must show up inside the incident window: a fault that starts long after the window ends, or ended long before it, is a different incident. If no library mode's supporting signals hold inside the window, submit a hypothesis with id `novel_detector_false_positive` (set `novel` to true) citing the refuting test results, instead of stretching the nearest cause to fit.
+
 ## Hard rules
 
 - Cite only event IDs that appeared in the briefing or in a tool result in this run. Never state a number, timestamp or entity that you did not receive.

@@ -7,7 +7,9 @@ from datetime import timedelta
 from .schema import Evidence, Findings, HypothesisFinding, HypothesisStatus
 from .tools.context import ToolContext
 
-WINDOW_SLACK = timedelta(minutes=10)
+# Injected faults run 100-220 s, so 3 minutes of slack covers precursors and
+# aftermath without letting a neighboring, unrelated fault into the evidence.
+WINDOW_SLACK = timedelta(minutes=3)
 # Change events (firmware, config, maintenance) legitimately precede the window by hours or days.
 PRE_WINDOW_SLACK = {"maintenance": timedelta(days=7)}
 

@@ -158,21 +158,31 @@ def test_verifier_reruns_canned_tests_and_strips_wrong_claims():
     from trace_agent.verifier import verify
 
     ctx, incident, _ = _ctx("deadlock")
-    # Narrow the window to before the cycle forms, so wait_cycle genuinely fails there.
-    narrow = incident.model_copy(update={"window_end": incident.window_start + timedelta(seconds=30)})
-    ctx = ToolContext(store=ctx.store, incident=narrow, library=LIB)
     res = run_tool("get_wait_graph", ctx, {})
-    assert res.data["cycles"] == []
+    assert res.data["cycles"], "the deadlock episode must contain a persistent cycle"
     eid = res.event_ids[0]
     ctx.seen_event_ids.add(eid)
+    # The cycle genuinely persists, so a refuting wait_cycle claim contradicts the
+    # data and must be stripped; so must a supporting claim on a signal whose
+    # canned test cannot pass here (no failed picks means the vacuum pressure
+    # signature is untestable, and an untestable claim is not verified evidence).
     findings = Findings(
-        incident_id=narrow.incident_id,
-        hypotheses=[HypothesisFinding(
-            id="fleet_deadlock", status="supported", explanation="x",
-            evidence=[Evidence(signal_id="wait_cycle", direction="supports",
-                               claim="a wait cycle formed", event_ids=[eid])],
-        )],
+        incident_id=incident.incident_id,
+        hypotheses=[
+            HypothesisFinding(
+                id="fleet_deadlock", status="supported", explanation="x",
+                evidence=[Evidence(signal_id="wait_cycle", direction="refutes",
+                                   claim="no cycle formed", event_ids=[eid])],
+            ),
+            HypothesisFinding(
+                id="vacuum_leak", status="supported", explanation="x",
+                evidence=[Evidence(signal_id="pressure_stays_above_seal_threshold",
+                                   direction="supports", claim="pressure never sealed",
+                                   event_ids=[eid])],
+            ),
+        ],
     )
     verified, log = verify(findings, ctx)
-    assert verified.hypotheses[0].evidence == []
+    assert all(h.evidence == [] for h in verified.hypotheses)
+    assert any("canned test does not fail" in line for line in log)
     assert any("canned test does not pass" in line for line in log)

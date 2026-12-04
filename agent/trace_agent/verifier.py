@@ -5,12 +5,13 @@ from __future__ import annotations
 from datetime import timedelta
 
 from .schema import Evidence, Findings, HypothesisFinding, HypothesisStatus
-from .tools.analysis import CANNED_TESTS
+from .tools.analysis import CANNED_TESTS, EVIDENCE_SLACK
 from .tools.context import ToolContext
 
 # Injected faults run 100-220 s, so 3 minutes of slack covers precursors and
 # aftermath without letting a neighboring, unrelated fault into the evidence.
-WINDOW_SLACK = timedelta(minutes=3)
+# The same slack bounds the canned tests' re-check range (EVIDENCE_SLACK).
+WINDOW_SLACK = EVIDENCE_SLACK
 # Change events (firmware, config, maintenance) legitimately precede the window by hours or days.
 PRE_WINDOW_SLACK = {"maintenance": timedelta(days=7)}
 

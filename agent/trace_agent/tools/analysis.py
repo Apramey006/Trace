@@ -29,6 +29,11 @@ METRICS: dict[str, tuple[list[str], str]] = {
 BASELINE_DAYS = 3
 CHANGE_TYPES = ["firmware_update", "config_change", "map_update", "maintenance", "hardware_swap"]
 
+# Canned tests re-check claims over the same range the verifier accepts cited
+# events from (the incident window plus slack), so a claim near the window edge
+# is judged against the same data that backs it.
+EVIDENCE_SLACK = timedelta(minutes=3)
+
 
 def _series(
     ctx: ToolContext, metric: str, entity: str | None, start: datetime, end: datetime
@@ -215,10 +220,10 @@ def _stale_reservation(ctx: ToolContext) -> tuple[str, str, list[str]]:
     inc = ctx.incident
     waits = [
         e
-        for e in ctx.store.query_events(start=inc.window_start, end=inc.window_end, event_types=["agv_state"], limit=MAX_EVENTS)
+        for e in ctx.store.query_events(start=inc.window_start - EVIDENCE_SLACK, end=inc.window_end + EVIDENCE_SLACK, event_types=["agv_state"], limit=MAX_EVENTS)
         if e.payload.get("state") == "waiting"
     ]
-    drops = ctx.store.query_events(start=inc.window_start, end=inc.window_end, event_types=["disconnected"], limit=MAX_EVENTS)
+    drops = ctx.store.query_events(start=inc.window_start - EVIDENCE_SLACK, end=inc.window_end + EVIDENCE_SLACK, event_types=["disconnected"], limit=MAX_EVENTS)
     for w in waits:
         for d in drops:
             if d.entity_id == w.entity_id and d.ts <= w.ts:
@@ -228,7 +233,7 @@ def _stale_reservation(ctx: ToolContext) -> tuple[str, str, list[str]]:
 
 def _same_pose_repeat(ctx: ToolContext) -> tuple[str, str, list[str]]:
     inc = ctx.incident
-    attempts = ctx.store.query_events(start=inc.window_start, end=inc.window_end, event_types=["pick_attempt"], limit=MAX_EVENTS)
+    attempts = ctx.store.query_events(start=inc.window_start - EVIDENCE_SLACK, end=inc.window_end + EVIDENCE_SLACK, event_types=["pick_attempt"], limit=MAX_EVENTS)
     if not attempts:
         return "untestable", "no pick attempts in the window", []
     if not any(e.payload.get("pose_hash") for e in attempts):
@@ -254,7 +259,7 @@ def _same_pose_repeat(ctx: ToolContext) -> tuple[str, str, list[str]]:
 
 def _sku_concentration(ctx: ToolContext) -> tuple[str, str, list[str]]:
     inc = ctx.incident
-    attempts = ctx.store.query_events(start=inc.window_start, end=inc.window_end, event_types=["pick_attempt"], limit=MAX_EVENTS)
+    attempts = ctx.store.query_events(start=inc.window_start - EVIDENCE_SLACK, end=inc.window_end + EVIDENCE_SLACK, event_types=["pick_attempt"], limit=MAX_EVENTS)
     fails = [e for e in attempts if e.payload.get("outcome") != "success"]
     if not attempts:
         return "untestable", "no pick attempts in the window", []
@@ -290,11 +295,11 @@ def _pressure_stays_above_seal_threshold(ctx: ToolContext) -> tuple[str, str, li
 
     inc = ctx.incident
     fails = [
-        e for e in ctx.store.query_events(start=inc.window_start, end=inc.window_end,
+        e for e in ctx.store.query_events(start=inc.window_start - EVIDENCE_SLACK, end=inc.window_end + EVIDENCE_SLACK,
                                           event_types=["pick_attempt"], limit=MAX_EVENTS)
         if e.payload.get("outcome") != "success"
     ]
-    samples = ctx.store.query_events(start=inc.window_start, end=inc.window_end,
+    samples = ctx.store.query_events(start=inc.window_start - EVIDENCE_SLACK, end=inc.window_end + EVIDENCE_SLACK,
                                      event_types=["gripper_sample"], limit=1000)
     by_attempt: dict[str, list[Event]] = {}
     for s in samples:
@@ -332,7 +337,7 @@ def _seal_failures_normal_vision(ctx: ToolContext) -> tuple[str, str, list[str]]
     """Leak, not perception: grasps fail while vision confidence stays normal."""
     inc = ctx.incident
     fails = [
-        e for e in ctx.store.query_events(start=inc.window_start, end=inc.window_end,
+        e for e in ctx.store.query_events(start=inc.window_start - EVIDENCE_SLACK, end=inc.window_end + EVIDENCE_SLACK,
                                           event_types=["pick_attempt"], limit=MAX_EVENTS)
         if e.payload.get("outcome") != "success"
     ]
@@ -356,7 +361,9 @@ def _wait_cycle(ctx: ToolContext) -> tuple[str, str, list[str]]:
     """Deadlock signature: a cycle in the AGV wait graph that persists."""
     from .core import get_wait_graph
 
-    res = get_wait_graph(ctx)
+    inc = ctx.incident
+    res = get_wait_graph(ctx, start=(inc.window_start - EVIDENCE_SLACK).isoformat(),
+                         end=(inc.window_end + EVIDENCE_SLACK).isoformat())
     if res.data["events_scanned"] == 0:
         return "untestable", "no agv_state events in the window", []
     cycles = res.data["cycles"]
@@ -378,7 +385,7 @@ def _wait_cycle(ctx: ToolContext) -> tuple[str, str, list[str]]:
 
 def _network_drop_events(ctx: ToolContext) -> tuple[list[Event], int]:
     inc = ctx.incident
-    events = ctx.store.query_events(start=inc.window_start, end=inc.window_end,
+    events = ctx.store.query_events(start=inc.window_start - EVIDENCE_SLACK, end=inc.window_end + EVIDENCE_SLACK,
                                     sources=["network"], limit=2000)
     drops = [
         e for e in events
@@ -412,7 +419,7 @@ def _location_bound_recurrence(ctx: ToolContext) -> tuple[str, str, list[str]]:
 
 def _safety_stop_obstacle(ctx: ToolContext) -> tuple[str, str, list[str]]:
     inc = ctx.incident
-    stops = ctx.store.query_events(start=inc.window_start, end=inc.window_end,
+    stops = ctx.store.query_events(start=inc.window_start - EVIDENCE_SLACK, end=inc.window_end + EVIDENCE_SLACK,
                                    event_types=["safety_stop"], limit=MAX_EVENTS)
     obstacle = [e for e in stops if "obstacle" in str(e.payload.get("reason", ""))]
     if obstacle:

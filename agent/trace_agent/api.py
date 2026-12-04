@@ -93,7 +93,11 @@ class AlertRequest(BaseModel):
 
 
 def create_app(investigator_factory: InvestigatorFactory = _default_factory) -> FastAPI:
-    app = FastAPI(title="TRACE RCA backend")
+    # Native telemetry off: when opentelemetry-api happens to be installed (litellm
+    # pulls it in), FastAPI's telemetry layer can hit version-mismatched signatures
+    # and 500 every request. We do not use OTel here.
+    app = FastAPI(title="TRACE RCA backend",
+                  telemetry={"tracing": False, "metrics": False, "logs": False, "operation_spans": False})
     app.add_middleware(
         CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"]
     )

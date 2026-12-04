@@ -1,5 +1,5 @@
-pydantic>=2.6
-pyyaml>=6.0
-fastapi>=0.110
-python-multipart>=0.0.9
-litellm
+pydantic==2.14.4
+pyyaml==6.0.4
+fastapi==0.165.0
+python-multipart==0.0.34
+litellm==1.111.1

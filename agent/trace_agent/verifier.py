@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import timedelta
 
 from .schema import Evidence, Findings, HypothesisFinding, HypothesisStatus
+from .tools.analysis import CANNED_TESTS
 from .tools.context import ToolContext
 
 # Injected faults run 100-220 s, so 3 minutes of slack covers precursors and
@@ -40,6 +41,17 @@ def verify(findings: Findings, ctx: ToolContext) -> tuple[Findings, list[str]]:
             evs = [store.get_event(i) for i in ev.claimed_order]
             if any(x is None for x in evs) or any(evs[i].ts > evs[i + 1].ts for i in range(len(evs) - 1)):
                 log.append(f"{h.id}/{ev.signal_id}: claimed order {ev.claimed_order} does not match timestamps")
+                return False
+        # Signals with a canned test are re-run: the claim must agree with the data,
+        # not just cite real events. untestable/abstain results keep the claim.
+        canned = CANNED_TESTS.get((h.id, ev.signal_id))
+        if canned is not None:
+            result, detail, _ = canned(ctx)
+            if result == "fail" and ev.direction == "supports":
+                log.append(f"{h.id}/{ev.signal_id}: canned test fails ({detail})")
+                return False
+            if result == "pass" and ev.direction == "refutes":
+                log.append(f"{h.id}/{ev.signal_id}: canned test passes, refuting claim rejected ({detail})")
                 return False
         return True
 

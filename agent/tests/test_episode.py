@@ -151,3 +151,28 @@ def test_incident_from_alert_mapping():
     assert inc.symptom == "pick_failures" and inc.primary_entity == "picker_0"
     assert inc.window_start == base + timedelta(seconds=180)  # 120 s of history before the window
     assert inc.detector_hits == ["seal_failure_rate"]
+
+
+def test_verifier_reruns_canned_tests_and_strips_wrong_claims():
+    from trace_agent.schema import Evidence, Findings, HypothesisFinding
+    from trace_agent.verifier import verify
+
+    ctx, incident, _ = _ctx("deadlock")
+    # Narrow the window to before the cycle forms, so wait_cycle genuinely fails there.
+    narrow = incident.model_copy(update={"window_end": incident.window_start + timedelta(seconds=30)})
+    ctx = ToolContext(store=ctx.store, incident=narrow, library=LIB)
+    res = run_tool("get_wait_graph", ctx, {})
+    assert res.data["cycles"] == []
+    eid = res.event_ids[0]
+    ctx.seen_event_ids.add(eid)
+    findings = Findings(
+        incident_id=narrow.incident_id,
+        hypotheses=[HypothesisFinding(
+            id="fleet_deadlock", status="supported", explanation="x",
+            evidence=[Evidence(signal_id="wait_cycle", direction="supports",
+                               claim="a wait cycle formed", event_ids=[eid])],
+        )],
+    )
+    verified, log = verify(findings, ctx)
+    assert verified.hypotheses[0].evidence == []
+    assert any("canned test fails" in line for line in log)

@@ -119,3 +119,27 @@ def test_end_to_end_deadlock(tmp_path):
     assert [a.playbook_id for a in report.findings.recommended_actions] == ["one_way_lane"]  # invented playbook stripped
     assert any(r["kind"] == "tool_result" for r in traj.records)
     assert list(tmp_path.glob("*.jsonl"))
+
+
+def test_score_caps_hypotheses_without_strong_support():
+    from trace_agent.library import Library
+    from trace_agent.schema import Evidence, Findings, HypothesisFinding
+    from trace_agent.scorer import score
+
+    lib = Library.load()
+    # grasp_retry_loop / single_task_concentration is a moderate signal: two of its
+    # kind must still land below Moderate when no strong signature signal passed.
+    findings = Findings(
+        incident_id="i1",
+        hypotheses=[HypothesisFinding(
+            id="grasp_retry_loop", status="supported", explanation="x",
+            evidence=[
+                Evidence(signal_id="single_task_concentration", direction="supports",
+                         claim="one task", event_ids=["E:1"]),
+                Evidence(signal_id="routed_to_manual", direction="supports",
+                         claim="routed", event_ids=["E:2"]),
+            ],
+        )],
+    )
+    ranked, _ = score(findings, lib)
+    assert ranked[0].score < 2 and ranked[0].label == "Weak"

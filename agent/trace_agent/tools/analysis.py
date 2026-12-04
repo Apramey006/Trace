@@ -265,6 +265,10 @@ def _sku_concentration(ctx: ToolContext) -> tuple[str, str, list[str]]:
         by_sku.setdefault(e.payload.get("sku") or "unknown", []).append(e)
     sku, top = max(by_sku.items(), key=lambda kv: len(kv[1]))
     share = len(top) / len(fails)
+    top_tasks = {e.payload.get("task_id") for e in top}
+    if len(top_tasks) < 2:
+        return "fail", (f"all failures on {sku} come from one task; a problem SKU fails "
+                        "across separate picks, this is a single retried item"), [e.event_id for e in top]
     if share >= 0.7:
         return "pass", f"{len(top)} of {len(fails)} failures ({round(100 * share)}%) are on {sku}", [e.event_id for e in top]
     return "fail", f"failures spread across {len(by_sku)} SKUs; top share {round(100 * share)}%", [e.event_id for e in fails[:5]]
@@ -314,6 +318,10 @@ def _pressure_stays_above_seal_threshold(ctx: ToolContext) -> tuple[str, str, li
             evidence += [f.event_id, low.event_id]
     if matched == 0:
         return "untestable", "failed attempts have no linked gripper samples", []
+    failed_tasks = {f.payload.get("task_id") for f in fails}
+    if len(failed_tasks) < 3:
+        return "fail", (f"failed picks are confined to {len(failed_tasks)} task(s); a vacuum leak "
+                        "degrades every pick, so this looks like task-level noise"), evidence
     if matched >= 2 and never_sealed / matched >= 0.8:
         return "pass", (f"{never_sealed} of {matched} failed attempts never reached the "
                         f"{SEAL_THRESHOLD_KPA_ABS} kPa seal threshold"), evidence
@@ -339,7 +347,24 @@ def _seal_failures_normal_vision(ctx: ToolContext) -> tuple[str, str, list[str]]
     return "fail", f"only {round(100 * frac)}% of failed attempts had normal vision confidence; perception is suspect", ids
 
 
+def _wait_cycle(ctx: ToolContext) -> tuple[str, str, list[str]]:
+    """Deadlock signature: a cycle in the AGV wait graph at some point in the window."""
+    from .core import get_wait_graph
+
+    res = get_wait_graph(ctx)
+    if res.data["events_scanned"] == 0:
+        return "untestable", "no agv_state events in the window", []
+    cycles = res.data["cycles"]
+    if cycles:
+        c = cycles[0]
+        return "pass", (f"wait cycle {c['agvs']} from {c['first_seen']} to {c['last_seen']}"), [
+            eid for cy in cycles for eid in cy["event_ids"]
+        ]
+    return "fail", "no wait cycle formed at any point in the window", res.event_ids[:5]
+
+
 CANNED_TESTS: dict[tuple[str, str], CannedTest] = {
+    ("fleet_deadlock", "wait_cycle"): _wait_cycle,
     ("fleet_deadlock", "stale_reservation"): _stale_reservation,
     ("grasp_retry_loop", "same_pose_repeat"): _same_pose_repeat,
     ("problem_sku", "sku_concentration"): _sku_concentration,

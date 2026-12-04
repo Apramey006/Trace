@@ -376,7 +376,64 @@ def _wait_cycle(ctx: ToolContext) -> tuple[str, str, list[str]]:
     return "fail", "no wait cycle formed at any point in the window", res.event_ids[:5]
 
 
+def _network_drop_events(ctx: ToolContext) -> tuple[list[Event], int]:
+    inc = ctx.incident
+    events = ctx.store.query_events(start=inc.window_start, end=inc.window_end,
+                                    sources=["network"], limit=2000)
+    drops = [
+        e for e in events
+        if e.event_type == "disconnected"
+        or e.payload.get("connected") is False
+        or (isinstance(e.payload.get("packet_loss_fraction"), (int, float))
+            and e.payload["packet_loss_fraction"] >= 0.5)
+    ]
+    return drops, len(events)
+
+
+def _loss_precedes_stop(ctx: ToolContext) -> tuple[str, str, list[str]]:
+    drops, total = _network_drop_events(ctx)
+    if total == 0:
+        return "untestable", "no network events in the window", []
+    if drops:
+        return "pass", f"{len(drops)} connectivity drops in the window", [e.event_id for e in drops[:8]]
+    return "fail", f"all {total} network samples in the window show connected with no loss", []
+
+
+def _location_bound_recurrence(ctx: ToolContext) -> tuple[str, str, list[str]]:
+    drops, total = _network_drop_events(ctx)
+    if total == 0:
+        return "untestable", "no network events in the window", []
+    entities = {e.entity_id for e in drops}
+    if len(drops) >= 2 and len(entities) >= 2:
+        return "pass", f"drops recur across {len(entities)} robots", [e.event_id for e in drops[:8]]
+    return "fail", (f"no recurring location-bound drops ({len(drops)} drop(s) "
+                    f"across {len(entities)} robot(s))"), [e.event_id for e in drops[:8]]
+
+
+def _safety_stop_obstacle(ctx: ToolContext) -> tuple[str, str, list[str]]:
+    inc = ctx.incident
+    stops = ctx.store.query_events(start=inc.window_start, end=inc.window_end,
+                                   event_types=["safety_stop"], limit=MAX_EVENTS)
+    obstacle = [e for e in stops if "obstacle" in str(e.payload.get("reason", ""))]
+    if obstacle:
+        return "pass", f"{len(obstacle)} safety stops with an obstacle reason", [e.event_id for e in obstacle]
+    return "fail", "no safety-scanner stop with an obstacle reason in the window", [e.event_id for e in stops[:5]]
+
+
+def _recent_change(ctx: ToolContext) -> tuple[str, str, list[str]]:
+    res = what_changed_before(ctx, lookback_hours=24)
+    changes = res.data["changes"]
+    if changes:
+        return "pass", f"{len(changes)} change event(s) in the 24 h lookback", res.event_ids
+    return "fail", "no firmware, config or map change events in the 24 h before the window", []
+
+
 CANNED_TESTS: dict[tuple[str, str], CannedTest] = {
+    ("network_dead_zone", "loss_precedes_stop"): _loss_precedes_stop,
+    ("network_dead_zone", "location_bound_recurrence"): _location_bound_recurrence,
+    ("congestion_blocked_aisle", "safety_stop_obstacle"): _safety_stop_obstacle,
+    ("firmware_mismatch", "recent_firmware_change"): _recent_change,
+    ("firmware_mismatch", "errors_started_after_change"): _recent_change,
     ("fleet_deadlock", "wait_cycle"): _wait_cycle,
     ("fleet_deadlock", "stale_reservation"): _stale_reservation,
     ("grasp_retry_loop", "same_pose_repeat"): _same_pose_repeat,

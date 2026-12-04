@@ -36,12 +36,12 @@ export default function Landing() {
             <span /> Warehouse robotics incident investigation
           </div>
           <h1 id="hero-heading">
-            Trace robot stoppages
-            <br className="landing-desktop-break" /> to the cause <em>and the fix.</em>
+            When a robot stops, know why
+            <br className="landing-desktop-break" /> <em>and what to do next.</em>
           </h1>
           <p className="landing-intro">
-            Bring warehouse robot logs together, get an evidence-backed root cause, and be told the exact playbook
-            action to take next.
+            Bring your warehouse robot logs together, get an evidence-backed root cause, and the exact playbook
+            action that fixes it.
           </p>
           <div className="landing-actions">
             {explore}
@@ -245,7 +245,7 @@ export default function Landing() {
             <Mark />
             TRACE
           </a>
-          <p>Trace robot stoppages to the cause and the fix.</p>
+          <p>When a robot stops, know why and what to do next.</p>
         </div>
         <p>Student project {"·"} CS 4803 {"·"} Georgia Tech</p>
       </footer>

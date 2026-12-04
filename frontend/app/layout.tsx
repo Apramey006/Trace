@@ -5,7 +5,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "TRACE · Trace robot stoppages back to the evidence",
+  title: "TRACE · When a robot stops, know why and what to do next",
   description:
     "Root cause analysis for warehouse robotics: bring logs together, reconstruct stoppages, and investigate causes with cited, verified evidence.",
 };

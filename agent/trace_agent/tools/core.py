@@ -188,15 +188,20 @@ def get_wait_graph(
                     "agvs": sorted(cycle),
                     "first_seen": e.ts.isoformat(),
                     "last_seen": e.ts.isoformat(),
+                    "duration_s": 0.0,
                     "event_ids": [latest[a].event_id for a in cycle],
+                    "_t0": e.ts,
                 }
             else:
                 found[key]["last_seen"] = e.ts.isoformat()
+                found[key]["duration_s"] = round((e.ts - found[key]["_t0"]).total_seconds(), 1)
         longest = max((_chain_len(edges, a) for a in edges), default=0)
         if longest > max_chain:
             max_chain, max_chain_at = longest, e.ts.isoformat()
 
     cycles = sorted(found.values(), key=lambda c: c["first_seen"])
+    for c in cycles:
+        c.pop("_t0", None)
     cycle_ids = [eid for c in cycles for eid in c["event_ids"]]
     return ToolResult(
         tool="get_wait_graph",

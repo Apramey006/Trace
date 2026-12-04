@@ -43,15 +43,17 @@ def verify(findings: Findings, ctx: ToolContext) -> tuple[Findings, list[str]]:
                 log.append(f"{h.id}/{ev.signal_id}: claimed order {ev.claimed_order} does not match timestamps")
                 return False
         # Signals with a canned test are re-run: the claim must agree with the data,
-        # not just cite real events. untestable/abstain results keep the claim.
+        # not just cite real events. A supporting claim needs the test to pass and a
+        # refuting claim needs it to fail; a claim the data cannot re-check is not
+        # verified evidence and is stripped either way.
         canned = CANNED_TESTS.get((h.id, ev.signal_id))
         if canned is not None:
             result, detail, _ = canned(ctx)
-            if result == "fail" and ev.direction == "supports":
-                log.append(f"{h.id}/{ev.signal_id}: canned test fails ({detail})")
+            if ev.direction == "supports" and result != "pass":
+                log.append(f"{h.id}/{ev.signal_id}: canned test does not pass ({result}: {detail})")
                 return False
-            if result == "pass" and ev.direction == "refutes":
-                log.append(f"{h.id}/{ev.signal_id}: canned test passes, refuting claim rejected ({detail})")
+            if ev.direction == "refutes" and result != "fail":
+                log.append(f"{h.id}/{ev.signal_id}: canned test does not fail ({result}: {detail})")
                 return False
         return True
 

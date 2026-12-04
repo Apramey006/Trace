@@ -347,17 +347,30 @@ def _seal_failures_normal_vision(ctx: ToolContext) -> tuple[str, str, list[str]]
     return "fail", f"only {round(100 * frac)}% of failed attempts had normal vision confidence; perception is suspect", ids
 
 
+# Injected deadlocks persist 93 s or longer in the validation batches; ordinary
+# traffic produces mutual waits that resolve within about 20 s.
+MIN_CYCLE_PERSIST_S = 30.0
+
+
 def _wait_cycle(ctx: ToolContext) -> tuple[str, str, list[str]]:
-    """Deadlock signature: a cycle in the AGV wait graph at some point in the window."""
+    """Deadlock signature: a cycle in the AGV wait graph that persists."""
     from .core import get_wait_graph
 
     res = get_wait_graph(ctx)
     if res.data["events_scanned"] == 0:
         return "untestable", "no agv_state events in the window", []
     cycles = res.data["cycles"]
+    persistent = [c for c in cycles if c["duration_s"] >= MIN_CYCLE_PERSIST_S]
+    if persistent:
+        c = persistent[0]
+        return "pass", (f"wait cycle {c['agvs']} persisted {c['duration_s']} s "
+                        f"({c['first_seen']} to {c['last_seen']})"), [
+            eid for cy in persistent for eid in cy["event_ids"]
+        ]
     if cycles:
-        c = cycles[0]
-        return "pass", (f"wait cycle {c['agvs']} from {c['first_seen']} to {c['last_seen']}"), [
+        longest = max(c["duration_s"] for c in cycles)
+        return "fail", (f"only transient mutual waits (longest {longest} s); a deadlock "
+                        f"persists {MIN_CYCLE_PERSIST_S:.0f} s or more"), [
             eid for cy in cycles for eid in cy["event_ids"]
         ]
     return "fail", "no wait cycle formed at any point in the window", res.event_ids[:5]

@@ -175,4 +175,4 @@ def test_verifier_reruns_canned_tests_and_strips_wrong_claims():
     )
     verified, log = verify(findings, ctx)
     assert verified.hypotheses[0].evidence == []
-    assert any("canned test fails" in line for line in log)
+    assert any("canned test does not pass" in line for line in log)

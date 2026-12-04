@@ -134,6 +134,11 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
               <div>
                 <h2>{modeName(top.id)}</h2>
                 <p>{report.findings.operator_summary || topHyp?.explanation || getMode(top.id)?.description}</p>
+                {report.findings.recommended_actions.length > 0 && (
+                  <p style={{ marginTop: 12, fontWeight: 700, color: "var(--ink)", fontSize: 14 }}>
+                    What to do: {report.findings.recommended_actions.map((a) => prettyId(a.playbook_id)).join(" · ")}
+                  </p>
+                )}
               </div>
               <div className="rc-big">
                 <strong>{top.score.toFixed(1)}</strong>
@@ -173,71 +178,46 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
             {report.findings.recommended_actions.map((a) => (
               <div className="rc-out" key={a.playbook_id}>
                 <div className="rc-out-head">
-                  <span>Prescription {"·"} {prettyId(a.playbook_id)}</span>
+                  <span>Prescription</span>
                   <span>
                     library playbook <span className="mono">{a.playbook_id}</span>
                   </span>
                 </div>
+                <h3 style={{ margin: "12px 0 2px", fontSize: 16, fontWeight: 700, color: "var(--ink)" }}>
+                  {prettyId(a.playbook_id)}
+                </h3>
                 <pre className="rc-text">{a.why}</pre>
               </div>
             ))}
           </section>
         )}
 
-        <section className="panel rc-nba">
-          <div className="section-heading">
-            <div>
-              <h2>Verification</h2>
-              <p className="muted">
-                Deterministic code re-checks every cited event ID and signal against the raw streams; claims whose
-                cited events fail re-checking are stripped before scoring, so the ranking rests only on checkable
-                evidence.
-              </p>
-            </div>
-            <span className="badge">{report.verifier_log.length === 0 ? "0 claims stripped" : `${report.verifier_log.length} stripped`}</span>
-          </div>
-          {report.verifier_log.length > 0 && (
-            <div className="rc-out">
-              <div className="rc-out-head">
-                <span>Verifier log</span>
-              </div>
-              <pre className="rc-text">{report.verifier_log.join("\n")}</pre>
-            </div>
-          )}
-        </section>
-
-        {report.judge && (
-          <section className="panel rc-nba">
-            <div className="section-heading">
+        <details className="panel rc-nba">
+          <summary style={{ cursor: "pointer", listStyle: "none" }}>
+            <div className="section-heading" style={{ marginBottom: 0 }}>
               <div>
-                <h2>Judge review</h2>
-                <p className="muted">A second model from a different family reviews the findings.</p>
+                <h2>Investigation trace</h2>
+                <p className="muted">
+                  Every claim was re-checked against the raw streams
+                  {report.verifier_log.length === 0
+                    ? " and none were stripped"
+                    : `; ${report.verifier_log.length} unverifiable claim${report.verifier_log.length === 1 ? " was" : "s were"} stripped before scoring`}
+                  {report.judge ? "; a second model reviewed the findings" : ""}. Click to see every step of the
+                  investigation.
+                </p>
               </div>
+              <span className="badge">{trajectory.length} steps</span>
             </div>
-            <div className="rc-chips" style={{ marginTop: 14 }}>
-              {Object.entries(report.judge.verdicts).map(([mode, v]) => (
-                <span key={mode}>
-                  {modeName(mode)}: {v.replace(/_/g, " ")}
-                </span>
-              ))}
-            </div>
-            {report.judge.reason && (
-              <p className="muted" style={{ marginTop: 10 }}>
-                {report.judge.reason}
-              </p>
-            )}
-          </section>
-        )}
-
-        <section className="panel rc-nba">
-          <div className="section-heading">
-            <div>
-              <h2>Investigation trace</h2>
-              <p className="muted">Every pipeline run logs a trajectory. Expand a step for the raw record.</p>
-            </div>
-            <span className="badge">{trajectory.length} steps</span>
-          </div>
+          </summary>
           <div style={{ marginTop: 10 }}>
+            {report.verifier_log.length > 0 && (
+              <div className="rc-out">
+                <div className="rc-out-head">
+                  <span>Stripped by the verifier</span>
+                </div>
+                <pre className="rc-text">{report.verifier_log.join("\n")}</pre>
+              </div>
+            )}
             {trajectory.map((rec, i) => (
               <details key={i} style={{ borderTop: i > 0 ? "1px solid var(--border)" : "none", padding: "8px 0" }}>
                 <summary style={{ display: "flex", alignItems: "baseline", gap: 12, fontSize: 12 }}>
@@ -249,7 +229,7 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
               </details>
             ))}
           </div>
-        </section>
+        </details>
       </div>
     </>
   );

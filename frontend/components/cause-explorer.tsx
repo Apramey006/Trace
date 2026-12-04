@@ -46,7 +46,26 @@ export function CauseExplorer({
   const [evIdx, setEvIdx] = useState(0);
   const cause = causes[causeIdx];
   const ev = cause.evidence[evIdx] as ExplorerEvidence | undefined;
-  const maxScore = Math.max(3, ...causes.map((c) => c.score));
+
+  // Likelihood ramp: most likely cause in dark red, least likely in yellow.
+  const scores = causes.map((c) => c.score);
+  const hi = Math.max(...scores);
+  const lo = Math.min(...scores);
+  const stops: [number, number, number][] = [
+    [122, 31, 20], // dark red
+    [204, 106, 71], // brand terracotta
+    [226, 166, 20], // yellow
+  ];
+  const rampColor = (score: number) => {
+    const p = hi === lo ? 0 : 1 - (score - lo) / (hi - lo); // 0 = most likely
+    const seg = p <= 0.5 ? 0 : 1;
+    const t = (p - seg * 0.5) / 0.5;
+    const [a, b] = [stops[seg], stops[seg + 1]];
+    const mix = a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    return `rgb(${mix[0]}, ${mix[1]}, ${mix[2]})`;
+  };
+  const rampWidth = (score: number) =>
+    hi === lo ? 100 : Math.max(8, ((score - lo) / (hi - lo)) * 100);
 
   const lit = new Set(ev?.eventIds ?? []);
   const xs = events.filter((e) => lit.has(e.id)).map((e) => e.x);
@@ -74,7 +93,7 @@ export function CauseExplorer({
             <span className="rank-number">{i + 1}</span>
             <span className="rc-name">{c.name}</span>
             <span className="bar-track">
-              <span style={{ width: `${(c.score / maxScore) * 100}%` }} />
+              <span style={{ width: `${rampWidth(c.score)}%`, background: rampColor(c.score) }} />
             </span>
             <b>{c.score.toFixed(1)}</b>
           </button>

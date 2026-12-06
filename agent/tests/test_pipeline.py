@@ -143,3 +143,25 @@ def test_score_caps_hypotheses_without_strong_support():
     )
     ranked, _ = score(findings, lib)
     assert ranked[0].score < 2 and ranked[0].label == "Weak"
+
+
+def test_report_falls_back_to_library_playbooks_when_model_omits_actions():
+    from trace_agent.library import Library
+    from trace_agent.pipeline import _ensure_actions
+    from trace_agent.schema import Findings, HypothesisFinding, RankedCause
+    from trace_agent.tools import ToolContext
+
+    lib = Library.load()
+    ctx = ToolContext(store=None, incident=None, library=lib)
+    findings = Findings(incident_id="i1", hypotheses=[
+        HypothesisFinding(id="vacuum_leak", status="supported", explanation="x")])
+
+    strong = [RankedCause(id="vacuum_leak", score=5.0, label="Strong")]
+    out = _ensure_actions(findings, strong, ctx)
+    assert [a.playbook_id for a in out.recommended_actions] == lib.get("vacuum_leak").playbooks[:2]
+
+    # A Weak top cause gets no invented recommendation, and a model that did
+    # submit actions keeps its own.
+    weak = [RankedCause(id="vacuum_leak", score=1.0, label="Weak")]
+    assert _ensure_actions(findings, weak, ctx).recommended_actions == []
+    assert _ensure_actions(out, strong, ctx) is out

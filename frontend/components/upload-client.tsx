@@ -153,7 +153,7 @@ export function UploadClient({ knownIds, modeNames }: { knownIds: string[]; mode
         <input
           value={model}
           onChange={(e) => setModel(e.target.value)}
-          placeholder="AI model, e.g. openai/gpt-5-mini (optional; without one the demo investigator covers the sample faults)"
+          placeholder="AI model, e.g. openai/gpt-4.1-mini (optional; without one the demo investigator covers the sample faults)"
           className="mono"
           style={{ flex: 1, minWidth: 0, border: "1px solid var(--border)", borderRadius: 4, padding: "9px 12px", fontSize: 10, background: "var(--surface)" }}
         />

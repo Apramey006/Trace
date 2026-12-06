@@ -11,7 +11,8 @@ from .judge import run_judge
 from .library import Library
 from .llm import LLM
 from .loop import InvestigationError, Paused, investigate, resume_investigation
-from .schema import Findings, HypothesisStatus, Incident, JudgeVerdict, LabeledIncident, Report
+from .schema import (Findings, HypothesisStatus, Incident, JudgeVerdict, LabeledIncident,
+                     RankedCause, RecommendedAction, Report)
 from .scorer import score
 from .store import Store
 from .tools.context import ToolContext
@@ -117,12 +118,28 @@ def _finish(
         findings, vlog = _extra_round(findings, verdict, ctx, briefing, traj, investigator, vlog)
 
     ranking, close = score(findings, ctx.library, judge=verdict)
+    findings = _ensure_actions(findings, ranking, ctx)
     report = Report(incident_id=ctx.incident.incident_id, ranking=ranking, findings=findings, judge=verdict,
                     verifier_log=vlog, close_call=close)
     traj.log("report", report=report.model_dump(mode="json"))
     if save_dir:
         traj.save(save_dir)
     return report, traj
+
+
+def _ensure_actions(findings: Findings, ranking: list[RankedCause], ctx: ToolContext) -> Findings:
+    """A report whose top cause is at least Moderate always carries next steps:
+    when the investigator submits none, fall back to the library playbooks for
+    that cause, so the recommendation never depends on the model remembering to
+    include them."""
+    if findings.recommended_actions or not ranking or ranking[0].label == "Weak":
+        return findings
+    mode = ctx.library.get(ranking[0].id)
+    if mode is None or not mode.playbooks:
+        return findings
+    actions = [RecommendedAction(playbook_id=p, why=f"Library playbook for {ranking[0].id}.")
+               for p in mode.playbooks[:2]]
+    return findings.model_copy(update={"recommended_actions": actions})
 
 
 def _extra_round_needed(verdict: JudgeVerdict, findings: Findings, ctx: ToolContext) -> bool:

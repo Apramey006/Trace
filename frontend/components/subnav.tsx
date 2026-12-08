@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const TABS: [string, string, (p: string) => boolean][] = [
-  ["/dashboard", "Dashboard", (p) => p.startsWith("/dashboard") || p.startsWith("/incident")],
   ["/upload", "Upload Logs", (p) => p.startsWith("/upload")],
+  ["/dashboard", "Dashboard", (p) => p.startsWith("/dashboard") || p.startsWith("/incident")],
   ["/library", "Failure Library", (p) => p.startsWith("/library")],
 ];
 

@@ -9,7 +9,7 @@ const features: [string, string][] = [
 ];
 
 const explore = (
-  <Link className="landing-primary" href="/dashboard">
+  <Link className="landing-primary" href="/upload">
     Explore the product <span aria-hidden="true">{"↗"}</span>
   </Link>
 );

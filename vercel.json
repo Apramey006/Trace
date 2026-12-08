@@ -4,5 +4,10 @@
     "main.py": {
       "maxDuration": 300
     }
+  },
+  "git": {
+    "deploymentEnabled": {
+      "upload-logs-first": false
+    }
   }
 }

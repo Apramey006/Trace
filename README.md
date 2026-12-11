@@ -1,5 +1,7 @@
 # TRACE (CS4803)
 
+Website link: https://trace-blush-chi.vercel.app/
+
 Root cause analysis for warehouse robotics: ingest cross-vendor logs, detect anomalies, and investigate incidents with an evidence-citing agent.
 
 One top-level folder per workstream:
